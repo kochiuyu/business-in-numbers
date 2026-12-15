@@ -40,7 +40,7 @@
   const input = box.querySelector('input');
   const results = box.querySelector('ul');
   const status = box.querySelector('[role=status]');
-  const normalize = s => s.toLowerCase().replace(/²/g,'2').replace(/[^\p{L}\d]+/gu,' ').trim();
+  const normalize = s => s.toLowerCase().replace(/²/g,'2').replace(/\bp[ -]?values?\b/g,'pvalue').replace(/\b(interval|distribution|deviation|error|variable|test|mean|residual)s\b/g,'$1').replace(/[^\p{L}\d]+/gu,' ').trim();
   const entries = JSON.parse(document.getElementById('study-index').textContent);
   for (const entry of entries) {
     entry.items = entry.items.map(([id,title,body])=>({
@@ -58,7 +58,7 @@
     for (const {n,file,part,items} of entries) {
       let best = null;
       for (const item of items) {
-        if (!terms.every(t=>item.text.includes(t))) continue;
+        if (!terms.every(t=>t.length === 1 ? item.text.split(' ').includes(t) : item.text.includes(t))) continue;
         const score = (!item.id ? 12 : 0)+(item.heading.includes(query)?8:0)+(item.text.includes(query)?4:0)
           +terms.filter(t=>item.heading.includes(t)).length;
         if (!best || score>best.score) best = {...item,score,n,file,part};
