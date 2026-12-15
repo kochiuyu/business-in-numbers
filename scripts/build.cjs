@@ -74,6 +74,7 @@ function build() {
   require('./homepage.cjs').build(dist);
   require('./course-review.cjs').build(dist);
   require('./presentation.cjs').addPresentations(dist,src);
+  require('./revision.cjs').build(dist,src);
   require('./fingerprint-assets.cjs').fingerprintAssets(dist);
   console.log(`Rendered ${Object.keys(equations).length} lesson expressions and ${Object.keys(fixtures).length} QA expressions with KaTeX ${katex.version}.`);
 }
