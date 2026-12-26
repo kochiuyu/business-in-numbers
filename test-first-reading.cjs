@@ -229,7 +229,17 @@ const requests = {
   'false positive vs false negative':'hypothesis-step-2', 'ANOVA assumptions':'anova-step-13',
   'CI vs PI':'regression-step-13', 'simple linear regression':'regression-step-4',
   'z score formula':'eq-standard-mean', 'R2 vs correlation':'eq-r-squared',
-  'help me choose a test':'choose', 'statistical inference':'inference'
+  'help me choose a test':'choose', 'statistical inference':'inference',
+  'typical amount':'case-median', 'reading a histogram':'case-tables',
+  'what is the mean?':'case-part-2','false positives':'prob-step-5',
+  'class 6 false positives':'hypothesis-step-2','false negatives':'hypothesis-step-2',
+  'types of errors':'hypothesis-step-2', 'margins of error':'estimation-step-5',
+  'why 95%?':'estimation-step-6', 'what does p < .05 mean?':'hypothesis-step-3',
+  'difference between 2 means':'hypothesis-step-7', 'compare 3 averages':'anova-step-3',
+  'difference between 2 proportions':'hypothesis-step-10','test level':'hypothesis-step-2',
+  'more than two groups':'anova-step-1','reading a chart':'case-charts',
+  'what does F mean?':'anova-step-4','how to read an F table':'anova-step-4',
+  'predicted versus actual':'regression-step-7','observed vs fitted':'regression-step-7'
 };
 for (const [request,part] of Object.entries(requests)) {
   const first=search(request)[0];
@@ -241,7 +251,18 @@ assert(search('confid').length>0,'Allow a partial word with no exact matches');
 for (const [term,slide] of Object.entries({
   'how do outliers affect the mean':'c1-largest-order','z-table':'c3-normal-table',
   'percentage points':'hypothesis-relative-change','relative change':'hypothesis-relative-change',
-  'forecast error':'regression-score-forecast','out of sample forecast':'regression-score-forecast'
+  'forecast error':'regression-score-forecast','out of sample forecast':'regression-score-forecast',
+  'why square the differences':'c1-squared-gaps','effect of a big order':'c1-largest-order',
+  'mutually exclusive events':'prob-independence--reason', 'disjoint events':'prob-independence--reason',
+  'probability of an alert':'prob-two-paths', 'true positive rate':'prob-two-denominators',
+  'chance of an issue given an alert':'prob-two-denominators',
+  'probability of a real issue given an alert':'prob-two-denominators',
+  'z tables':'c3-normal-table','why divide by square root of n':'sampling-four-times',
+  'p-value vs power':'hypothesis-p-versus-alpha','power vs significance':'hypothesis-p-versus-alpha',
+  'p value and power':'hypothesis-p-versus-alpha', 'power vs p value':'hypothesis-p-versus-alpha',
+  'compare 3 groups':'anova-spread-picture','compare three means':'anova-spread-picture',
+  'why correlation doesn’t imply causation':'regression-causal-check',
+  'correlation vs causation':'regression-causal-check'
 })) assert(search(term)[0][1].endsWith('&slide='+slide),term);
 for (const [page,{classNumber:n}] of Object.entries(classes)) {
   assert.equal(search('class 0'+n+' practice')[0]?.[0],page+'#revision-'+n);

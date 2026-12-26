@@ -75,10 +75,10 @@ const termsByPart = {
 // link label. The other phrases identify equivalent requests.
 const startHere = {
   'case-part-1': 'Reading a data set|descriptive statistics|data|missing data|data type|types of data|cleaning data|data cleaning|categorical data|numerical data|type of variable',
-  'case-tables': 'Frequency and percentage tables|frequency|percentage|frequency table|percent|percentages',
-  'case-charts': 'Choosing a graph|charts|histogram|bar chart',
+  'case-tables': 'Frequency and percentage tables|frequency|percentage|frequency table|percent|percentages|histogram|reading a histogram|frequency polygon',
+  'case-charts': 'Choosing a graph|charts|bar chart|reading a chart|reading a graph',
   'case-part-2': 'Arithmetic mean|mean|average|x bar',
-  'case-median': 'Median and the effect of outliers|median|mean vs median|median vs mean|median or mean|mean or median|outlier',
+  'case-median': 'Median and the effect of outliers|median|mean vs median|median vs mean|median or mean|mean or median|outlier|typical amount|typical order',
   'case-mode': 'Mode|most common',
   'case-part-4': 'Quartiles and boxplots|quartile|quartiles|iqr|interquartile range|box plot|box and whisker plot|boxplot|Q1|Q3',
   'case-part-3': 'Variance|sample variance|population variance|spread',
@@ -90,7 +90,7 @@ const startHere = {
   'prob-step-3': 'Conditional probability|given',
   'prob-step-7': 'Permutations and combinations|permutation|combination',
   'prob-independence': 'Independence|independent events',
-  'prob-step-5': 'Bayes’ theorem|bayes|base rate|false positive',
+  'prob-step-5': 'Bayes’ theorem|bayes|base rate|false positive|reverse conditional probability',
   'prob-odds':'Odds|likelihood ratio',
   'rv-step-1': 'Random variables|random variable',
   'rv-step-2': 'Probability distributions|distribution|probability distribution|pmf',
@@ -108,11 +108,11 @@ const startHere = {
   'estimation-step-1':'Estimation|parameter|estimator|estimate',
   'estimation-step-3':'Why sample variance uses n − 1|why n-1|why divide by n-1|n minus one',
   'estimation-step-5':'Building a confidence interval|margin of error|confidence level',
-  'estimation-step-6':'What a confidence interval means|confidence interval|95 percent confidence interval|coverage',
+  'estimation-step-6':'What a confidence interval means|confidence interval|95 percent confidence interval|coverage|interpret a confidence interval|why 95 percent',
   'estimation-step-8':'Confidence interval for a proportion|proportion confidence interval|rate interval',
   'estimation-step-9':'Choosing a sample size|sample size',
   'hypothesis-step-1':'Hypothesis testing|hypothesis|hypothesis test|null hypothesis|alternative hypothesis|test hypothesis',
-  'hypothesis-step-2':'Type I and Type II errors|type 1 error|type 2 error|alpha|beta|significance level|false negative|false positive vs false negative|false negative vs false positive',
+  'hypothesis-step-2':'Type I and Type II errors|type 1 error|type 2 error|types of errors|alpha|beta|significance level|test level|false negative|false positive vs false negative|false negative vs false positive',
   'hypothesis-step-3':'Interpreting a p-value|p-value|significance|statistical significance|reject null hypothesis|p vs alpha|p value vs alpha|p value vs significance level|significance level vs p value|alpha vs p value|one sided p value|two sided p value',
   'hypothesis-student':'One-sample t test|t test|z vs t|t vs z|t or z|z or t|z test vs t test|t test vs z test',
   'hypothesis-power':'Power and sample size|statistical power|power of a test|power|test power|power calculation',
@@ -121,29 +121,37 @@ const startHere = {
   'hypothesis-step-4':'One-sample z test|z test|test of a mean with known standard deviation',
   'hypothesis-step-6':'Testing one proportion|test for a proportion|one proportion z test|one sample proportion test',
   'hypothesis-step-8':'Welch’s two-sample t test|Welch t test|independent samples t test|two sample t test',
-  'hypothesis-step-10':'Comparing two proportions|ab test|two proportion z test|two sample proportion test|ab testing',
-  'hypothesis-step-7':'Paired or independent samples|paired vs independent',
+  'hypothesis-step-10':'Comparing two proportions|ab test|two proportion z test|two sample proportion test|ab testing|difference between two proportions|compare two rates|compare two percentages',
+  'hypothesis-step-7':'Paired or independent samples|paired vs independent|comparing two means|compare two means|difference between two means|two averages',
   'hypothesis-step-9':'Paired t test|paired test|matched pairs',
-  'anova-step-1':'Comparing means with ANOVA|anova|one way anova|analysis of variance',
-  'anova-step-4':'The F statistic|f statistic|f test',
+  'anova-step-1':'Comparing means with ANOVA|anova|one way anova|analysis of variance|more than two groups|more than two means|compare several groups',
+  'anova-step-4':'The F statistic|f|f statistic|f test|f ratio|f table|read an f table',
   'anova-step-12':'Two-way ANOVA and interaction|interaction|two way anova',
   'anova-step-13':'Checking ANOVA assumptions|anova assumptions|randomization|independent replications',
   'regression-step-1':'Regression and scatterplots|regression|scatterplot|scatter plot|scatter diagram|scattergraph|linear trend',
   'regression-step-2':'Slope and intercept|slope|intercept',
   'regression-step-4':'Fitting a regression line|linear regression|regression line|simple linear regression|least squares|regression coefficient',
   'regression-step-6':'Regression assumptions|linear regression assumptions|normality of regression errors|normality',
-  'regression-step-7':'Residuals|residual|residual plot',
+  'regression-step-7':'Residuals|residual|residual plot|predicted vs actual|actual vs predicted|observed vs fitted|fitted vs observed',
   'regression-step-10':'R² and checking a forecast|r2|regression forecast',
   'regression-step-13':'Prediction interval|prediction|one new week|prediction vs confidence interval|confidence vs prediction interval|confidence interval vs prediction interval|prediction interval vs confidence interval|ci vs pi|pi vs ci',
-  'regression-step-14':'Causation and extrapolation|extrapolation|causation|correlation vs causation'
+  'regression-step-14':'Causation and extrapolation|extrapolation|causation'
 };
 
 // For a worked example inside a longer step, send the secondary slide
 // link to the calculation itself. The main link keeps the full explanation.
 const examplesById = {
-  'c1-largest-order':'How outliers affect the mean|mean affected by outliers|outlier effect on mean',
+  'c1-largest-order':'How outliers affect the mean|mean affected by outliers|outlier effect on mean|effect of a large order|effect of a big order',
+  'c1-squared-gaps':'Why square the differences?|why square deviations|why square the gaps|squared differences from the mean',
+  'prob-independence--reason':'Mutually exclusive and independent events|mutually exclusive events|disjoint events|mutually exclusive vs independent|independent vs mutually exclusive',
+  'prob-two-paths':'The two paths to an alert|probability of an alert|total probability|probability tree',
+  'prob-two-denominators':'Which orders count in each alert rate?|given an alert|chance of an issue given an alert|probability of a real issue given an alert|true positive rate|false positive rate',
   'c3-normal-table':'Reading a normal table|standard normal table|normal table|z table|read normal table|read z table',
+  'sampling-four-times':'Why divide by the square root of n?|square root of sample size|standard error and sample size',
+  'hypothesis-p-versus-alpha':'How p-values, significance levels and power differ|p value vs power|power vs p value|power vs significance|power vs alpha|p value and power',
   'hypothesis-relative-change':'Percentage points and relative change|percentage point|percent vs percentage point|percentage vs percentage point|percentage point vs percent|percent change vs percentage point|relative lift|relative change|relative increase|absolute vs relative change',
+  'anova-spread-picture':'Comparing three group means|compare three groups|compare three averages|compare three means|difference between three averages|within vs between groups',
+  'regression-causal-check':'Why correlation does not imply causation|correlation vs causation|correlation and causation|association vs causation|does correlation prove causation',
   'regression-score-forecast':'Checking a forecast|forecast|forecast error|prediction error|out of sample forecast|check forecast|validate forecast|forecast baseline'
 };
 
