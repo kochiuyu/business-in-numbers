@@ -80,8 +80,17 @@
     copy.querySelectorAll('button,input,select,textarea,script,template,.interactive-only').forEach(element => element.remove());
     return copy;
   }
+  let notesSource = null;
   function fillNotes(part, frame) {
     const notes = $('.presentation-notes');
+    // Several successive slides can share a section. Keep the reader's
+    // place there, but start new notes at the heading.
+    const nextSource = frame.format === 'question' || frame.phase ? frame : part;
+    if (notesSource !== nextSource) {
+      notes.scrollTop = 0;
+      notes.scrollLeft = 0;
+      notesSource = nextSource;
+    }
     notes.replaceChildren();
     const heading = document.createElement('h3');
     heading.textContent = 'Teaching notes';
