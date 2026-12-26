@@ -63,7 +63,14 @@
 .presentation-notes h3 { margin: 0 0 14px; font: 400 27px/1.25 Georgia, serif; }
 .presentation-notes h4 { margin: 22px 0 10px; font-size: 18px; }
 .presentation-notes :is(p,li) { font-size: 16px; line-height: 1.6; }
-.presentation-notes .lesson-body { display: block !important; }
+.presentation-notes .lesson-body { display: block !important; overflow-wrap: anywhere; }
+/* These copies live in a narrow column even on a wide teaching screen.
+   Keep the original lesson layout and the local math/table scrollers. */
+#lesson-presentation .presentation-notes :is(.two-col, .three-col, .lab-grid, .rv-lab, .tool-intro) {
+  grid-template-columns: minmax(0, 1fr);
+}
+#lesson-presentation .presentation-notes .rv-lab { margin-inline: 0; }
+#lesson-presentation .presentation-notes :is(.section-head, .chart-heading) { flex-wrap: wrap; }
 .presentation-notes .equation, .presentation-notes .math-scroll { max-width: 100%; overflow-x: auto; }
 #lesson-presentation .presentation-layout { padding: 16px 3vw; }
 #lesson-presentation .presentation-phase { margin-bottom: 5px; }
