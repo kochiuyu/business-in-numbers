@@ -75,6 +75,8 @@ function build() {
   require('./course-review.cjs').build(dist);
   require('./presentation.cjs').addPresentations(dist,src);
   require('./revision.cjs').build(dist,src);
+  // Include direct links into revision as well as lesson and lab anchors.
+  require('./homepage.cjs').writeBookmarks(dist);
   require('./fingerprint-assets.cjs').fingerprintAssets(dist);
   console.log(`Rendered ${Object.keys(equations).length} lesson expressions and ${Object.keys(fixtures).length} QA expressions with KaTeX ${katex.version}.`);
 }

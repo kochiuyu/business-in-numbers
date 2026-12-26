@@ -1,6 +1,8 @@
 'use strict';
 // Build-time navigation: every roadmap, description and bridge works without JS.
 const plans=require('../src/lesson-roadmaps.json');
+const {opening,clarification}=require('./first-reading.cjs');
+const {figure,figures}=require('./learning-figures.cjs');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function nodes(html){
  const out=[],stack=[],voids=new Set('area base br col embed hr img input link meta param source track wbr'.split(' '));
@@ -32,6 +34,20 @@ function enhance(html,file){
   const n=byId.get(s.id);if(!n)throw Error('Unknown semantic step: '+s.id);
   let frag=html.slice(n.start,n.end);
   if(s.headingTitle)frag=frag.replace(/(<h2\b[^>]*>)[\s\S]*?(<\/h2>)/,'$1'+esc(s.headingTitle)+'$2');
+  if(p.classNumber!==1){
+   if(!frag.includes('</h2>'))throw Error('Missing step heading: '+s.id);
+   frag=frag.replace('</h2>',()=>'</h2>'+opening(s.id));
+   if(i>0){
+    const reference=new RegExp('<p class="c'+p.classNumber+'-reference-note">[^<]+</p>','g');
+    if(frag.match(reference)?.length!==1)throw Error('Missing reference note in '+s.id);
+    frag=frag.replace(reference,()=>clarification(s.id,p.classNumber));
+   }
+  }
+  if(figures[s.id]?.first){
+   const heading=nodes(frag).find(n=>has(n,'c'+p.classNumber+'-part-heading'));
+   if(!heading)throw Error('Missing teaching header: '+s.id);
+   frag=frag.slice(0,heading.end)+figure(s.id)+frag.slice(heading.end);
+  }
   if(p.reorder){
    frag=frag.replace(/STEP \d+ (?:\/|OF) \d+/,`STEP ${i+1} / ${parts.length}`);
    frag=frag.replace(new RegExp(`(<span class="c${p.classNumber}-kicker">)\\d+ /`),`$1${String(i+1).padStart(2,'0')} /`);
@@ -46,7 +62,9 @@ function enhance(html,file){
   const local=nodes(frag),nav=local.find(n=>has(n,p.classNumber===1?'visual-step-nav':`c${p.classNumber}-step-nav`));
   if(!nav)throw Error('Missing step navigation '+s.id);
   const addition=(s.addition||'')+`<aside class="step-bridge" aria-label="Connection to the next idea"><b>${i===parts.length-1?(p.classNumber===8?'Carry this into your next analysis':'Carry this into the next class'):'Why this leads to the next step'}</b><p>${esc(s.bridge)}</p></aside>`;
-  return frag.slice(0,nav.start)+addition+frag.slice(nav.start);
+  const item=figures[s.id];
+  const recap=item&&!item.first?figure(s.id):'';
+  return frag.slice(0,nav.start)+recap+addition+frag.slice(nav.start);
  });
  if(p.reorder){
   const region=html.slice(parts[0].start,parts.at(-1).end),joined=parts.map(n=>html.slice(n.start,n.end)).join('');

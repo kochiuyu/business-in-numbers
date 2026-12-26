@@ -38,13 +38,12 @@
 #lesson-presentation .presentation-part[data-presentation-kind="scene"] :is(.c6-figure,.c8-figure) figcaption,
 #lesson-presentation #regression-step-9[data-presentation-kind="scene"] .c8-figure:nth-child(2) { display: none !important; }
 #lesson-presentation .presentation-part[data-presentation-kind="scene"] :is(.c6-figure,.c8-figure) svg { display: block; max-width: 100%; max-height: 38vh; width: auto; margin: auto; }
-#lesson-presentation .presentation-part[data-presentation-kind="scene"] :is(.c6-brief,.c8-brief) { zoom: .8; }
+
 #lesson-presentation #hypothesis-power[data-presentation-kind="scene"] .c6-errors,
 #lesson-presentation #hypothesis-student[data-presentation-kind="scene"] .c6-brief,
 #lesson-presentation #hypothesis-step-8[data-presentation-kind="scene"] :is(.c6-team-cards,.c6-rule-card),
-#lesson-presentation #hypothesis-step-7[data-presentation-kind="scene"] :is(.c6-rule-card,.c6-board-legend),
-#lesson-presentation #hypothesis-step-7[data-presentation-kind="scene"] .c6-design-board > :nth-child(n+3),
-#lesson-presentation #hypothesis-step-9[data-presentation-kind="scene"] :is(.c6-rule-card,.c6-pair-list > :nth-child(n+3)) { display: none !important; }
+#lesson-presentation #hypothesis-step-7[data-presentation-kind="scene"] .c6-rule-card,
+#lesson-presentation #hypothesis-step-9[data-presentation-kind="scene"] .c6-rule-card { display: none !important; }
 #lesson-presentation :is(#hypothesis-step-10,#hypothesis-step-6,#hypothesis-step-3)[data-presentation-kind="scene"] .c6-rule-card { display: none !important; }
 #lesson-presentation #regression-step-13[data-presentation-kind="scene"] .c8-figure svg { max-height: 30vh; }
 #lesson-presentation #regression-step-6[data-presentation-kind="scene"] .c8-visual-controls { margin-top: 10px !important; }
@@ -76,8 +75,7 @@
 .presentation-math-row { display: block; width: max-content; }
 .presentation-text-row { display: block; max-width: 100%; }
 .presentation-line .katex { white-space: nowrap; }
-.presentation-explanation[data-mode="question"] .presentation-line { padding: 14px 20px; border: 1px solid #b9c9b4; border-radius: 8px; background: #eaf0e5; }
-.presentation-explanation[data-mode="question"] .presentation-points li::marker { color: #176148; }
+
 .presentation-points { display: grid; gap: 17px; margin: 0; padding-left: 1.35em; font: 400 clamp(22px, 2.05vw, 30px)/1.35 Arial, sans-serif; }
 .presentation-points li { max-width: 46ch; padding-left: .2em; }
 .presentation-points li::marker { color: #b65c2c; }
@@ -97,64 +95,414 @@
 #lesson-presentation .presentation-part[data-presentation-kind="scene"] .c7-figure figcaption { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important; }
 #lesson-presentation .presentation-part[data-presentation-kind="scene"] .c7-visual-controls button { font-size: 16px !important; padding: 8px 12px !important; }
 #lesson-presentation .presentation-part[data-presentation-kind="scene"] .c7-brief > :is(span,h4) { display: none !important; }
-#lesson-presentation #anova-step-7[data-presentation-kind="scene"] .c7-cell-grid { zoom: .9; }
+
 #lesson-presentation #anova-step-9[data-presentation-kind="scene"] .c7-brief > .c7-gains { display: none !important; }
-#lesson-presentation #anova-step-9[data-presentation-kind="scene"] .c7-cell-grid { zoom: .88; }
+
 #lesson-presentation #anova-step-14[data-presentation-kind="scene"] .c7-brief > ol { margin-top: 0 !important; }
-#lesson-presentation #prob-step-5[data-presentation-kind="scene"] .lab-controls > :not(.interactive-only) { display: none !important; }
-#lesson-presentation #prob-step-5[data-presentation-kind="scene"] .bayes-tree-card > :not(.tree-figure) { display: none !important; }
-#lesson-presentation #prob-step-5[data-presentation-kind="scene"] .tree-figure > :not(.bayes-tree-diagram),
-#lesson-presentation #prob-step-5[data-presentation-kind="scene"] .bayes-tree-diagram > .tree-root,
-#lesson-presentation #prob-step-5[data-presentation-kind="scene"] .tree-leaves > :not(:first-child) { display: none !important; }
-#lesson-presentation #prob-step-5[data-presentation-kind="scene"] .tree-branch { padding: 8px !important; }
-#lesson-presentation #prob-step-5[data-presentation-kind="scene"] .tree-state,
-#lesson-presentation #prob-step-5[data-presentation-kind="scene"] .tree-leaf { padding: 8px !important; }
-#lesson-presentation #prob-step-5[data-presentation-kind="scene"] .bayes-tree-card { padding: 0 !important; margin: 6px 0 0 !important; border: 0 !important; background: transparent !important; }
-#lesson-presentation #prob-step-5[data-presentation-kind="scene"] .bayes-tree-diagram { display: block !important; }
-#lesson-presentation #prob-step-5[data-presentation-kind="scene"] .tree-branches { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 14px !important; padding: 0 !important; margin: 0 !important; border: 0 !important; }
-#lesson-presentation #prob-step-5[data-presentation-kind="scene"] .tree-branch { display: grid !important; grid-template-columns: minmax(0, .65fr) minmax(0, 1fr) !important; gap: 8px !important; align-items: stretch; }
-#lesson-presentation #prob-step-5[data-presentation-kind="scene"] .tree-leaves { padding: 0 !important; margin: 0 !important; border: 0 !important; }
-#lesson-presentation #prob-step-5[data-presentation-kind="scene"] .tree-branches::before,
-#lesson-presentation #prob-step-5[data-presentation-kind="scene"] .tree-branch::before,
-#lesson-presentation #prob-step-5[data-presentation-kind="scene"] .tree-state::after,
-#lesson-presentation #prob-step-5[data-presentation-kind="scene"] .tree-leaves::before,
-#lesson-presentation #prob-step-5[data-presentation-kind="scene"] .tree-leaf::before { display: none !important; }
+#lesson-presentation #prob-step-5[data-presentation-kind="scene"] .lab-controls > :not(.interactive-only),
+#lesson-presentation #prob-step-5[data-presentation-kind="scene"] .bayes-tree-card { display: none !important; }
+#lesson-presentation #prob-step-5 .lab-controls { border: 0; padding: 0; }
+#lesson-presentation #prob-step-5 .interactive-only { display: grid; grid-template-columns: minmax(0,1fr); }
+#lesson-presentation #prob-step-5 .interactive-only > :is(input,label) { grid-row: auto; }
+#lesson-presentation #prob-step-5 .slider-label { font-size: 17px; line-height: 1.3; }
+#lesson-presentation #prob-step-5 input[type=range] { margin: 3px 0 10px; }
+#lesson-presentation #prob-step-5 .prob-presets { margin: 7px 0 0; }
+#lesson-presentation #prob-step-5 button[data-bayes] { font-size: 15px; padding: 7px 10px; flex: 1; }
+.presentation-alerts { align-self: center; min-width: 0; font-size: clamp(17px,1.7vw,23px); }
+.presentation-alerts table { font-size: inherit; font-variant-numeric: tabular-nums; color: #173f36; }
+.presentation-alerts caption { font-size: .9em; font-weight: 700; text-align: left; padding: .35em 0 .65em; line-height: 1.3; }
+.presentation-alerts :is(th,td) { padding: .65em .48em; font-size: .95em; line-height: 1.3; text-align: right; vertical-align: middle; }
+.presentation-alerts tbody th { background: transparent; font-weight: 400; }
+.presentation-alerts th:first-child { text-align: left; }
+.presentation-alerts :is(th,td):last-child { color: #173f36; background: #e5eddd; font-weight: 700; }
+.presentation-alerts p { margin: .65em 0 0; color: #173f36; font-weight: 600; line-height: 1.36; }
+@media (min-width: 900px) {
+  .presentation-stage[data-part="prob-step-5"] {
+    display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.14fr);
+    align-items: center; gap: 4vw;
+  }
+}
+@media (max-width: 899px) {
+  #lesson-presentation #prob-step-5 .lab-controls .interactive-only {
+    display: grid; grid-template-columns: minmax(0,1.8fr) minmax(0,1fr); align-items: center; gap: 8px 12px;
+  }
+  #lesson-presentation #prob-step-5 .slider-label { align-items: center; gap: 5px; font-size: 15px; }
+  #lesson-presentation #prob-step-5 input[type=range] { min-width: 0; margin: 0; }
+  #lesson-presentation #prob-step-5 .prob-presets { grid-column: 1/-1; margin: 0; gap: 6px; }
+  #lesson-presentation #prob-step-5 button[data-bayes] { font-size: 14px; line-height: 1.2; padding: 6px 4px; }
+  .presentation-alerts { margin-top: 12px; }
+}
+@media (max-width: 600px) {
+  #lesson-presentation #prob-step-5 .slider-label { font-size: 14px; }
+  .presentation-alerts { font-size: 16px; }
+  .presentation-alerts :is(th,td) { font-size: 15px; padding: 6px; }
+  .presentation-alerts caption { font-size: 15px; padding: 4px 0 7px; }
+  .presentation-alerts p { margin-top: .5em; }
+}
 #lesson-presentation .presentation-part :is(.c2-scene, .c7-scene) :is(svg,img) { max-height: 40vh; object-fit: contain; }
-#lesson-presentation #prob-step-7[data-presentation-kind="scene"] :is(.c2-role-labels, .c2-assignments, .c2-team-arrow, .c2-one-team) { zoom: .78; }
+
 #lesson-presentation .presentation-part :is(.c2-scene, .c7-scene) :is(p,li) { font-size: clamp(16px, 1.5vw, 22px); line-height: 1.3; }
 @media (max-width: 600px) {
-  #lesson-presentation .presentation-part[data-presentation-kind="scene"] :is(.c6-caption,.c6-small,.c8-caption,.c8-rule-card,.c8-equation-path,.c8-residuals),
-  #lesson-presentation .presentation-part[data-presentation-kind="scene"] :is(.c6-figure,.c8-figure) figcaption { display: none !important; }
-  #lesson-presentation #hypothesis-step-1[data-presentation-kind="scene"] .c6-claim-row,
-  #lesson-presentation #hypothesis-power[data-presentation-kind="scene"] .c6-errors,
-  #lesson-presentation #hypothesis-student[data-presentation-kind="scene"] .c6-brief,
-  #lesson-presentation #hypothesis-step-8[data-presentation-kind="scene"] :is(.c6-team-cards,.c6-rule-card),
-  #lesson-presentation #hypothesis-step-9[data-presentation-kind="scene"] .c6-pair-list > :nth-child(n+3),
-  #lesson-presentation #hypothesis-step-9[data-presentation-kind="scene"] .c6-rule-card,
-  #lesson-presentation :is(#hypothesis-step-7,#hypothesis-step-10,#hypothesis-step-6,#hypothesis-step-3,#hypothesis-step-11)[data-presentation-kind="scene"] .c6-rule-card,
-  #lesson-presentation #hypothesis-step-7[data-presentation-kind="scene"] .c6-board-legend,
-  #lesson-presentation #hypothesis-step-7[data-presentation-kind="scene"] .c6-design-board > :nth-child(n+3),
-  #lesson-presentation #regression-step-9[data-presentation-kind="scene"] .c8-figure:nth-child(2),
-  #lesson-presentation #regression-step-5[data-presentation-kind="scene"] .c8-unit-path > :last-child,
-  #lesson-presentation #regression-step-6[data-presentation-kind="scene"] .c8-ladder > :last-child,
-  #lesson-presentation #regression-step-15[data-presentation-kind="scene"] .c8-brief li:last-child { display: none !important; }
+  #lesson-presentation #hypothesis-step-11[data-presentation-kind="scene"] .c6-rule-card { display: none !important; }
+  /* These charts already put their selected result above the controls. */
+  #lesson-presentation [data-chart-cue] :is(.c2-figure figcaption,.c4-figure figcaption,.c5-figure figcaption,.c4-caption,.c5-caption) { display: none !important; }
+}
+/* Keep the selected result and the graph together on narrow tablets. */
+@media (max-width: 719px) {
   #lesson-presentation #sampling-student[data-presentation-kind="scene"] .c4-result > :is(.c4-calculation,.c4-small),
   #lesson-presentation #sampling-count-event[data-presentation-kind="scene"] .c4-result > :is(.c4-visit-flow,.c4-small),
-  #lesson-presentation #sampling-step-2[data-presentation-kind="scene"] .c4-result > :is(.c4-pair-key,.c4-caption) { display: none !important; }
-  #lesson-presentation #sampling-step-5[data-presentation-kind="scene"] .c4-figure figcaption,
-  #lesson-presentation #sampling-step-4[data-presentation-kind="scene"] .c4-figure figcaption,
-  #lesson-presentation #sampling-step-3[data-presentation-kind="scene"] .c4-figure figcaption,
-  #lesson-presentation #estimation-consistency[data-presentation-kind="scene"] .c5-figure figcaption,
-  #lesson-presentation #estimation-step-9[data-presentation-kind="scene"] .c5-caption,
-  #lesson-presentation #estimation-rate-plan[data-presentation-kind="scene"] .c5-caption,
-  #lesson-presentation #estimation-step-1[data-presentation-kind="scene"] :is(.c5-order-cards,.c5-caption),
+  #lesson-presentation #sampling-step-2[data-presentation-kind="scene"] .c4-pair-key,
+  #lesson-presentation .presentation-stage :is(#estimation-step-1,#estimation-step-3) .c5-order-cards,
   #lesson-presentation #estimation-step-5[data-presentation-kind="scene"] .c5-recipe,
-  #lesson-presentation #estimation-rate-error[data-presentation-kind="scene"] :is(.c5-visit-flow,.c5-small,.c5-caption),
+  #lesson-presentation #estimation-rate-error[data-presentation-kind="scene"] :is(.c5-visit-flow,.c5-small),
   #lesson-presentation #estimation-step-10[data-presentation-kind="scene"] .c5-budget-card,
   #lesson-presentation #estimation-step-7[data-presentation-kind="scene"] .c5-sd-choice,
-  #lesson-presentation #estimation-step-3[data-presentation-kind="scene"] :is(.c5-order-cards,.c5-caption),
   #lesson-presentation #estimation-step-8[data-presentation-kind="scene"] .c5-rule-card { display: none !important; }
 }
+/* When there is room, place the calculation beside its picture. The
+   container follows the actual slide width, including with notes open. */
+.presentation-stage, .presentation-print-visual {
+  container: teaching-space / inline-size;
+  min-width: 0;
+}
+#lesson-presentation .presentation-main:has(.presentation-stage:not([hidden])) .presentation-prompt { max-width: 93ch; }
+#lesson-presentation .presentation-stage :is(.c2-visual-controls,.c4-visual-controls,.c5-visual-controls,.c6-visual-controls,.c7-visual-controls,.c8-visual-controls) {
+  margin: 0 0 10px;
+}
+#lesson-presentation .presentation-stage :is(.c2-visual-controls,.c4-visual-controls,.c5-visual-controls,.c6-visual-controls,.c7-visual-controls,.c8-visual-controls) button {
+  font-size: 16px; padding: 7px 14px; min-height: 42px;
+}
+:is(.presentation-stage,.presentation-print-visual) :is(.c4-result,.c5-result) > :first-child { margin-top: 0; }
+:is(.presentation-stage,.presentation-print-visual) :is(.c4-result,.c5-result) > :last-child { margin-bottom: 0; }
+:is(.presentation-stage,.presentation-print-visual) :is(.c4-caption,.c5-caption,.c4-figure figcaption,.c5-figure figcaption,.c2-figure figcaption) {
+  line-height: 1.42; padding: 10px 14px;
+}
+:is(.presentation-stage,.presentation-print-visual) :is(.c4-decision-card,.c5-plan-brief,.c5-sd-choice,.c5-budget-card,.c5-order-board) {
+  padding: 14px 16px;
+}
+:is(.presentation-stage,.presentation-print-visual) :is(.c4-decision-card,.c5-plan-brief,.c5-sd-choice,.c5-budget-card) > :is(h4,b,p,.c4-sample-stack,.c5-n-strip) {
+  margin: 8px 0; line-height: 1.3;
+}
+:is(.presentation-stage,.presentation-print-visual) .c5-n-strip { padding: 10px 15px; }
+/* Students first read the dots. The next slide derives the standard error. */
+:is(.presentation-stage,.presentation-print-visual) .c5-result:has(.c5-conversion-grid) .c5-rule-card { display: none !important; }
+:is(.presentation-stage,.presentation-print-visual) .c5-rule-card { padding: 10px 14px; gap: 6px; margin: 12px 0 0; }
+:is(.presentation-stage,.presentation-print-visual) :is(.c4-visit-flow,.c5-visit-flow,.c5-recipe) { gap: 10px; margin: 0; }
+:is(.presentation-stage,.presentation-print-visual) :is(.c4-visit-flow,.c5-visit-flow,.c5-recipe) > div { padding: 12px; gap: 6px; }
+:is(.presentation-stage,.presentation-print-visual) :is(.c4-inbox,.c4-outages) { padding: 12px 14px; margin-bottom: 10px; }
+:is(.presentation-stage,.presentation-print-visual) :is(.c4-days,.c4-ticket-groups) { margin-top: 10px; }
+:is(.presentation-stage,.presentation-print-visual) .c4-days span { padding: 5px 0; }
+:is(.presentation-stage,.presentation-print-visual) .c4-ticket-groups article { gap: 4px; padding: 10px; }
+:is(.presentation-stage,.presentation-print-visual) .c4-pair { gap: 4px; padding: 8px 5px; }
+:is(.presentation-stage,.presentation-print-visual) .c4-pair.selected { padding: 7px 4px; }
+:is(.presentation-stage,.presentation-print-visual) .c4-pair-key { padding: 12px; margin-bottom: 10px; }
+:is(.presentation-stage,.presentation-print-visual) .c4-core-scroll { margin: 0; }
+:is(.presentation-stage,.presentation-print-visual) .c5-order-cards > div { gap: 5px; padding: 10px 4px; }
+:is(.presentation-stage,.presentation-print-visual) .c5-target-card { gap: 3px; padding: 8px 12px; margin: 10px 0; }
+@container teaching-space (min-width: 550px) {
+  :is(.c4-result,.c5-result):has(:is(.c4-figure,.c5-figure,.c4-pairs,.c5-plan-brief,.c5-conversion-grid)) {
+    display: grid; align-items: center; align-content: center;
+    grid-template-columns: minmax(0,1fr) minmax(0,1.08fr); gap: 10px 22px;
+  }
+  :is(.c4-result,.c5-result):has(figure) { grid-template-rows: repeat(4, auto); }
+  :is(.c4-result,.c5-result):has(figure) > :not(figure) { margin: 0; align-self: end; grid-column: 1; }
+  :is(.c4-result,.c5-result):has(figure) > figure + p { align-self: start; }
+  :is(.c4-result,.c5-result):has(figure) > :is(.c4-calculation,.c4-visit-flow,.c5-recipe,.c5-budget-card,.c5-sd-choice,.c5-rule-card) { grid-row: 1; }
+  :is(.c4-result,.c5-result):has(figure) > :is(.c4-small,.c5-small) { font-size: 14px !important; line-height: 1.35; }
+  :is(.c4-result,.c5-result) :is(.c4-figure,.c5-figure) { display: contents; }
+  :is(.c4-result,.c5-result) :is(.c4-figure,.c5-figure) svg {
+    grid-column: 2; grid-row: 1 / 5; justify-self: center; width: 100%; max-width: 620px; max-height: 45vh;
+  }
+  :is(.c4-result,.c5-result) :is(.c4-figure,.c5-figure) figcaption {
+    grid-column: 1; font-size: clamp(16px,1.48cqw,20px); margin: 0; align-self: start;
+  }
+  :is(.c4-result,.c5-result):has(> figure:only-child) figcaption { grid-row: 1 / 5; align-self: center; }
+  .c4-result .c4-calculation { padding: 12px 15px; gap: 8px; }
+  .c4-result .c4-pairs { grid-column: 2; grid-row: 1 / 3; }
+  .c4-result .c4-pair-key { align-self: end; margin-bottom: 0; }
+  .c4-result:has(.c4-pairs) .c4-caption { align-self: start; margin: 0; }
+  .c4-result :is(.c4-caption,.c4-pair>span,.c4-calculation span,.c4-ticket-groups span,.c4-days b,.c4-decision-card>p),
+  .c5-result :is(.c5-caption,.c5-plan-brief>p,.c5-budget-card>p,.c5-sd-choice>p,.c5-rule-card>span,.c5-recipe span) { font-size: clamp(16px,1.43cqw,19px); }
+  .c4-result :is(.c4-board-label,.c4-pair small,.c4-ticket-groups small,.c4-days small),
+  .c5-result :is(.c5-board-label,.c5-order-cards span,.c5-order-cards small,.c5-rule-card small,.c5-visit-flow span,.c5-visit-flow small,.c5-n-strip span) {
+    font-size: 14px; line-height: 1.4;
+  }
+  .c4-result :is(.c4-caption,.c4-small), .c5-result > .c5-caption { margin: 10px 0 0; }
+  .c5-result:has(.c5-order-board) {
+    display: grid; grid-template-columns: minmax(0,1.44fr) minmax(0,1fr);
+    gap: 10px 18px; align-items: center;
+  }
+  .c5-result .c5-order-board { display: contents; }
+  .c5-result :is(.c5-board-label,.c5-order-cards,.c5-target-card) { grid-column: 1; margin: 0; }
+  .c5-result .c5-order-board > .c5-board-label { align-self: end; }
+  .c5-result .c5-order-board > .c5-order-cards { align-self: start; }
+  .c5-result .c5-order-board > .c5-rule-card { grid-column: 2; grid-row: 1 / span 2; align-self: end; margin: 0; }
+  .c5-result:has(.c5-order-board) > .c5-caption { grid-column: 2; grid-row: 3; align-self: start; margin: 0; }
+  .c5-result:has(.c5-order-board) .c5-order-cards { grid-row: 3; }
+  .c5-result:has(.c5-plan-brief) { grid-template-columns: minmax(0,1.42fr) minmax(0,1fr); }
+  .c5-result:has(.c5-plan-brief) .c5-plan-brief { margin: 0; }
+  .c5-result:has(.c5-conversion-grid) > :is(.c5-visit-flow,.c5-conversion-grid,.c5-small) { grid-column: 1; }
+  .c5-result:has(.c5-conversion-grid) .c5-small { font-size: 14px !important; line-height: 1.35; margin: 0; }
+  .c5-result:has(.c5-conversion-grid) .c5-caption { grid-column: 2; grid-row: 1 / 4; margin: 0; align-self: center; }
+  .c5-result .c5-conversion-grid { margin: 0 auto; width: min(100%,440px); gap: 7px 10px; }
+  .c5-result .c5-conversion-grid > div { gap: 3px; }
+  .c5-result .c5-conversion-grid i { width: 100%; max-width: 13px; }
+  .c5-result .c5-rule-card b { font-size: clamp(20px,2cqw,28px); }
+  .c2-scene > .c2-figure { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap: 22px; align-items: center; max-width: none; margin: 0; }
+  .c2-scene > .c2-figure figcaption { font-size: clamp(16px,1.6cqw,22px); margin: 0; }
+}
+
+/* Keep each before-and-after comparison in the same place as the learner
+   changes the data. Narrow columns stack on a small display. */
+:is(.presentation-stage,.presentation-print-visual) :is(.c6-result,.c7-result,.c8-result) > :first-child { margin-top: 0; }
+:is(.presentation-stage,.presentation-print-visual) :is(.c6-result,.c7-result,.c8-result) > :last-child { margin-bottom: 0; }
+:is(.presentation-stage,.presentation-print-visual) :is(.c6-brief,.c7-brief,.c8-brief,.c6-rule-card) { padding: 14px 16px; }
+:is(.presentation-stage,.presentation-print-visual) :is(.c6-brief,.c7-brief,.c8-brief) :is(h4,p,ol) { margin: 8px 0; }
+:is(.presentation-stage,.presentation-print-visual) :is(.c6-decision,.c7-brief,.c8-brief) ol li { margin: 10px 0; line-height: 1.36; }
+:is(.presentation-stage,.presentation-print-visual) :is(.c6-claim-row,.c6-rule-card,.c8-unit-path,.c7-cell-grid,.c7-average-grid,.c7-sum) {
+  margin: 9px 0; gap: 10px;
+}
+:is(.presentation-stage,.presentation-print-visual) :is(.c6-claim-row>div,.c7-cell-grid article,.c7-average-grid>div,.c7-additive-stack>div,.c7-sum,.c8-unit-path>div,.c8-ladder>div) {
+  padding: 9px 12px; gap: 6px;
+}
+:is(.presentation-stage,.presentation-print-visual) :is(.c7-average-grid,.c7-cell-grid,.c8-unit-path) :is(b,small) { line-height: 1.28; }
+:is(.presentation-stage,.presentation-print-visual) .c6-claim-row b { margin: 6px 0; }
+:is(.presentation-stage,.presentation-print-visual) .c6-rule-card { gap: 6px; }
+:is(.presentation-stage,.presentation-print-visual) .c8-figure { margin: 0 auto; }
+:is(.presentation-stage,.presentation-print-visual) .c8-ladder p { gap: 5px; line-height: 1.35; }
+:is(.presentation-stage,.presentation-print-visual) .c8-ladder { gap: 8px; }
+:is(.presentation-stage,.presentation-print-visual) .c2-role-labels { margin-top: 0; }
+:is(.presentation-stage,.presentation-print-visual) .c2-assignments>div { padding-block: 5px; }
+:is(.presentation-stage,.presentation-print-visual) .c2-one-team { padding: 10px; }
+@container teaching-space (min-width: 690px) {
+  :is(.c6-brief,.c7-brief,.c8-brief) > span, .c6-rule-card > span { font-size: 14px; }
+  :is(.c6-brief,.c7-brief,.c8-brief) :is(p,li), .c7-cell-grid span, .c7-average-grid span,
+  .c6-claim-row span, .c6-rule-card small, .c8-ladder p, .c8-unit-path span {
+    font-size: clamp(16px,1.48cqw,20px); line-height: 1.4;
+  }
+  :is(.c7-cell-grid,.c7-average-grid,.c8-unit-path) small { font-size: 15px; }
+  [data-part="hypothesis-step-11"] .c6-result,
+  [data-part="regression-step-13"] .c8-result {
+    display: grid; grid-template-columns: minmax(0,1.12fr) minmax(0,1fr); align-items: center; gap: 16px;
+  }
+  [data-part="hypothesis-step-11"] .c6-result > .c6-brief { margin: 0; }
+  [data-part="regression-step-13"] .c8-result > .c8-unit-path { margin: 0; }
+  [data-part="regression-step-13"] .c8-result > .c8-figure { width: 100%; }
+  #lesson-presentation #regression-step-13[data-presentation-kind="scene"] .c8-figure svg { max-height: 44vh; }
+  [data-part="regression-step-13"] .c8-result > .c8-figure:only-of-type:not(:has(~.c8-unit-path)) { grid-column: 1 / -1; }
+  [data-part="anova-step-9"] .c7-brief:has(.c7-average-grid) {
+    display: grid; grid-template-columns: minmax(0,1.06fr) minmax(0,1fr); align-items: center; gap: 10px 16px;
+  }
+  [data-part="anova-step-9"] .c7-cell-grid { grid-column: 1; grid-row: 1 / 3; }
+  [data-part="anova-step-9"] :is(.c7-average-grid,.c7-sum) { grid-column: 2; margin: 0; }
+  [data-part="anova-step-9"] .c7-average-grid { grid-template-columns: minmax(0,1fr); }
+  [data-part="anova-step-9"] .c7-average-grid > div { gap: 2px; }
+  [data-part="anova-step-9"] .c7-sum { padding: 5px 10px; }
+  [data-part="regression-step-6"] .c8-ladder { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  [data-part="regression-step-5"] .c8-unit-path > div:last-child:nth-child(3) { grid-column: 1/-1; }
+  [data-part="regression-step-5"] .c8-unit-path { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  [data-part="regression-step-6"] .c8-ladder>div { gap: 14px; padding: 15px; }
+  [data-part="regression-step-6"] .c8-ladder p { margin: 0; gap: 8px; }
+  [data-part="regression-step-6"] .c8-ladder p b { font-size: 1.18em; }
+  [data-part="prob-step-7"] :is(.c2-role-labels,.c2-assignments,.c2-team-arrow,.c2-one-team) { margin-block: 3px; }
+}
+@container teaching-space (max-width: 689px) {
+  .c7-brief .c7-average-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .c7-brief :is(.c7-cell-grid article,.c7-average-grid>div) { padding: 7px; gap: 3px; }
+  .c7-brief :is(.c7-cell-grid,.c7-average-grid) b { font-size: 20px; }
+  .c7-brief :is(.c7-cell-grid,.c7-average-grid) { margin: 6px 0; gap: 6px; }
+  .c7-brief .c7-sum { margin: 0; padding: 5px 7px; }
+  .c8-result .c8-unit-path { gap: 6px; }
+  [data-part="regression-step-13"] .c8-unit-path > div {
+    grid-template-columns: minmax(0,1fr) auto; gap: 2px 6px; padding: 6px 10px; align-items: center;
+  }
+  [data-part="regression-step-13"] .c8-unit-path small { grid-column: 1/-1; font-size: 14px; }
+  [data-part="regression-step-13"] .c8-unit-path b { font-size: 19px; }
+  [data-part="sampling-student"] .c4-calculation { gap: 7px; padding: 10px; margin-bottom: 10px; }
+  [data-part="sampling-student"] .c4-figure { margin-top: 10px; }
+  [data-part="sampling-student"] .c4-result > .c4-small { margin: 6px 0; }
+}
+@media (max-width: 600px) {
+  #lesson-presentation .presentation-stage :is(.c2-visual-controls,.c4-visual-controls,.c5-visual-controls,.c6-visual-controls,.c7-visual-controls,.c8-visual-controls) {
+    display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; margin: 0 0 8px;
+  }
+  #lesson-presentation .presentation-stage :is(.c2-visual-controls,.c4-visual-controls,.c5-visual-controls,.c6-visual-controls,.c7-visual-controls,.c8-visual-controls) button {
+    min-width: 0; min-height: 43px; line-height: 1.24; padding: 6px 8px !important; font-size: 15px !important; text-align: center;
+  }
+  #lesson-presentation .presentation-stage button:last-child:nth-child(odd) { grid-column: 1/-1; }
+  #lesson-presentation .presentation-stage :is(.c4-sample-stack,.c4-ticket-groups) { gap: 5px; }
+  #lesson-presentation .presentation-stage .c4-sample-stack i { padding: 9px 4px; }
+  #lesson-presentation .presentation-stage .c4-figure { margin: 6px auto; }
+  #lesson-presentation .presentation-stage :is(.c4-figure,.c5-figure) figcaption { margin-top: 5px; }
+  #lesson-presentation .presentation-stage #estimation-step-6 .c5-figure svg { max-height: 38vh; }
+  #lesson-presentation .presentation-stage :is(.c6-decision,.c7-brief,.c8-brief) li { margin: 9px 0; line-height: 1.3; }
+  #lesson-presentation .presentation-stage :is(.c7-brief,.c6-brief,.c8-brief,.c5-plan-brief,.c4-decision-card) { padding: 9px 10px; }
+  #lesson-presentation .presentation-stage .c8-ladder p { margin: 0; }
+  #lesson-presentation .presentation-stage .c8-ladder > div { padding: 8px; gap: 9px; }
+  #lesson-presentation .presentation-stage .c8-unit-path > div { padding: 7px 9px; gap: 2px; }
+}
+
+/* Preserve every person in the paired example, including the zero change.
+   A narrow screen shows each subtraction in a row, in the same order. */
+:is(.presentation-stage,.presentation-print-visual) .c6-design-board { gap: 5px; margin-top: 8px; }
+:is(.presentation-stage,.presentation-print-visual) .c6-design-board span { padding: 5px; font-size: clamp(16px,1.42cqw,20px); }
+:is(.presentation-stage,.presentation-print-visual) .c6-design-board b { line-height: 1; }
+:is(.presentation-stage,.presentation-print-visual) .c6-board-legend {
+  margin-top: 8px; gap: 3px; line-height: 1.36; font-size: clamp(16px,1.42cqw,20px);
+}
+:is(.presentation-stage,.presentation-print-visual) .c6-pair-list { margin-top: 9px; gap: 6px; }
+:is(.presentation-stage,.presentation-print-visual) .c6-pair-list > div { gap: 3px; padding: 6px 4px; }
+:is(.presentation-stage,.presentation-print-visual) .c6-pair-list b { font-size: clamp(17px,1.64cqw,24px); }
+:is(.presentation-stage,.presentation-print-visual) .c6-pair-list strong { font-size: clamp(21px,1.9cqw,28px); }
+@container teaching-space (max-width: 689px) {
+  .c6-brief .c6-pair-list { grid-template-columns: 1fr; gap: 3px; }
+  .c6-brief .c6-pair-list > div {
+    grid-template-columns: 1fr 1.1fr .55fr 1.48fr; gap: 2px; padding: 5px; align-items: center;
+  }
+  .c6-brief .c6-pair-list strong::before { content: '= '; }
+  .c6-brief .c6-pair-list strong { font-size: 18px; }
+  #lesson-presentation .c6-brief .c6-claim-row { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+  #lesson-presentation .c6-claim-row > div { padding: 7px 8px; }
+  #lesson-presentation .c6-claim-row b { font-size: 21px; }
+  #lesson-presentation .c6-claim-row p { line-height: 1.3; margin: 0; }
+  .c6-result .c6-brief > h4 { font-size: 22px; }
+}
+.presentation-stage #hypothesis-step-7 .c6-brief > span { display: none; }
+.presentation-stage #hypothesis-step-7 .c6-brief > h4 { margin-top: 0; }
+.presentation-stage #hypothesis-step-7 .c6-design-board > div { padding-bottom: 5px; }
+.presentation-stage #hypothesis-step-7 .c6-brief { max-width: 850px; margin-inline: auto; }
+@container teaching-space (min-width: 570px) {
+  .presentation-stage #hypothesis-step-7 .c6-board-legend { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+}
+@container teaching-space (max-width: 689px) {
+  /* The title and prompt already give the full dispatch question. */
+  #lesson-presentation #hypothesis-step-1 .c6-brief > :is(h4,span) { display: none; }
+  #lesson-presentation #hypothesis-step-1 .c6-claim-row :is(span,p) { font-size: 15px; }
+  #lesson-presentation #hypothesis-step-1 .c6-rule-card { gap: 5px; margin: 0; padding: 9px; }
+  #lesson-presentation #hypothesis-step-1 .c6-rule-card small { font-size: 15px; line-height: 1.35; }
+  #lesson-presentation #hypothesis-step-1 .c6-rule-card span { font-size: 14px; }
+}
+.presentation-stage .c6-rate-lanes { gap: 16px; margin-top: 12px; }
+.presentation-stage .c6-rate-lanes > div { gap: 7px; }
+.presentation-stage .c6-rate-lanes small { font-size: 14px; }
+@media (max-width: 600px) {
+  /* Keep the data, skip the repeated case labels inside short-screen diagrams. */
+  #lesson-presentation .presentation-stage :is(.c6-brief,.c8-brief) > span,
+  #lesson-presentation .presentation-stage :is(#hypothesis-step-6,#hypothesis-step-7,#hypothesis-step-9,#hypothesis-step-10,#hypothesis-step-12,#regression-step-5,#regression-step-15) :is(.c6-brief,.c8-brief) > h4 { display: none; }
+  #lesson-presentation .presentation-stage :is(.c6-decision,.c7-brief,.c8-brief) ol { padding-left: 20px; margin-block: 0; }
+  #lesson-presentation .presentation-stage :is(.c6-decision,.c7-brief,.c8-brief) li:first-child { margin-top: 0; }
+  #lesson-presentation .presentation-stage :is(.c6-decision,.c7-brief,.c8-brief) li:last-child { margin-bottom: 0; }
+  #lesson-presentation .presentation-stage :is(.c6-decision,.c7-brief,.c8-brief) li { margin-block: 6px; }
+  #lesson-presentation .presentation-stage :is(.c6-decision,.c8-brief) > h4 { margin: 6px 0; font-size: 20px; }
+  #lesson-presentation .presentation-stage :is(.c7-visual-controls,.c8-visual-controls) button { line-height: 1.24 !important; }
+}
+
+/* Label sizes apply to the live scene, leaving the reading lesson in its
+   original type scale. Compact cards first, before applying any zoom. */
+#lesson-presentation .presentation-stage :is(.c2-outcome-grid article>span,.c2-brief article>span,
+ .c2-contributions div>b,.c2-role-labels,.c2-one-team b,.c4-board-label,.c4-decision-card>span,
+ .c4-visit-flow span,.c4-visit-flow small,.c5-visit-flow span,.c5-visit-flow small,
+ .c5-target-card small,.c5-sd-choice>span,.c5-plan-brief>span,.c5-budget-card>span,.c5-ruler-labels,
+ .c6-pair-list span,.c6-pair-list small,.c6-ruler-labels,.c7-units span,.c7-units small,
+ .c7-counts span,.c7-counts small,.c7-residuals span,.c7-residuals small) {
+  font-size: 14px; line-height: 1.32;
+}
+#lesson-presentation .presentation-stage :is(.c4-small,.c5-small) { font-size: 14px !important; line-height: 1.35; }
+body .c4-core-scroll table { min-width: 0; }
+body .c4-core-scroll :is(th,td) { white-space: normal; font-size: 14px; line-height: 1.35; }
+@media (max-width: 600px) {
+  body .c4-core-scroll :is(th,td) { padding: 7px 4px; }
+  body .c4-core-scroll table { overflow-wrap: anywhere; }
+}
+@container teaching-space (min-width: 690px) {
+  .c4-core-scroll :is(table,th,td) { font-size: clamp(16px,1.6cqw,20px); }
+  .c4-core-scroll :is(th,td) { padding: 8px; }
+  [data-part="hypothesis-step-1"] .c6-brief {
+    display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap: 10px 16px; align-items: start;
+  }
+  [data-part="hypothesis-step-1"] .c6-brief > :is(span,h4) { grid-column: 1/-1; margin: 0; }
+  [data-part="hypothesis-step-1"] .c6-brief > :is(.c6-claim-row,.c6-rule-card,.c6-sealed) { margin: 0; }
+  [data-part="hypothesis-step-1"] .c6-claim-row > div > p { margin: 0; }
+  [data-part="hypothesis-step-1"] .c6-claim-row > div > b { font-size: 22px; }
+  .c2-scene .c2-outcome-grid { margin: 8px 0; }
+  [data-part="prob-step-7"] .c2-assignments { gap: 4px; }
+  [data-part="prob-step-7"] .c2-assignments > div { padding-block: 3px; }
+  [data-part="prob-step-7"] .c2-one-team { padding: 10px; gap: 5px; }
+  [data-part="prob-step-7"] .c2-team-arrow { font-size: 24px; line-height: 1; }
+  .c2-scene .c2-paths { margin: 6px 0; }
+  .c2-scene .c2-contributions { margin-block: 12px; }
+  .c4-result .c4-ticket-groups b { font-size: 25px; line-height: 1.22; }
+  .c4-result .c4-ticket-groups article { padding: 7px 10px; }
+  .c6-figure { margin: 5px auto; }
+}
+@container teaching-space (max-width: 689px) {
+  .c2-scene :is(.c2-compare-cards,.c2-choice-stages,.c2-brief,.c2-outcome-grid) { gap: 9px; margin-block: 8px; }
+  .c2-scene :is(.c2-compare-cards,.c2-choice-stages,.c2-brief) article { padding: 10px 12px; gap: 5px; }
+  .c2-scene .c2-choice-stages article { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 0 8px; }
+  .c2-scene .c2-choice-stages strong { grid-column: 2; grid-row: 1 / 3; padding-left: 14px; border-left: 1px solid #aac0ac; font-size: 34px; }
+  #lesson-presentation .c2-scene :is(.c2-choice-stages,.c2-compare-cards) h4 { margin: 0; font-size: 20px; }
+  #lesson-presentation .c2-scene :is(.c2-choice-stages,.c2-compare-cards) p { margin: 5px 0 0; }
+  .c2-scene .c2-brief strong { font-size: 25px; }
+  .c2-scene .c2-figure { margin: 4px 0; }
+  .c2-scene .c2-figure figcaption { font-size: 16px; margin-top: 6px; padding: 7px 9px; }
+  .c2-scene .c2-figure svg { max-height: 32vh !important; }
+  .c2-scene .c2-assignments { gap: 4px; }
+  .c2-scene .c2-assignments > div { padding-block: 3px; }
+  .c2-scene .c2-team-arrow { font-size: 25px; margin: 2px; }
+  .c2-scene .c2-one-team { gap: 5px; padding: 7px; }
+  .c4-result .c4-days { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 5px; }
+  .c4-result .c4-days > div { padding: 4px 0; }
+  .c4-result .c4-days span { font-size: 16px; padding: 3px 0; line-height: 1; }
+  .c4-result .c4-days span br { display: none; }
+  .c4-result :is(.c4-days b,.c4-days small,.c4-ticket-groups span,.c4-ticket-groups small,.c4-pair small),
+  .c5-result :is(.c5-board-label,.c5-n-strip span,.c5-rule-card span,.c5-rule-card small),
+  .c6-result .c6-brief > span,.c8-result .c8-brief > span,.c8-result .c8-unit-path span,
+  .c7-result :is(.c7-average-grid,.c7-cell-grid,.c7-additive-stack) :is(span,small) { font-size: 14px; line-height: 1.3; }
+  .c4-result .c4-ticket-groups b { font-size: 21px; letter-spacing: 2px; line-height: 1.3; }
+  .c4-result .c4-inbox,.c4-result .c4-outages { padding: 9px; }
+  .c4-result .c4-small { margin: 6px 0 0; }
+  .c5-result :is(.c5-plan-brief,.c5-sd-choice,.c5-budget-card) :is(p,h4) { margin: 5px 0; }
+  .c5-result .c5-figure figcaption,.c4-result .c4-figure figcaption { padding: 7px 9px; font-size: 16px; line-height: 1.34; }
+  .c6-result .c6-sealed { padding: 12px; line-height: 1.42; margin-top: 10px; }
+  .c6-result .c6-decision li,.c8-result .c8-brief li { font-size: 16px; }
+}
+@media screen and (min-width: 900px) and (max-height: 820px) {
+  #lesson-presentation .presentation-explanation:has(.presentation-math) .presentation-points li { max-width: 62ch; }
+  #lesson-presentation .presentation-line:has(.presentation-math) { margin-bottom: 14px; }
+}
+@media screen and (min-width: 601px) and (max-width: 740px) {
+  #lesson-presentation #regression-step-13 .c8-visual-controls { display: grid; grid-template-columns: 1fr 1fr; }
+  #lesson-presentation #regression-step-13 .c8-visual-controls button { padding-inline: 4px; }
+}
+/* When browser controls take part of the projector height, use the spare
+   width and tighten gaps before reducing any text. */
+@media screen and (min-width: 730px) and (max-height: 700px) {
+  #lesson-presentation :is(.presentation-toolbar,.presentation-controls) { padding-block: 5px; }
+  #lesson-presentation .presentation-layout { padding-block: 8px; }
+  #lesson-presentation .presentation-title { font-size: clamp(29px,2.7vw,35px); margin-bottom: 7px; }
+  #lesson-presentation .presentation-prompt { font-size: 18px; margin-bottom: 8px; }
+  #lesson-presentation .presentation-stage :is(.c4-result,.c5-result) > figure svg { max-height: 43vh; }
+  #lesson-presentation .c4-ticket-groups { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  #lesson-presentation .c4-result .c4-ticket-groups article { padding-block: 14px; }
+  #lesson-presentation .c4-days span { line-height: 1; }
+  #lesson-presentation .c4-pair { padding-block: 6px; }
+  #lesson-presentation .c4-pair.selected { padding-block: 5px; }
+  #lesson-presentation .presentation-graphic { margin: 8px auto; }
+  #lesson-presentation .presentation-graphic .learning-figure svg { max-height: 46vh; }
+  #lesson-presentation .presentation-line { margin-bottom: 14px; }
+  #lesson-presentation .presentation-points { gap: 10px; }
+  #lesson-presentation .presentation-points li { max-width: 62ch; }
+  #lesson-presentation .presentation-stage :is(.c6-brief,.c7-brief) { margin-bottom: 0; padding-block: 10px; }
+  #lesson-presentation .presentation-stage :is(.c6-rate-lanes,.c6-ruler-labels) { margin-top: 6px; }
+  #lesson-presentation .c6-brief h4 { margin-block: 5px; }
+  #lesson-presentation .presentation-stage .c8-unit-path > div { padding-block: 6px; gap: 3px; }
+  #lesson-presentation .c7-additive-stack { gap: 7px; }
+  #lesson-presentation .presentation-stage .c2-person { width: 30px; height: 30px; }
+  #lesson-presentation .presentation-stage .c2-one-team { padding: 6px; gap: 4px; }
+  #lesson-presentation .c5-result .c5-conversion-grid { gap: 5px 10px; }
+  #lesson-presentation .presentation-stage .c5-visit-flow > div { padding-block: 8px; }
+}
+
 #printed-slides { display: none; }
 @media (max-width: 800px) {
   .presentation-toolbar { flex-wrap: wrap; padding: 8px 12px; }
@@ -171,8 +519,30 @@
   .presentation-prompt { font-size: 18px; }
   .presentation-explanation { min-height: 0; margin: 12px 0; }
   .presentation-line { font-size: 22px; margin-bottom: 16px; overflow-wrap: anywhere; }
-  .presentation-explanation[data-mode="question"] .presentation-line { padding: 12px 15px; }
+
   .presentation-points { font-size: 18px; gap: 10px; }
+}
+/* A compact landscape tablet still has room for two columns.
+   Give the counts and the sample pairs space before the explanation. */
+@media screen and (min-width: 730px) and (max-width: 1023px) and (max-height: 700px) {
+  #lesson-presentation .presentation-layout { padding-block: 6px; }
+  #lesson-presentation .presentation-title { font-size: 29px; margin-bottom: 6px; }
+  #lesson-presentation .presentation-prompt { margin-bottom: 6px; }
+  #lesson-presentation .presentation-graphic { margin-block: 5px; }
+  #lesson-presentation .presentation-graphic .learning-figure svg { max-height: 41vh; }
+  #lesson-presentation .c4-result:has(.c4-visit-flow),
+  #lesson-presentation .c5-result:has(.c5-conversion-grid) { grid-template-columns: minmax(0,1.33fr) minmax(0,1fr); gap: 5px 12px; }
+  #lesson-presentation .c4-result:has(.c4-visit-flow) .c4-small { margin-block: 0; }
+  #lesson-presentation .presentation-stage .c4-pairs { row-gap: 6px; }
+  #lesson-presentation .presentation-stage .c4-pair { padding-block: 3px; }
+  #lesson-presentation .presentation-stage .c5-conversion-grid { row-gap: 3px; }
+  #lesson-presentation .c5-result .c5-conversion-grid > div { row-gap: 2px; }
+  #lesson-presentation .c5-result .c5-conversion-grid i { max-width: 11px; }
+  #lesson-presentation .c5-result .c5-plan-brief, #lesson-presentation .presentation-stage .c7-brief { padding-block: 7px; }
+  #lesson-presentation .c5-plan-brief :is(h4,p,.c5-n-strip) { margin-block: 5px; }
+  #lesson-presentation .c5-plan-brief h4, #lesson-presentation .c6-brief h4 { font-size: 22px; }
+  #lesson-presentation .c6-brief .c6-rule-card { padding: 9px 10px; }
+  #lesson-presentation .c6-brief .c6-rule-card b { font-size: 21px; }
 }
 @media (max-width: 600px) {
   .presentation-graphic { margin: 10px auto; }
@@ -200,28 +570,86 @@
   .presentation-line .presentation-math { font-size: .8em; }
   .presentation-points { font-size: 17px; }
 }
+/* On short phones, keep body copy and mathematics at least 16px.
+   Let the slide scroll if a learner requests larger type. */
+@media screen and (max-width: 420px) and (max-height: 660px) {
+  #lesson-presentation .presentation-layout { padding: 6px 10px; }
+  #lesson-presentation .presentation-title { font-size: 22px; padding-left: 10px; border-left-width: 4px; }
+  .presentation-explanation { margin: 8px 0; }
+  .presentation-line { font-size: 18px; margin-bottom: 10px; }
+  .presentation-line .presentation-math { font-size: 16px; gap: 4px; }
+  .presentation-points { font-size: 16px; gap: 7px; padding-left: 1.16em; }
+  .presentation-points li { padding-left: 0; }
+  .presentation-prompt { line-height: 1.26; }
+  body .presentation-graphic:has(.learning-figure) { margin: 6px auto; }
+  body .presentation-graphic .learning-figure :is(figcaption,p) { line-height: 1.28; }
+  #lesson-presentation .presentation-stage :is(.c6-decision,.c7-brief,.c8-brief) li { line-height: 1.23; margin-bottom: 3px; }
+  #lesson-presentation .c6-brief .c6-pair-list > div { padding: 3px 4px; }
+  #lesson-presentation #anova-step-9 .c7-cell-grid article { padding: 4px; gap: 2px; }
+  #lesson-presentation #anova-step-9 .c7-cell-grid article small { display: none; }
+  #lesson-presentation #regression-step-13 .c8-unit-path small { display: none; }
+  #lesson-presentation #regression-step-6 .c8-ladder { gap: 5px; }
+  #lesson-presentation #regression-step-6 .c8-ladder > div { padding: 5px 7px; }
+}
+/* Short phones keep the question, result and controls together. The wider
+   layouts retain the extra class and section label above each visual. */
+@media screen and (max-width: 420px) and (max-height: 600px) {
+  #lesson-presentation .presentation-main:has(:is(.presentation-stage,.presentation-graphic):not([hidden])) .presentation-phase {
+    position: absolute; clip-path: inset(50%); block-size: 1px; overflow: hidden;
+  }
+  #lesson-presentation .presentation-stage :is(.c5-order-board,.c5-plan-brief,.c6-brief,.c7-brief,.c8-brief,.c6-figure,.c7-figure,.c8-figure) { margin-block: 0; }
+  #lesson-presentation .presentation-stage :is(.c5-order-board,.c6-brief,.c7-brief,.c8-brief,.c4-decision-card,.c5-plan-brief) { padding: 6px; }
+  #lesson-presentation .presentation-stage :is(.c4-sample-stack,.c6-claim-row,.c5-target-card,.c4-decision-card p,.c5-plan-brief h4,.c5-plan-brief p) { margin: 4px 0; gap: 4px; }
+  #lesson-presentation .presentation-stage :is(.c6-rule-card,.c5-target-card,.c5-rule-card,.c5-n-strip) { padding: 6px; gap: 3px; margin-block: 4px; }
+  #lesson-presentation .presentation-stage :is(.c4-pairs,.c4-pair) { gap: 3px; }
+  #lesson-presentation .presentation-stage .c4-pair { padding: 3px 1px; }
+  #lesson-presentation .presentation-stage .c4-pair :is(b,span,small) { line-height: 1.12; min-height: 0; }
+  #lesson-presentation .presentation-stage .c4-pair > span { font-size: 15px; }
+  #lesson-presentation .presentation-stage .c4-pair small { font-size: 14px; }
+  #lesson-presentation .presentation-stage :is(.c4-decision-card,.c5-order-board,.c6-brief,.c7-brief,.c8-brief) :is(p,span) { line-height: 1.25; }
+  #lesson-presentation .presentation-stage .c2-person { width: 34px; height: 34px; }
+}
+
 @media print {
   @page { size: A4 landscape; margin: 12mm; }
   html.printing-presentation body > * { display: none !important; }
   html.printing-presentation body > #printed-slides { display: block !important; }
-  #printed-slides > section { box-sizing: border-box; min-height: 160mm; break-after: page; page-break-after: always; color: #173f36; font: 20pt/1.4 Arial, sans-serif; }
-  #printed-slides > section:last-child { break-after: auto; }
-  #printed-slides h2 { font: 500 28pt/1.2 Georgia, serif; margin: 0 0 12mm; padding-left: 5mm; border-left: 4pt solid #b65c2c; }
-  #printed-slides .presentation-print-prompt { font: 20pt/1.3 Arial, sans-serif; color: #385b4c; margin: 0 0 8mm; }
-  #printed-slides .presentation-print-line { font: 24pt/1.3 Georgia, serif; margin: 8mm 0; }
-  #printed-slides .presentation-print-line .presentation-math { display: block; max-width: 100%; overflow: visible; font-size: .85em; }
-  #printed-slides .presentation-print-points { font: 21pt/1.35 Arial, sans-serif; margin-top: 10mm; }
-  #printed-slides .presentation-print-points li { margin-bottom: 6mm; }
-  #printed-slides .presentation-print-page > :is(.c2-scene, .c7-scene) { border: 0; padding: 0; background: none; }
-  #printed-slides .c7-figure figcaption { font-size: 12pt; }
-  #printed-slides .table-scroll { overflow: visible; }
-  #printed-slides table { font-size: 14pt; }
-  #printed-slides svg { max-height: 120mm; max-width: 100%; }
-  #printed-slides .presentation-print-scene > :is(.reading-prediction, .reading-core, .c2-worked-core, .c2-check, .c2-takeaway) { display: none !important; }
-  #printed-slides .presentation-print-reason > * { display: none !important; }
-  #printed-slides .presentation-print-reason > :is(h3, .reading-prediction, .reading-core, .c2-worked-core, .c2-check, .c2-takeaway) { display: block !important; }
-  #printed-slides .presentation-print-bayes.presentation-print-scene > :is(.c2-lab-details, .decision-callout) { display: none !important; }
-  #printed-slides .presentation-print-bayes.presentation-print-reason > :is(.c2-lab-details, .decision-callout) { display: block !important; }
+  html.printing-presentation,html.printing-presentation body {
+    display:block; height:auto !important; overflow:visible !important; padding:0; margin:0; background:white;
+  }
+  #printed-slides > section {
+    display:flow-root; box-sizing:border-box; padding:0; margin:0; min-height:160mm;
+    break-after:page; break-inside:avoid; color:#173f36; font:17pt/1.4 Arial,sans-serif;
+  }
+  #printed-slides > section:last-child { break-after:auto; }
+  #printed-slides h2 { font:500 24pt/1.15 Georgia,serif; margin:0 0 6mm; padding-left:4mm; border-left:3pt solid #b65c2c; }
+  #printed-slides .presentation-print-prompt { font:18pt/1.28 Arial,sans-serif; color:#385b4c; margin:0 0 6mm; max-width:none; }
+  #printed-slides .presentation-print-line { font:22pt/1.27 Georgia,serif; margin:6mm 0; }
+  #printed-slides .presentation-print-line .presentation-math { display:grid; gap:2mm; max-width:100%; overflow:visible; font-size:.85em; }
+  #printed-slides .presentation-math-row { width:100%; }
+  #printed-slides .presentation-print-points { font:18pt/1.34 Arial,sans-serif; margin:8mm 0 0; }
+  #printed-slides .presentation-print-points li { margin-bottom:4mm; }
+  #printed-slides .presentation-print-view { font:bold 13pt/1.3 Arial,sans-serif; color:#275646; margin:0 0 3mm; }
+  #printed-slides .presentation-print-visual { font:12pt/1.35 Arial,sans-serif; }
+  #printed-slides .presentation-print-visual :is(.c2-figure,.bayes-tree-card,.c6-figure,.c7-figure,.c8-figure) { margin:0 auto; }
+  #printed-slides .table-scroll { overflow:visible; }
+  #printed-slides table { font-size:12pt; }
+  #printed-slides svg { max-height:95mm; max-width:100%; }
+  #printed-slides .learning-figure { padding-block:4mm; margin:3mm auto; font-size:13pt; }
+  #printed-slides .learning-figure svg { max-height:75mm; }
+  #printed-slides .presentation-print-visual :is(.c6-caption,.c6-small,.c8-caption,.c8-rule-card,.c8-equation-path,.c8-residuals),
+  #printed-slides .presentation-print-visual :is(.c6-figure,.c7-figure,.c8-figure) figcaption,
+  #printed-slides [data-part="regression-step-9"] .c8-figure:nth-child(2),
+  #printed-slides [data-part="hypothesis-power"] .c6-errors,
+  #printed-slides [data-part="hypothesis-student"] .c6-brief,
+  #printed-slides [data-part="hypothesis-step-8"] :is(.c6-team-cards,.c6-rule-card),
+  #printed-slides [data-part="hypothesis-step-7"] .c6-rule-card,
+  #printed-slides [data-part="hypothesis-step-9"] .c6-rule-card,
+  #printed-slides :is([data-part="hypothesis-step-10"],[data-part="hypothesis-step-6"],[data-part="hypothesis-step-3"]) .c6-rule-card,
+  #printed-slides .c7-brief > :is(span,h4),
+  #printed-slides [data-part="anova-step-9"] .c7-gains { display:none !important; }
+  #printed-slides [data-part="prob-step-7"] :is(.c2-assignments,.c2-one-team,.c2-team-arrow,.c2-role-labels) { zoom:.86; }
+  #printed-slides .presentation-alerts { max-width: 185mm; margin: 8mm auto; font-size: 16pt; }
 }
 
 

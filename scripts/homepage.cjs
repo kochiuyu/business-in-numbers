@@ -22,9 +22,13 @@ function legacyRedirect(ids) {
 `;
 }
 
-function build(dist) {
+function writeBookmarks(dist) {
   const lesson = fs.readFileSync(path.join(dist, 'descriptive-statistics.html'), 'utf8');
   const ids = [...new Set([...lesson.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]))].sort();
+  fs.writeFileSync(path.join(dist, 'legacy-class-one.js'), legacyRedirect(ids));
+}
+
+function build(dist) {
   let home = intro.build()
     .replace(/id="main"/g, 'id="start-here-main"')
     .replace(/href="#main"/g, 'href="#start-here-main"')
@@ -34,8 +38,7 @@ function build(dist) {
   // Run before content paints. The redirect is limited to real Class 1 anchors.
   home = home.replace('<head>', '<head><script src="legacy-class-one.js"></script>');
   home = home.replace('<noscript>', '<noscript><p class="no-script">Following an older Class 1 bookmark? <a href="descriptive-statistics.html">Open Class 1: Descriptive statistics</a> and use its topic links.</p>');
-  fs.writeFileSync(path.join(dist, 'legacy-class-one.js'), legacyRedirect(ids));
   fs.writeFileSync(path.join(dist, 'index.html'), home);
 }
 
-module.exports = { build, legacyRedirect };
+module.exports = { build, legacyRedirect, writeBookmarks };

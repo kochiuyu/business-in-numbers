@@ -21,7 +21,7 @@ function texFromPlain(line) {
   });
   tex = tex.replace(/(\$?\d[\d,.]*)\/(\d[\d,.]*)/g, (_,a,b)=>`\\frac{${a}}{${b}}`);
   tex = tex.replace(/[₀-₉ᵢⱼ]+(?:,[₀-₉ᵢⱼ]+)*/g, chunk=>`_{${[...chunk].map(c=>subscript[c]||c).join('')}}`);
-  tex = tex.replace(/[⁰-⁹⁻⁺]+/g, chunk=>`^{${[...chunk].map(c=>superscript[c]).join('')}}`);
+  tex = tex.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+/g, chunk=>`^{${[...chunk].map(c=>superscript[c]).join('')}}`);
   tex = tex.replace(/[≥≤≈≠∼∩∪×÷−±→ΣΦχμαη√·∈∞]/g,c=>symbol[c]);
   tex = tex.replace(/⅔/g,'\\frac{2}{3}').replace(/⅓/g,'\\frac{1}{3}');
   tex = tex.replace(/(?<!\\)\$/g,'\\$').replace(/%/g,'\\%');
@@ -64,7 +64,10 @@ function renderLine(slide, id) {
     : splitLine(slide.line).map(text=>({tex:/[=≤≥≈≠∼∩∪×÷Σ√Φχμ±]|\d\s*\/\s*\d/.test(text)?texFromPlain(text):null,text}));
   const rendered = rows.map(({tex,text})=>{
     if (!tex) return `<span class="presentation-text-row">${esc(text)}</span>`;
-    try { return `<span class="presentation-math-row">${katex.renderToString(tex,{output:'htmlAndMathml',throwOnError:true,strict:'error',trust:false,maxExpand:1000,maxSize:20})}</span>`; }
+    // A standalone fraction needs a readable numerator and denominator.
+    // Leave prose and ordinary expressions at their natural inline height.
+    const row = /\\(?:frac|sum|binom)\b|\\frac\d/.test(tex) ? '\\displaystyle ' + tex : tex;
+    try { return `<span class="presentation-math-row">${katex.renderToString(row,{output:'htmlAndMathml',throwOnError:true,strict:'error',trust:false,maxExpand:1000,maxSize:20})}</span>`; }
     catch (error) { throw Error(`Invalid slide math ${id}: ${error.message}\n${tex}`); }
   }).join('');
   slide.lineHtml = `<span class="presentation-math" data-slide-math="${id}" tabindex="0" title="${esc(slide.line)}">${rendered}</span>`;

@@ -25,18 +25,25 @@ const sections = {
   'course-review.html': [['route', 'Course route'], ['choose', 'Choose'], ['inference', 'Inference'], ['brief', 'Final brief']],
   'equation-guide.html': [['eq-1', 'Describe'], ['eq-4', 'Sample'], ['eq-6', 'Test'], ['test-direction', 'Test direction']],
   'descriptive-statistics.html': [['learning-start', 'Business case'], ['lessons', 'Fourteen steps'], ['lab', 'Order lab'], ['charts', 'Charts'], ['case-brief', 'Decision brief'], ['practice', 'Practice']],
-  'probability.html': [['learning-start', 'Overview'], ['bayes-lab', 'Explore'], ['lessons', 'Learn'], ['tools', 'Tools'], ['practice', 'Practice']],
-  'random-variables.html': [['learning-start', 'Overview'], ['count-lab', 'Explore'], ['lessons', 'Learn'], ['tools', 'Tools'], ['practice', 'Practice']],
+  'probability.html': [['learning-start', 'Overview'], ['lessons', 'Learn'], ['bayes-lab', 'Explore'], ['tools', 'Tools'], ['practice', 'Practice']],
+  'random-variables.html': [['learning-start', 'Overview'], ['lessons', 'Learn'], ['count-lab', 'Explore'], ['tools', 'Tools'], ['practice', 'Practice']],
   'sampling-distributions.html': [['learning-start', 'Overview'], ['lessons', 'Learn'], ['sampling-lab', 'Explore'], ['tools', 'Tools'], ['practice', 'Practice']],
-  'estimation.html': [['learning-start', 'Overview'], ['estimator', 'Learn'], ['quality-lab', 'Explore'], ['tools', 'Tools'], ['practice', 'Practice']],
-  'hypothesis-testing.html': [['learning-start', 'Overview'], ['hypotheses', 'Learn'], ['tools', 'Tools'], ['knowledge-check', 'Practice']],
-  'anova.html': [['learning-start', 'Overview'], ['grouped-data', 'Learn'], ['interaction-lab', 'Explore'], ['tools', 'Tools'], ['practice', 'Practice']],
-  'regression.html': [['learning-start', 'Overview'], ['relationship', 'Learn'], ['model-lab', 'Explore'], ['tools', 'Tools'], ['practice', 'Practice']]
+  'estimation.html': [['learning-start', 'Overview'], ['lessons', 'Learn'], ['quality-lab', 'Explore'], ['tools', 'Tools'], ['practice', 'Practice']],
+  'hypothesis-testing.html': [['learning-start', 'Overview'], ['lessons', 'Learn'], ['tools', 'Tools'], ['knowledge-check', 'Practice']],
+  'anova.html': [['learning-start', 'Overview'], ['lessons', 'Learn'], ['interaction-lab', 'Explore'], ['tools', 'Tools'], ['practice', 'Practice']],
+  'regression.html': [['learning-start', 'Overview'], ['lessons', 'Learn'], ['model-lab', 'Explore'], ['tools', 'Tools'], ['practice', 'Practice']]
 };
 function enhance(html, file) {
   if (!sections[file]) throw Error('Unknown navigation page: '+file);
   if(file==='descriptive-statistics.html')html=html.replace('<title>Descriptive Statistics · Business in Numbers</title>','<title>Class 1 · Descriptive Statistics · Business in Numbers</title>');
   const index = classes.findIndex(c => c[0] === file);
+  // Keep Learn at the visible step. Older links into the detailed
+  // reference still resolve, but should not skip the worked example.
+  if (index >= 4 && !html.includes('id="lessons"')) {
+    const heading = '<section class="block c'+(index+1)+'-lessons"';
+    if (!html.includes(heading+'>')) throw Error('Missing lesson section in '+file);
+    html = html.replace(heading+'>',heading+' id="lessons">');
+  }
   const review = file === 'course-review.html' || file === 'equation-guide.html';
   const intro = index < 0 && !review;
   const current = review ? (file === 'course-review.html' ? 'Course synthesis' : 'Equation guide') : intro ? 'Course introduction' : classes[index][1];

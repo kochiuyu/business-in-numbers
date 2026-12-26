@@ -49,3 +49,13 @@
 @media(max-width:360px){.course-intro .hero{padding:26px 20px}.course-intro .hero h1{font-size:35px}.intro-actions{display:grid;justify-items:start;gap:4px}.course-intro .hero-copy>p{font-size:13px}.intro-picture{padding:17px 16px 14px}.intro-picture figcaption b{font-size:21px}.picture-metrics{gap:7px}.picture-metrics strong{font-size:24px}.course-intro .picture-metrics p{font-size:10px}.intro-section-head h2{font-size:27px}.course-card h3{font-size:22px}.course-card-link>p{font-size:12px}.intro-resource>summary{gap:9px}.resource-icon{width:20px}.intro-resource summary small{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.course-card{transition:none}}
 @media print{.course-intro .hero{display:block;padding:0!important}.intro-picture{max-width:90mm;box-shadow:none;transform:none;border:1px solid #ccc;margin-top:12pt}.course-intro .intro-course-map,.course-intro .intro-resources{padding:12pt 0!important}.course-intro .course-stops{display:block}.course-card{break-inside:avoid;margin:9pt 0}.course-card-link{min-height:0;display:block;padding:10pt}.course-enter,.intro-start-again,.intro-finder,.intro-actions{display:none}.course-intro .course-stop{padding:0 10pt}.course-intro .course-stop>summary{min-height:0}.intro-resource{break-inside:auto}.intro-resource>summary{min-height:0;padding:10pt 0;break-after:avoid}.intro-resource-body{padding:0 0 12pt}.intro-resource summary small{color:#333}.course-intro .intro-resource::details-content,.course-intro .course-stop::details-content{content-visibility:visible!important}}
+/* The opening example pairs equal-share arithmetic with a positional summary. */
+.course-intro .picture-metrics p{font-size:14px;line-height:1.4;color:var(--ink)}
+.course-intro .picture-metrics span{font-size:11px}
+.course-intro .picture-note{font-size:12px;line-height:1.5}
+@media (max-width:490px){
+  .course-intro .hero h1 br{display:none}
+  .course-intro .hero h1{text-wrap:balance;font-size:clamp(31px,9vw,40px)}
+  .course-intro .picture-metrics{grid-template-columns:1fr 1fr}
+  .course-intro .picture-metrics p{grid-column:1/-1}
+}
