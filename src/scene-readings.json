@@ -73,15 +73,15 @@
   "sampling-count-event": {
     "cue": "Each of 80 independent visitors buys with probability 30%.",
     "views": {
-      "count": "In 80 visits, 19 buyers qualify and 20 do not. Use 19.5 as the boundary when a smooth curve replaces whole counts.",
+      "count": "For fewer than 20 buyers in 80 visits, include 19 and exclude 20. The smooth curve needs a boundary halfway between them, at 19.5.",
       "rate": "Divide by 80. Fewer than 20 buyers means a rate below 25%. Exactly 25% is still excluded."
     }
   },
   "sampling-student": {
     "cue": "For 16 independent normal job times, compare a 47-minute average with 50.",
     "views": {
-      "8": "With sample SD 8, the gap is 1.5 standard errors below 50. The area under the solid t curve to the left is 7.72%.",
-      "16": "Double the SD to 16. The same gap spans 0.75 standard errors. The left tail grows to 23.24%."
+      "8": "The 47-minute average is 1.5 standard errors below 50. The solid t curve puts 7.72% to the left. The dashed curve is standard normal.",
+      "16": "With SD 16, the gap is just 0.75 standard errors. The solid t curve puts 23.24% to the left. The dashed curve is standard normal."
     }
   },
   "sampling-step-9": {
@@ -108,9 +108,9 @@
   "estimation-consistency": {
     "cue": "Compare the ordinary mean with a rule that adds a charge.",
     "views": {
-      "25": "The population mean is $50. A faulty till adds $2 to each order. The orange averages center on $52.",
-      "100": "The 100-order averages are less scattered. The faulty till still pushes their center $2 too high.",
-      "shrinking": "Try a rule that adds $12 divided by the sample size. With 100 orders the bias is only 12 cents and keeps shrinking."
+      "25": "The ordinary mean (green) centers on $50. A till adding $2 to every order shifts the average (orange) to $52.",
+      "100": "With 100 orders, both curves narrow. The faulty till (orange) still centers on $52. The ordinary mean (green) centers on the true $50.",
+      "shrinking": "Add $12 divided by the sample size. At 100 orders, the orange center is only 12 cents above $50. The bias shrinks as the sample grows."
     }
   },
   "estimation-step-3": {
@@ -123,8 +123,8 @@
   "estimation-rate-error": {
     "cue": "Each mark stands for a different visitor. Count the buyers.",
     "views": {
-      "count": "Of 200 independent visitors, 48 buy. Count each purchase as 1 and each visit without a purchase as 0.",
-      "rate": "The average of the 200 zeros and ones is 24%. Its estimated standard error is about 3.02 percentage points."
+      "count": "Count each of the 48 buyers as 1 and each of the 152 other visitors as 0. What is the average across all 200 dots?",
+      "rate": "The 48 buyers among 200 visitors give a mean of 0.24. That is the 24% purchase rate. How much might it vary in a fresh sample?"
     }
   },
   "estimation-step-5": {
@@ -185,15 +185,15 @@
   },
   "hypothesis-power": {
     "views": {
-      "64": "The rule flags 5% of samples at a true mean of 50 minutes. If the mean is actually 52, it flags 63.9%. That second chance is power.",
-      "128": "Doubling the sample to 128 narrows both curves. Power rises to 88.2% at 52 minutes, with the same 5% alarm rate at 50."
+      "64": "The rule flags means to the right of the dashed line. It flags 5% at 50 minutes (green) and 63.9% at 52 (orange). The latter is power.",
+      "128": "With 128 jobs the curves narrow. Power at 52 minutes (orange) rises to 88.2%. False alarms at 50 (green) stay at 5%."
     }
   },
   "hypothesis-step-3": {
     "views": {
-      "greater": "Under the null, only 2.28% of averages reach 52 minutes or higher. The observed score of 2 passes the dashed 5% cutoff.",
-      "two": "Had we planned to test for either direction, both tails would count. Beyond −2 and 2 they total 4.55%, still below 5%.",
-      "less": "A planned decrease test would count everything to the left of 2, about 97.72%. The observed increase gives no evidence of a drop."
+      "greater": "The orange tail is 2.28% under the null. A score of 2 for a 52-minute average lies beyond the dashed 5% cutoff.",
+      "two": "For a planned two-sided test, count both orange tails. Results at least two standard errors from the null total 4.55%, below 5%.",
+      "less": "For a planned decrease, count the orange area left of 2. That is 97.72% under the null. The observed rise gives no evidence of a fall."
     }
   },
   "hypothesis-student": {
@@ -253,12 +253,12 @@
   "anova-step-1": {
     "views": {
       "dots": "Each dot is one order. Read left to right in minutes. Which groups look far apart relative to their own spread?",
-      "means": "The marks show the average time for each process. The means are 20, 24 and 27 minutes. How much do orders vary around each one?"
+      "means": "The orange marks show each process mean, 20, 24 and 27 minutes. How far are individual dots from their own mean?"
     }
   },
   "anova-step-2": {
     "views": {
-      "equal": "With four orders in every process, averaging the three means gives the same 23.67 minutes as averaging all twelve orders.",
+      "equal": "Each process has four orders. Averaging the three means marked in orange gives 23.67 minutes, the overall mean on the dashed line.",
       "weighted": "Try 2 orders from A, 4 from B and 6 from C. More slow orders raise the overall average to 24.83 minutes. Each process mean stays put."
     }
   },
@@ -270,14 +270,14 @@
   },
   "anova-step-4": {
     "views": {
-      "original": "The process means are 20, 24 and 27 minutes. Compare the gaps between them with the spread of the four dots in each row.",
+      "original": "The orange marks show means of 20, 24 and 27 minutes. Compare their gaps with the spread of the four dots in each row.",
       "noise": "Double each distance from its group mean. Within-group variance quadruples. The same gap between means now looks less striking."
     }
   },
   "anova-step-5": {
     "views": {
-      "original": "Under the equal-means model, about 0.065% of results reach 18.5. The orange tail is so small it may be hard to see.",
-      "noise": "With twice the within-group spread, F falls to 4.625. About 4.15% of null results reach that far, just under 5%."
+      "original": "The dashed line marks the 5% cutoff. Under equal means, only about 0.065% of F values reach 18.5. The orange tail is tiny.",
+      "noise": "Doubling the spread drops F to 4.625, just past the dashed cutoff. The orange tail under equal means is about 4.15%, just below 5%."
     }
   },
   "anova-step-6": {
@@ -306,9 +306,9 @@
   },
   "anova-step-12": {
     "views": {
-      "default": "Bundle is $4 higher on weekdays and $12 higher on weekends. The gain changes by $8.",
-      "parallel": "Both gaps are now $4. Parallel lines show the same sample advantage on both day types.",
-      "crossover": "The lines cross. A $12 weekday advantage becomes a $12 weekend disadvantage. Averaging them would hide the reversal."
+      "default": "The dashed Bundle line is $4 above Plain on weekdays and $12 above it on weekends. The gap grows by $8.",
+      "parallel": "The dashed Bundle line stays $4 above the solid Plain line. Parallel lines show a constant difference.",
+      "crossover": "The dashed Bundle line goes from $12 above Plain to $12 below. The average hides the reversal."
     }
   },
   "anova-step-10": {
@@ -350,7 +350,7 @@
   },
   "regression-step-3": {
     "views": {
-      "mean": "One rule predicts 175 orders every week. Each vertical gap measures a prediction error in tens of orders.",
+      "mean": "The flat line predicts 175 orders every week. Each orange gap measures the error in tens of orders.",
       "line": "The line uses spending to predict orders. The sum of squared vertical gaps falls from 162 to 5.79 in the model’s squared units."
     }
   },
@@ -380,7 +380,7 @@
   },
   "regression-step-8": {
     "views": {
-      "original": "The dot is the slope. Its 95% interval runs from about 15.6 to 23.0 extra fitted orders per $100 of spending.",
+      "original": "The dot is the slope. The 95% interval is in tens of orders. Multiply by ten for about 15.6 to 23.0 extra fitted orders per $100.",
       "noise": "Double each residual while keeping the same line. The estimated slope stays put. Its 95% interval becomes twice as wide."
     }
   },

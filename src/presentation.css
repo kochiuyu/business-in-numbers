@@ -110,7 +110,7 @@
 #lesson-presentation #prob-step-5 button[data-bayes] { font-size: 15px; padding: 7px 10px; flex: 1; }
 .presentation-alerts { align-self: center; min-width: 0; font-size: clamp(17px,1.7vw,23px); }
 .presentation-alerts table { font-size: inherit; font-variant-numeric: tabular-nums; color: #173f36; }
-.presentation-alerts caption { font-weight: 700; text-align: left; padding: .35em 0 .65em; line-height: 1.3; }
+.presentation-alerts caption { font-size: .9em; font-weight: 700; text-align: left; padding: .35em 0 .65em; line-height: 1.3; }
 .presentation-alerts :is(th,td) { padding: .65em .48em; font-size: .95em; line-height: 1.3; text-align: right; vertical-align: middle; }
 .presentation-alerts tbody th { background: transparent; font-weight: 400; }
 .presentation-alerts th:first-child { text-align: left; }
@@ -181,6 +181,8 @@
   margin: 8px 0; line-height: 1.3;
 }
 :is(.presentation-stage,.presentation-print-visual) .c5-n-strip { padding: 10px 15px; }
+/* Students first read the dots. The next slide derives the standard error. */
+:is(.presentation-stage,.presentation-print-visual) .c5-result:has(.c5-conversion-grid) .c5-rule-card { display: none !important; }
 :is(.presentation-stage,.presentation-print-visual) .c5-rule-card { padding: 10px 14px; gap: 6px; margin: 12px 0 0; }
 :is(.presentation-stage,.presentation-print-visual) :is(.c4-visit-flow,.c5-visit-flow,.c5-recipe) { gap: 10px; margin: 0; }
 :is(.presentation-stage,.presentation-print-visual) :is(.c4-visit-flow,.c5-visit-flow,.c5-recipe) > div { padding: 12px; gap: 6px; }
@@ -238,8 +240,7 @@
   .c5-result:has(.c5-plan-brief) .c5-plan-brief { margin: 0; }
   .c5-result:has(.c5-conversion-grid) > :is(.c5-visit-flow,.c5-conversion-grid,.c5-small) { grid-column: 1; }
   .c5-result:has(.c5-conversion-grid) .c5-small { font-size: 14px !important; line-height: 1.35; margin: 0; }
-  .c5-result:has(.c5-conversion-grid) .c5-rule-card { grid-column: 2; grid-row: 1; margin: 0; }
-  .c5-result:has(.c5-conversion-grid) .c5-caption { grid-column: 2; grid-row: 2 / 4; margin: 0; align-self: start; }
+  .c5-result:has(.c5-conversion-grid) .c5-caption { grid-column: 2; grid-row: 1 / 4; margin: 0; align-self: center; }
   .c5-result .c5-conversion-grid { margin: 0 auto; width: min(100%,440px); gap: 7px 10px; }
   .c5-result .c5-conversion-grid > div { gap: 3px; }
   .c5-result .c5-conversion-grid i { width: 100%; max-width: 13px; }
