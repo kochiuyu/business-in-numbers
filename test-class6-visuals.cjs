@@ -62,8 +62,18 @@ for(const method of ['z','t'])for(const tail of ['two','greater']){
 for(const n of ['64','128']){ok(V.views.power(n).includes('Axis fixed 46 to 56'));ok(V.views.power(n).includes(n==='64'?'63.9%':'88.2%'));}
 ok(V.views.proportion('observed').includes('0.00449'));ok(V.views.proportion('null').includes('50 / 150'));
 ok(V.views.independent('welch').includes('50.515'));ok(V.views.independent('pooled').includes('61.10'));ok(V.views.independent('welch').includes('-7.12 to 1.12'));
-for(const v of ['original','shifted']){const out=V.views.paired(v);ok(out.includes('0.00153'));eq((out.match(/minutes saved/g)||[]).length,8);}
-ok(V.views.paired('shifted').includes('42 − 39'));ok(V.views.paired('original').includes('32 − 29'));
+// Check all eight subtractions and their units, including the one-minute saving.
+for(const v of ['original','shifted']){
+ const out=V.views.paired(v);
+ ok(out.includes('0.00153'));
+ const shift=v==='shifted'?10:0;
+ const pairs=[[32,29],[40,36],[28,28],[45,40],[35,31],[38,37],[30,27],[42,38]];
+ const rows=[...out.matchAll(/<span>Person (\d+)<\/span><b>(\d+) − (\d+)<\/b><strong>(\d+)<\/strong><small>(minutes? saved)<\/small>/g)];
+ eq(rows.map(m=>m.slice(1)),pairs.map(([before,after],i)=>[
+  String(i+1),String(before+shift),String(after+shift),String(before-after),
+  before-after===1?'minute saved':'minutes saved'
+ ]),v+' matched employees and units');
+}
 const a=H.variance(),b=H.variance({s1:4,n1:25,s2:6,n2:21});near(a.stat*b.stat,1);near(a.p,b.p);near(a.lower*b.upper,1);near(a.upper*b.lower,1);
 for(const v of ['original','swap']){const out=V.views.variance(v);ok(out.includes('0.05966'));ok(out.includes('variance 36'));ok(out.includes('variance 16'));}
 const twice=H.twoprop({k1:168,n1:800,k2:120,n2:800});near(twice.effect,.06);near(twice.se,H.twoprop().se/Math.sqrt(2));ok(V.views.twoprop('double').includes((twice.p).toFixed(5)));ok(V.views.twoprop('double').includes('percentage points'));
