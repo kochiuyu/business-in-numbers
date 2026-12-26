@@ -11,7 +11,7 @@ module.exports=function readReviewedPage(file){
  // The optional study UI is checked separately by test-course-review.cjs.
  html=html.replace(/<link rel="stylesheet" href="study\.[a-f0-9]{16}\.css">/,'')
   .replace(/<script src="study\.[a-f0-9]{16}\.js"><\/script>/,'')
-  .replace(/<details data-revision="[1-8]" class="study-panel" hidden>[\s\S]*?<\/details>/,'')
+  .replace(/<details data-revision="[1-8]" class="study-panel" id="revision-[1-8]">[\s\S]*?<\/details>/,'')
   .replace(/<div class="study-search" id="course-search" hidden>[\s\S]*?<\/ul><\/div>/,'')
   .replace(/<script type="application\/json" id="study-index">[^<]*<\/script>/,'');
  return html;

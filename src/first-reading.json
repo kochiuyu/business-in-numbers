@@ -1,0 +1,1050 @@
+{
+  "prob-step-1": {
+    "lead": "An outcome is one complete result for an order. An event collects the outcomes that answer “yes” to a question such as “Was there an alert?”"
+  },
+  "prob-step-2": {
+    "lead": "Picture marking each qualifying outcome with a tick. If it meets both conditions, how many times should you count it?",
+    "clarify": [
+      "Why would adding give six outcomes?",
+      "The faces 4 and 6 appear in both lists. Remove one copy of each and four distinct faces remain."
+    ]
+  },
+  "prob-sequential": {
+    "lead": "Think of building one lunch in stages. At each choice, count only the options still available on that path.",
+    "clarify": [
+      "Did you get 17 meals?",
+      "One forbidden protein and sauce pairing rules out a meal with each of the two bases. Cross out two complete meals."
+    ]
+  },
+  "prob-step-7": {
+    "lead": "Swap two people. If the job assignments change, the two arrangements count separately. If membership alone matters, they are the same team.",
+    "clarify": [
+      "When would 60 be correct?",
+      "Sixty counts ways to fill three different jobs. For a team, rewrite each selection in alphabetical order and the six copies fall together."
+    ]
+  },
+  "prob-step-3": {
+    "lead": "Read “given” as a filter on a spreadsheet. Keep the specified rows first, then count the successes among the rows left.",
+    "clarify": [
+      "What does 18.75% answer?",
+      "It counts orders that were both express and on time among all 80. Once you know an order was express, the 40 express orders form the whole group."
+    ]
+  },
+  "prob-independence": {
+    "lead": "The filter can change the number of rows without changing the share that qualify. Independence concerns that share.",
+    "clarify": [
+      "Can events that never overlap be independent?",
+      "If each has a positive chance, learning that one occurred cuts the chance of the other to zero. That change rules out independence."
+    ]
+  },
+  "prob-step-4": {
+    "lead": "An alert can come from a real issue or a false alarm. Follow each path from its starting group, then pool the alerts.",
+    "clarify": [
+      "Where do the 495 false alerts come from?",
+      "Apply the 5% false alarm rate to the 9,900 ordinary orders. Applying it to all 10,000 would include orders with real issues."
+    ]
+  },
+  "prob-step-5": {
+    "lead": "Now stand at the alert desk. The orders that never raised an alert are outside your queue. Which orders in front of you have an issue?",
+    "clarify": [
+      "Why is the answer below 90%?",
+      "An alert can come from either group. The 495 false alerts outnumber the 90 true alerts in the review queue."
+    ]
+  },
+  "prob-odds": {
+    "lead": "A new example starts here. A probability compares cases with the condition to all cases. Odds compare them to cases without it.",
+    "clarify": [
+      "Can odds be bigger than one?",
+      "Yes. Odds of 4 to 3 mean four cases for every three without the condition. There are seven cases in all, so the probability is four sevenths."
+    ]
+  },
+  "prob-step-6": {
+    "lead": "Reading a report twice gives you only one piece of evidence. What does a second signal add after you know the first?",
+    "clarify": [
+      "Would a duplicate give 72.73%?",
+      "A copy leaves the first result at 57.14%. Reaching 72.73% here requires fresh evidence with the stated conditional probabilities."
+    ]
+  },
+  "prob-step-8": {
+    "lead": "Return to the original rare-issue model. Whether an alert warrants a review depends on what each possible decision costs.",
+    "clarify": [
+      "What if reviewing every flag is too expensive?",
+      "Estimate the avoidable loss for a true issue. Weight it by the chance of an issue given a flag, then compare with the review cost and any harm from false alarms."
+    ]
+  },
+  "rv-step-1": {
+    "lead": "Class 2 asked whether an event happened. A random variable gives a number to each outcome, such as the workload in one slot."
+  },
+  "rv-step-2": {
+    "lead": "A probability mass function (PMF) gives each possible count its own share of the total probability. Picture one bar per count.",
+    "clarify": [
+      "Why not give each count 25%?",
+      "Four of the ten example slots contain two orders each. Only one slot is empty. Giving every count a 25% chance would describe a different model."
+    ]
+  },
+  "rv-cdf": {
+    "lead": "The cumulative distribution function (CDF) keeps a running total. At a limit of two orders, include the bar for two.",
+    "clarify": [
+      "Does “at most two” include two?",
+      "Yes. Stopping at one would leave out the 40% chance of exactly two orders and cut the cumulative probability from 80% to 40%."
+    ]
+  },
+  "rv-step-3": {
+    "lead": "Imagine many pickup slots. Frequent counts contribute to the average more often than rare counts do.",
+    "clarify": [
+      "How could a slot contain 1.7 orders?",
+      "It cannot. The model expects about 17 orders per ten slots on average. Dividing that workload by ten gives a useful staffing rate."
+    ]
+  },
+  "rv-variance": {
+    "lead": "A slot with zero orders and a slot with three can both be far from the average workload. Squaring each gap keeps them from cancelling.",
+    "clarify": [
+      "Why does doubling every value quadruple variance?",
+      "Each gap from the mean doubles. Squaring the new gaps multiplies each contribution by four. The standard deviation only doubles."
+    ]
+  },
+  "rv-step-4": {
+    "lead": "Use one row for the first counter’s status and one column for the second. Each cell describes what happens at both counters in the same slot.",
+    "clarify": [
+      "Which denominator gives the chance that B is busy given that A is busy?",
+      "Among the slots when A is busy, the whole group is the row with probability 0.50. In the high-overlap model, 45 of every 50 such slots have both busy on average."
+    ]
+  },
+  "rv-covariance": {
+    "lead": "If two counters get busy together, a quiet counter is less likely to absorb the other’s rush. The timing matters for staffing.",
+    "clarify": [
+      "Does an average of one busy counter guarantee a spare?",
+      "In the high-overlap model both are busy in 45% of slots. Knowing the mean alone would hide the risk of needing both at once."
+    ]
+  },
+  "rv-step-5": {
+    "lead": "After a successful draw, ask whether that success changes the chance on the next draw. A shrinking stock can change the odds.",
+    "clarify": [
+      "Why multiply by 220?",
+      "Three buyers among twelve can appear in 220 different sets of positions. A single pattern such as the first three buying counts just one of them."
+    ]
+  },
+  "rv-arrivals": {
+    "lead": "A queue manager can set a half-hour observation window without knowing how many customers will arrive. What is fixed this time?",
+    "clarify": [
+      "How many orders should we expect in half an hour?",
+      "The rate is four orders per hour. In half an hour the expected count is two. Check how long the counting window lasts."
+    ]
+  },
+  "rv-step-6": {
+    "lead": "Half an hour is also 30 minutes. The height of a density graph can change with the time unit while the chance of a short wait stays the same.",
+    "clarify": [
+      "Can a graph have height 2?",
+      "Yes, the density here is 2 per hour. Multiplying by a quarter-hour width gives an area of one half, a probability of 50%."
+    ]
+  },
+  "rv-waits": {
+    "lead": "Is there a latest possible arrival time, or could the wait run on? Decide what the process allows before choosing a curve.",
+    "clarify": [
+      "Does an eight-minute wait make the next arrival overdue?",
+      "With a constant-rate Poisson process, the chance of waiting ten more minutes is unchanged. A scheduled bus with a fixed arrival time would behave differently."
+    ]
+  },
+  "rv-step-7": {
+    "lead": "A shortfall of 4 mL could be routine or rare. Compare it with the usual spread of fills from this machine.",
+    "clarify": [
+      "Should the score for 496 mL be positive?",
+      "It is 4 mL below the 500 mL mean. Divide that gap of −4 mL by the 4 mL standard deviation. The score is −1."
+    ]
+  },
+  "rv-quantiles": {
+    "lead": "A probability question starts with a fill level and asks for a share. A quantile question starts with the share and works back to the fill level.",
+    "clarify": [
+      "Why use 97.5% in a central 95% range?",
+      "The missing 5% is split equally between the two ends. Only 2.5% lies beyond the upper endpoint, so 97.5% lies below it."
+    ]
+  },
+  "rv-step-9": {
+    "lead": "A busy slot can leave one order waiting or several. A cost per delayed order makes the size of the shortfall matter as well as its chance.",
+    "clarify": [
+      "Where does the $40 break-even cost come from?",
+      "One extra place costs $8 every slot and helps in one slot out of five on average. Over five slots it costs $40 to avoid one delay on average."
+    ]
+  },
+  "rv-step-8": {
+    "lead": "Imagine keeping one average from each new sample. Those averages have a distribution of their own. Class 4 will build one from scratch.",
+    "clarify": [
+      "Does the business variable itself have to follow a t curve?",
+      "Here the t curve describes a standardized sample mean with an estimated spread under normal sampling. Start by naming the statistic that goes on the axis."
+    ]
+  },
+  "sampling-step-1": {
+    "lead": "A ticket has to appear in the exported file before it can reach your sample. Whose tickets might be missing?",
+    "hints": [
+      "Imagine every weekend ticket takes twice as long as a weekday ticket.",
+      "Would a file of 10,000 weekday tickets ever reveal that gap?"
+    ],
+    "notes": "Ask which tickets could be selected. A ticket outside the list has no chance of entering the sample. Even a census of weekdays would describe only weekdays."
+  },
+  "sampling-step-2": {
+    "lead": "Draw a credit amount, replace it, then draw again. Imagine writing just the average of the two amounts on a slip.",
+    "hints": [
+      "Start with a $10 credit. Which second credit would bring the average to $20?",
+      "Repeat for a $20 start and a $30 start. Keep the order of the draws."
+    ],
+    "notes": "Place the slips in piles by average. There are nine equally likely ordered draws. Three slips go in the $20 pile, one each in the $10 and $30 piles.",
+    "clarify": [
+      "Why count a $10 and $30 pair twice?",
+      "Drawing $10 then $30 and drawing $30 then $10 both give a $20 average. The order of the draws produces two ways to reach that average."
+    ]
+  },
+  "sampling-center": {
+    "lead": "With two independent draws, count each equally likely ordered pair once. An average that occurs in three pairs gets three votes.",
+    "hints": [
+      "Picture a pile of nine slips, one average per pair. Which values balance each other?",
+      "Compare the center of the pile with what you could read on just one slip."
+    ],
+    "notes": "Pair the $10 and $30 slips, then the two $15 slips with the two $25 slips. The other three are $20. The center stays at $20 even though one draw can land elsewhere.",
+    "clarify": [
+      "Did you average just five possible means?",
+      "That happens to give $20 by symmetry. It misses a key difference. The $20 average is three times as likely as the $10 average."
+    ]
+  },
+  "sampling-step-3": {
+    "lead": "One chart could show the time taken by each ticket. A second could show one average for each batch of tickets.",
+    "hints": [
+      "Picture one slow ticket among 25. Now picture the same ticket among 100.",
+      "Which chart should tighten if each batch contains more independent tickets?"
+    ],
+    "notes": "Hold the population fixed. The ticket did not get faster. Its contribution to the average is a quarter as large in a batch of 100. The standard deviation of averages halves.",
+    "clarify": [
+      "Why divide 12 by 5 for 25 tickets?",
+      "Add the 25 independent times and their variances add. Averaging divides that sum of variances by 25 squared. The variance falls to one twenty-fifth, so the standard deviation falls to one fifth."
+    ]
+  },
+  "sampling-step-4": {
+    "lead": "A running average remembers the total so far. A long ticket can still move that total in one direction.",
+    "hints": [
+      "Recover the total time for the first four tickets, then add 32 minutes.",
+      "What will you divide by now? Compare the new average with the 12-minute target."
+    ],
+    "notes": "The new total is 80 minutes. The average rises from 12 to 16 even though the sample grew. The long-run result allows such temporary moves.",
+    "clarify": [
+      "Must the average get closer after every ticket?",
+      "One long case can pull it further away. The law of large numbers says the chance of missing the target by more than a fixed amount tends to zero under the model."
+    ]
+  },
+  "sampling-step-5": {
+    "lead": "Imagine keeping one dot for each batch average. There are two ways to collect more data for that picture.",
+    "hints": [
+      "First add more dots, keeping five tickets in each batch.",
+      "Then put 100 tickets in each batch. Which change alters what a dot represents?"
+    ],
+    "notes": "The central limit theorem concerns the distribution of standardized averages. More batches give a smoother picture at fixed batch size. Larger batches change the spread and often the shape.",
+    "clarify": [
+      "Which change actually narrows the distribution?",
+      "Increase the tickets in each average. Running the same experiment more times gives a clearer view of its shape without changing its theoretical spread."
+    ]
+  },
+  "sampling-step-6": {
+    "lead": "Judge a gap against the usual movement of an average. A three-minute gap can be small on one scale and large on another.",
+    "hints": [
+      "The gap below 40 minutes is the same for both samples.",
+      "Which sample size makes the average steadier? In that sample, how surprising is 37?"
+    ],
+    "notes": "Compare the signed gap with two standard errors, 2 minutes and 1 minute. This is a separate normal delivery-time model, so these reference areas are exact.",
+    "clarify": [
+      "Does a 6.68% tail mean the benchmark has a 6.68% chance of being right?",
+      "The calculation takes 40 minutes as given. It asks how often a sample of 36 would average 37 minutes or less under the normal model."
+    ]
+  },
+  "sampling-step-7": {
+    "lead": "Write 1 beside each visitor who buys and 0 beside each visitor who leaves without buying. Now a rate is an ordinary average.",
+    "hints": [
+      "Suppose 24 of the 80 visitors buy. First report the count, then the rate.",
+      "What fraction of the full group does one extra conversion represent?"
+    ],
+    "notes": "One extra conversion adds 1 to the count, or 1/80 of the group. That is 1.25 percentage points. Divide the count standard deviation by the same 80.",
+    "clarify": [
+      "Can the two standard errors be compared as bare numbers?",
+      "One is about 4.10 buyers. Divide by 80 visitors to get about 0.0512 as a proportion, or 5.12 percentage points."
+    ]
+  },
+  "sampling-count-event": {
+    "lead": "Imagine an integer count as a bar of width one. The edge between two bars lies halfway between their labels.",
+    "hints": [
+      "List the last two counts that qualify for “fewer than 20”.",
+      "Where would you draw a line between the last included bar and the first excluded bar?"
+    ],
+    "notes": "Compare “fewer than 20” and “at most 20”. The cutoff for a continuous approximation changes from 19.5 to 20.5. Neither is an observed count.",
+    "clarify": [
+      "Why draw a line at 19.5 when a half buyer is impossible?",
+      "The bar for 19 ends where the bar for 20 starts. The continuous curve uses that dividing line to include all of 19 and exclude 20."
+    ]
+  },
+  "sampling-step-8": {
+    "lead": "Once the average is fixed, the gaps above it must balance the gaps below it.",
+    "hints": [
+      "Try three gaps from a mean. If two are +3 and −1 minutes, what must the third be?",
+      "How many gaps can you choose freely in a sample of 16?"
+    ],
+    "notes": "The third gap has to be −2. One constraint leaves 15 free deviations with 16 values. Dividing the squared gaps by 15 estimates the population variance under independent sampling.",
+    "clarify": [
+      "Why are 8 minutes and 2 minutes both correct?",
+      "Eight measures the spread among individual times. Two estimates how much a 16-ticket average would vary from sample to sample."
+    ]
+  },
+  "sampling-student": {
+    "lead": "Two samples can have the same average but different spreads. Now the scale used to judge a gap varies too.",
+    "hints": [
+      "Identify which number came from the sample and which came from the benchmark.",
+      "If the sample spread were larger, would the same three-minute gap look more unusual?"
+    ],
+    "notes": "The 8 minutes is a sample standard deviation. Under independent normal sampling, estimating the scale gives a t reference with 15 degrees of freedom. Compare with known spread in the delivery example.",
+    "clarify": [
+      "Why is the t tail larger here?",
+      "The same gap can look unusually large if a small sample happens to underestimate the spread. The t reference allows for that extra uncertainty."
+    ]
+  },
+  "sampling-step-9": {
+    "lead": "A hundred complaints may all start with one incident. Count the sources of variation as well as the rows.",
+    "hints": [
+      "Suppose the outage lasts an extra hour. How many tickets might it affect together?",
+      "Compare that evidence with 100 tickets drawn from different, independent incidents."
+    ],
+    "notes": "Ask whether tickets from this one outage tell us how much outages vary. One cluster is inadequate for estimating variation between outages.",
+    "clarify": [
+      "Would 100 tickets always count as 100 independent cases?",
+      "Tickets from one outage can move together. Check the incident identifiers and the population you want to describe before choosing an error formula."
+    ]
+  },
+  "sampling-step-10": {
+    "lead": "Replaying a model can make its graph smoother. The director wants a more precise estimate from actual tickets.",
+    "hints": [
+      "Start with 25 independent tickets. Compare collecting 50 with collecting 100.",
+      "For each plan, what happens to the square root of the number of tickets?"
+    ],
+    "notes": "Going from 25 to 50 increases the divisor from 5 to about 7.07. To double the divisor, collect 100 independent tickets. Repeating a simulation gives no new observations.",
+    "clarify": [
+      "Which request would you send to the director?",
+      "For half the original standard error, ask for 100 independent tickets under the same design. Extra runs of a 25-ticket simulation cannot supply those observations."
+    ]
+  },
+  "estimation-step-1": {
+    "lead": "A store can keep its rule for averaging while its orders change. Track the question, the rule and today’s answer separately.",
+    "hints": [
+      "Imagine replacing the five sampled orders while leaving the quarter’s orders unchanged.",
+      "What do you want to know, how will you calculate it, and what did you get?"
+    ],
+    "notes": "Use “target, rule, result” as a first translation of parameter, estimator and estimate. The five-order calculation is separate from the 81-order budget case."
+  },
+  "estimation-step-2": {
+    "lead": "Imagine recording the error of each estimate on a number line with zero at the center.",
+    "hints": [
+      "For one sample with mean $48, compare the errors of the two rules against $50.",
+      "Would knowing the winner in that sample tell you where each rule lands on average?"
+    ],
+    "notes": "The shifted rule happens to hit $50 in this one sample. Across repeated samples, its average error is +$2. A single lucky hit cannot establish unbiasedness.",
+    "clarify": [
+      "Can an unbiased rule give a wrong answer today?",
+      "Yes. For a $50 target, estimates of $48 and $52 miss by $2 in opposite directions. Bias concerns the average signed error over all possible samples."
+    ]
+  },
+  "estimation-efficiency": {
+    "lead": "Two ways of averaging can agree today yet vary by different amounts across many samples.",
+    "hints": [
+      "Replace the second order with one worth $10 more. Which rule notices?",
+      "Now replace only the first order in the original sample. Which average moves further?"
+    ],
+    "notes": "An extra $10 on order two raises the five-order mean by $2 and leaves the other rule unchanged. An extra $10 on order one raises the two-order mean by $5. Compare the variances across samples.",
+    "clarify": [
+      "If both rules give $50, why prefer all five orders?",
+      "Today’s answers happen to agree. Under repeat sampling the two-order rule has 2.5 times the variance of the five-order rule."
+    ]
+  },
+  "estimation-consistency": {
+    "lead": "Imagine a till that adds $2 to every order. More receipts may stabilize the reported average, but where will it settle?",
+    "hints": [
+      "Suppose a very large sample brings the ordinary mean within a few cents of $50.",
+      "Where would the shifted estimate be? Separate the random spread from the fixed shift."
+    ],
+    "notes": "The shifted rule concentrates near $52. This example shows how very similar estimates across large samples can still miss the intended target.",
+    "clarify": [
+      "Would more receipts fix a till that always adds $2?",
+      "Its average can settle very precisely $2 above the target. Check the measuring process before increasing the sample."
+    ]
+  },
+  "estimation-step-3": {
+    "lead": "The mean acts like a balance point. Any extra dollars on one side must be offset on the other.",
+    "hints": [
+      "Subtract $50 from each of the first four amounts. Add those signed gaps.",
+      "What fifth gap would make all five add to zero? Why square the gaps to measure spread?"
+    ],
+    "notes": "The first four deviations are −4, +2, −2 and +4. Their sum is zero, so the last deviation is zero. Squaring preserves how large each gap is.",
+    "clarify": [
+      "Why would someone report 8 instead of 10 dollars squared?",
+      "Dividing by five describes the five records. Dividing by four estimates population variance under random sampling. Once we know four gaps and the mean, the last gap is fixed."
+    ]
+  },
+  "estimation-standard-error": {
+    "lead": "A shop can see large differences between orders and still estimate the average order fairly precisely.",
+    "hints": [
+      "Which question concerns one order? Which concerns the average of five?",
+      "Imagine averaging 20 comparable orders. Which measure should usually get smaller?"
+    ],
+    "notes": "Take the square root of the sample variance to estimate the spread of an order. Divide that result by the square root of five to estimate the spread of five-order averages.",
+    "clarify": [
+      "Which number belongs beside the mean?",
+      "The estimated standard error of $1.41 belongs with the sample average. The $3.16 standard deviation describes individual orders."
+    ]
+  },
+  "estimation-step-4": {
+    "lead": "A conversion rate averages 1s and 0s. What happens when we reuse that same estimated rate inside another formula?",
+    "hints": [
+      "Write the 48 purchases as 1s. How many 0s remain?",
+      "Imagine just one visitor. What could the observed rate times its complement equal?"
+    ],
+    "notes": "With one visitor the estimate is either 0 or 1, so the product is always zero. The population variance can be positive. A nonlinear transformation need not preserve unbiasedness.",
+    "clarify": [
+      "What happens to the 152 visitors who left without buying?",
+      "Each contributes a zero to the average. Dropping those rows would make the website appear to convert every visitor."
+    ]
+  },
+  "estimation-rate-error": {
+    "lead": "One visitor can buy or leave. A fresh group of 200 visitors gives a new rate, and the rates vary from group to group.",
+    "hints": [
+      "If the long-run rate were 24%, how many buyers would you expect in 200 visits?",
+      "What would 54 buyers mean as a rate? Compare that rate with 24% in percentage points."
+    ],
+    "notes": "Six more buyers than the expected 48 raise the rate by three percentage points. This illustrates the scale of one sample rate around a fixed benchmark. A difference of two independent sample rates has its own standard error.",
+    "clarify": [
+      "Is 0.0302 the same as 0.0302%?",
+      "On a zero-to-one scale it means 3.02 percentage points. One standard error above a 24% rate would be about 27.02%."
+    ]
+  },
+  "estimation-step-5": {
+    "lead": "The budget depends on the average across all eligible orders. Another sample could have put the estimate on either side of the target.",
+    "hints": [
+      "How far above $70 is the sample average? Compare that gap with the standard error.",
+      "Would the conclusion change if the margin of error were wider than that gap?"
+    ],
+    "notes": "The cushion is $2. A 95% margin of $3.92 exceeds it. State what the lower end of the interval permits before judging the budget.",
+    "clarify": [
+      "Is the margin $7.84?",
+      "That is the full width. From the $72 estimate to either end is $3.92, which is the margin."
+    ]
+  },
+  "estimation-step-6": {
+    "lead": "Imagine a fixed mark on a wall. Each fresh sample puts a new horizontal strip across it or misses it.",
+    "hints": [
+      "What stays in the same place from one sample to the next?",
+      "To check the 95% claim, would you count orders inside one strip or strips covering the mark?"
+    ],
+    "notes": "The target is known here only because this is a simulation. In practice we see one strip without seeing the mark. Coverage describes the rule that constructs the strips.",
+    "clarify": [
+      "Must 19 out of the next 20 intervals cover the mean?",
+      "Nineteen is the expected number under this model. A particular batch can contain fewer or more because each sample changes the endpoints."
+    ]
+  },
+  "estimation-step-7": {
+    "lead": "With an unknown population spread, the sample must supply both the center and the scale for the interval.",
+    "hints": [
+      "Trace the 8 minutes back to its source. Could another sample give a different value?",
+      "Compare the uncertainty with the case where the population spread was supplied in advance."
+    ],
+    "notes": "Student’s t allows for uncertainty in the scale estimate. With 16 independent normal observations, use 15 degrees of freedom and a 95% multiplier of about 2.131.",
+    "clarify": [
+      "Why change the multiplier if the standard error is still 2?",
+      "The 8-minute spread came from the sample. With only 15 free deviations the t multiplier is about 2.13, larger than 1.96."
+    ]
+  },
+  "estimation-step-8": {
+    "lead": "Even with a true conversion rate of 1%, the next 200 visitors might make no purchases. What would the usual interval report?",
+    "hints": [
+      "Put a rate of zero into the usual rate times one minus the rate.",
+      "Would you tell a manager that a new visitor has exactly zero chance of buying?"
+    ],
+    "notes": "At the boundary the familiar Wald calculation collapses to a single point. A Wilson interval allows a small positive rate even after zero purchases.",
+    "clarify": [
+      "Could a real 1% rate produce zero sales?",
+      "Yes. If 200 visitors buy independently with that chance, about 13 in 100 such samples would have no buyers. A zero-width interval would hide that possibility."
+    ]
+  },
+  "estimation-step-9": {
+    "lead": "Design the sample backwards. Start with the largest error margin the budget can tolerate.",
+    "hints": [
+      "Try both 138 and 139 in the standard error formula with an $18 spread.",
+      "After multiplying by 1.96, which result stays at or below $3 before rounding?"
+    ],
+    "notes": "The unrounded margins are about $3.003 and $2.992. Rounding a dollar amount first can hide a missed precision goal. Plan for enough completed observations.",
+    "clarify": [
+      "Why is 138 slightly too few?",
+      "Its margin is about $3.003 before rounding to cents. A firm $3 ceiling requires the next whole order, giving 139."
+    ]
+  },
+  "estimation-rate-plan": {
+    "lead": "The hardest rate to estimate to a fixed absolute margin is the one with the most variation in the yes-or-no answers.",
+    "hints": [
+      "Which would vary more, a checkout where almost nobody buys or one evenly split between buyers and others?",
+      "Compare planning rates of 24% and 50%. Which requires more visitors for the same margin?"
+    ],
+    "notes": "The product of the rate and its complement reaches its maximum at one half. That gives a conservative normal-approximation plan of 601 independent completed visits.",
+    "clarify": [
+      "Why does planning at 50% cost more?",
+      "A yes-or-no outcome is most variable when both answers are equally likely. Using that rate protects the planned precision if the actual rate is uncertain."
+    ]
+  },
+  "estimation-step-10": {
+    "lead": "A budget can fail even when the best estimate clears the target. Look at the range of values still compatible with the data.",
+    "hints": [
+      "Pick one value in the interval below $70 and one above it.",
+      "What would you tell the manager to check before committing the full budget?"
+    ],
+    "notes": "The estimate is above the threshold, but a shortfall is still compatible with the data. Discuss sampling quality, the cost of being wrong and whether more observations are worth collecting.",
+    "clarify": [
+      "What would change your recommendation?",
+      "Look for an interval that clears the $70 threshold even at the lower end. Check that the orders represent the customers and period in the budget."
+    ]
+  },
+  "hypothesis-step-1": {
+    "lead": "A late job and a late average are different problems. Decide which one would trigger an investigation.",
+    "hints": [
+      "Would a single job lasting 30 hours settle the question about all eligible jobs?",
+      "Choose the direction of concern before opening the data. Would a shorter average trigger the same alarm?"
+    ],
+    "notes": "The manager’s concern is a population average above 24 hours. A test about the share of late jobs would require a different target. No dispatch measurements are available yet."
+  },
+  "hypothesis-step-2": {
+    "lead": "A delay alarm can ring when service is on target. It can also stay silent during a real slowdown.",
+    "hints": [
+      "Picture a service averaging 50 minutes. Which decision would be a false alarm?",
+      "Now suppose the true mean is 52 minutes. What would count as a missed delay?"
+    ],
+    "notes": "Keep two separate sets of repeated studies. Type I means rejecting a true null. Type II means failing to reject a false null. Both decisions are about the null.",
+    "clarify": [
+      "Does a test that finds no rise prove the promise was kept?",
+      "Even with a true mean of 52 minutes, this rule misses about 361 rises per 1,000 studies. A missed rise is a Type II error."
+    ]
+  },
+  "hypothesis-power": {
+    "lead": "Power answers a planning question. If service really slows by two minutes, how often will our rule catch it?",
+    "hints": [
+      "Picture two piles of sample averages, one from each possible service speed.",
+      "When each average uses more jobs, what happens to the overlap between the piles?"
+    ],
+    "notes": "Keep 5% of the benchmark distribution above the rejection cutoff. As averages become more precise, more of the delayed distribution can lie beyond that cutoff.",
+    "clarify": [
+      "Why can power rise while the false alarm rate stays at 5%?",
+      "A larger study separates the two averages more clearly in standard-error units. We also reset the cutoff to keep false alarms at 5% when the mean is 50."
+    ]
+  },
+  "hypothesis-statistic": {
+    "lead": "Imagine setting the alarm on a day when service meets its target. You want only five false alarms per hundred such studies on average.",
+    "hints": [
+      "Should the cutoff be above or below 50 minutes for a test of slower service?",
+      "Which end of the distribution of sample means should contain the 5%?"
+    ],
+    "notes": "A right-sided 5% rule uses the 95th percentile under the boundary model. A standard error of one minute converts 1.645 standard errors directly to 1.645 minutes.",
+    "clarify": [
+      "Is a score of 2 always a gap of two minutes?",
+      "It means two standard errors above the benchmark. These are two minutes here only because the standard error happens to be one minute."
+    ]
+  },
+  "hypothesis-step-3": {
+    "lead": "Imagine the benchmark is exactly right. Repeat the study many times and count results at least as extreme as the one you saw.",
+    "hints": [
+      "For a predeclared test of a rise, would a sample average of 53 minutes count? Would 49?",
+      "In that imagined set of studies, what did you assume about the true mean?"
+    ],
+    "notes": "For an increase, 53 counts and 49 does not. All repetitions assume a mean of 50 at the null boundary. The fraction beyond the observation cannot tell us the chance that the assumed mean is true.",
+    "clarify": [
+      "What would the 2.28% look like in repeated studies?",
+      "At the null boundary we expect about 23 of every 1,000 comparable samples to give a score of 2 or higher. We are counting sample results."
+    ]
+  },
+  "hypothesis-step-4": {
+    "lead": "A two-minute delay can be hard to spot in one job and easier to spot in an average of many jobs.",
+    "hints": [
+      "For a predeclared test of a rise, find the gap above the benchmark.",
+      "Compare the gap with the usual movement of a 64-job average. Is 8 minutes the right scale?"
+    ],
+    "notes": "The 8 minutes refers to individual jobs. The average has standard error 1 minute. The right-tail area at two standard errors is about 2.28%, below 5%.",
+    "clarify": [
+      "Does rejecting the null mean every job is slower?",
+      "The target is the average. Individual jobs can still be quick. Check what an estimated two-minute rise means for staffing before recommending a change."
+    ]
+  },
+  "hypothesis-student": {
+    "lead": "The same gap in standard-error units can give a different tail area when we estimate the spread.",
+    "hints": [
+      "Work out the estimated standard error. How many of these units separate 52 and 50?",
+      "If the scale itself is uncertain, should a gap of two units be easier or harder to obtain by chance?"
+    ],
+    "notes": "The sample standard deviation is 4. The estimated standard error is 1. For independent normal observations the t reference has heavier tails than the standard normal, especially with few degrees of freedom.",
+    "clarify": [
+      "How can the same t score lead to two decisions?",
+      "A rise was easier to flag when only rises counted. Choosing that direction after seeing the result would invalidate the planned false alarm rate."
+    ]
+  },
+  "hypothesis-step-5": {
+    "lead": "A two-sided interval checks for departures in either direction. A manager asking only about delays has a different question.",
+    "hints": [
+      "Which test of 50 minutes belongs with a two-sided 95% interval?",
+      "Would a test that uses its whole 5% allowance in one tail use the same cutoff?"
+    ],
+    "notes": "A two-sided 5% test and the matching two-sided 95% confidence interval agree. A one-sided 5% test pairs with a one-sided 95% bound.",
+    "clarify": [
+      "Why can a 95% interval include 50 while a 5% test rejects?",
+      "The two-sided interval shares its error allowance between two ends. For the planned increase, compare 50 with the one-sided lower bound of about 50.25."
+    ]
+  },
+  "hypothesis-step-6": {
+    "lead": "Build the reference picture as if the benchmark were right. Then locate the checkout result in that picture.",
+    "hints": [
+      "How many buyers would you expect out of 200 at the benchmark rate?",
+      "Which rate describes the world used to judge the surprise? Which rate did visitors actually produce?"
+    ],
+    "notes": "The null calls for 50 expected buyers, compared with 66 observed. For a one-proportion score test, use the null rate in the standard error.",
+    "clarify": [
+      "Why put 25% into the standard error when we saw 33%?",
+      "The test asks how far a sample rate might wander if 25% were correct. The observed rate is the value we compare with that reference."
+    ]
+  },
+  "hypothesis-step-7": {
+    "lead": "Look for a natural partner for each observation. A matching row number on two spreadsheets is not enough.",
+    "hints": [
+      "If you shuffle one list, do any meaningful links disappear?",
+      "Compare two separate teams with one team measured twice. What counts as one observation in each design?"
+    ],
+    "notes": "A genuine match links the same employee or a deliberately matched pair. A paired test works with differences across independent pairs. Separate groups call for a comparison of independent means.",
+    "clarify": [
+      "Should we pair the first person in A with the first person in B?",
+      "Only a real match in the study design would justify that pairing. Spreadsheet order by itself says nothing about who belongs together."
+    ]
+  },
+  "hypothesis-pooled": {
+    "lead": "Pooling is a claim about the processes. It treats both samples as sources of information about one common variance.",
+    "hints": [
+      "Could the processes differ in consistency even if their mean times were close?",
+      "What evidence from the way the teams work would justify combining their estimates of spread?"
+    ],
+    "notes": "Use pooled variance only when the common-variance assumption is credible. Similar observed standard deviations alone do not settle that question. The groups contribute according to their degrees of freedom.",
+    "clarify": [
+      "Why not average 6 and 9 to get 7.5 minutes?",
+      "Pool the variances, weighting each by its degrees of freedom. The sample of 24 gets a weight of 23 and the sample of 30 gets a weight of 29. Take the square root only at the end."
+    ]
+  },
+  "hypothesis-step-8": {
+    "lead": "Each team’s average can move from sample to sample. Both sources of variation matter when you subtract the averages.",
+    "hints": [
+      "Compare each team’s squared spread divided by its own sample size.",
+      "Which team contributes more to uncertainty in the difference? Does having more staff settle that?"
+    ],
+    "notes": "Welch’s calculation adds 36/24 and 81/30 because the samples are independent. Team B contributes 2.7 square minutes compared with 1.5 for team A, despite having more observations.",
+    "clarify": [
+      "Is the minus sign good news for A?",
+      "For A minus B, a negative time difference favours A. The interval also includes positive differences, so a reversal remains plausible."
+    ]
+  },
+  "hypothesis-step-9": {
+    "lead": "Someone who is quick before training may also be quick afterwards. Measuring the change within each person keeps that link.",
+    "hints": [
+      "For a person taking 12 minutes before and 9 after, which sign represents improvement?",
+      "How many separate changes can you calculate from the 16 times?"
+    ],
+    "notes": "One reduction of three minutes is one observation. The paired analysis needs eight independent people, with a suitable distribution of the differences for the t reference.",
+    "clarify": [
+      "Why are there seven degrees of freedom for 16 times?",
+      "Each person gives one reduction. After finding the average reduction, the eight gaps from it must add to zero. Knowing seven tells you the eighth."
+    ]
+  },
+  "hypothesis-step-10": {
+    "lead": "An improvement measured in percentage points and the precision of that improvement can change separately.",
+    "hints": [
+      "Double both the buyers and the visitors in each group, using new independent visitors.",
+      "Would you expect the gap in rates to move? What about the evidence against equal rates?"
+    ],
+    "notes": "The gap stays at six percentage points while the estimated standard error falls by a factor of the square root of two. Duplicating rows would add no independent information.",
+    "clarify": [
+      "Why use 18% in the test but two rates in the interval?",
+      "The test asks what could happen under equality. To estimate the size of the difference, let the two conversion rates differ."
+    ]
+  },
+  "hypothesis-step-11": {
+    "lead": "Two packaging lines can hit the same average while one regularly produces results much further from that target.",
+    "hints": [
+      "Which sample has more spread? Compare the two standard deviations first.",
+      "What happens to that ratio when you compare the variances instead?"
+    ],
+    "notes": "The standard deviation ratio is 1.5. The variance ratio is its square, 2.25. Keep the degrees of freedom in the same order as the variances. The classical reference is sensitive to departures from normality.",
+    "clarify": [
+      "Can we swap the two variances to make the conclusion change?",
+      "Reversing them also swaps the degrees of freedom and exchanges the tails. With a correctly matched two-sided test the p-value stays the same."
+    ]
+  },
+  "hypothesis-step-12": {
+    "lead": "A method can be ready before its evidence exists. Return to the manager’s original promise and identify what is still missing.",
+    "hints": [
+      "Which earlier samples measured this team’s dispatch time in hours?",
+      "Write one sentence about what you would measure, from whom and over what period."
+    ],
+    "notes": "The synthetic minute examples cannot answer a question about another process. Define eligibility, coverage of days and shifts, independence, the benchmark and a meaningful delay.",
+    "clarify": [
+      "If neither study rejects zero, do they tell us the same thing?",
+      "Study A’s interval rules out the desired two-minute saving at this confidence level. Study B still allows a saving that large and also a loss. Those are different decisions."
+    ]
+  },
+  "hypothesis-tools": {
+    "lead": "A spreadsheet will return a number for either tail. The business question tells you which calculation to request.",
+    "hints": [
+      "Write down the alternative for a rise. Then write one for any change.",
+      "Should a large negative result count against the benchmark in both tests?"
+    ],
+    "notes": "Use a right tail for the rise and both tails for any change. With a positive statistic of two, the two-sided probability is twice the right tail under the symmetric t model.",
+    "clarify": [
+      "What if software gives about 0.968 instead of 0.032?",
+      "Check the sign of the score and the tail requested. These two areas lie on opposite sides of the same cutoff."
+    ]
+  },
+  "anova-step-1": {
+    "lead": "Class 6 compared two means. Now the question is whether all three packing processes could have the same population mean."
+  },
+  "anova-step-2": {
+    "lead": "Pooling all the rows gives every order one vote. Averaging the group means gives every group one vote. When would the results agree?",
+    "clarify": [
+      "When would the simple average of group means mislead?",
+      "If the slowest group supplies more orders, an equal vote per group gives those orders too little weight. Count orders if the target is the average order."
+    ]
+  },
+  "anova-step-3": {
+    "lead": "Imagine predicting every packing time with one number. Now allow a different prediction for each process. Which misses remain?",
+    "clarify": [
+      "Which part of the gap could a group label explain?",
+      "For an 18-minute A order, two minutes separate it from its own mean of 20. The rest comes from A’s mean being about 3.67 minutes below the overall mean."
+    ]
+  },
+  "anova-mean-squares": {
+    "lead": "A long list naturally accumulates more squared gaps. For a fair comparison, count how many gaps can vary freely in each calculation.",
+    "clarify": [
+      "Why are there nine free deviations within groups?",
+      "Four orders in one process leave three free gaps once its mean is fixed. Three processes give three sets of three."
+    ]
+  },
+  "anova-step-4": {
+    "lead": "A four-minute gap between two process averages looks different when orders in the same process vary by seconds or by hours.",
+    "clarify": [
+      "Why does doubling the gaps divide F by four?",
+      "Double a gap from 2 to 4 minutes and its square grows from 4 to 16. The noise term quadruples while the between-group mean square stays fixed."
+    ]
+  },
+  "anova-step-5": {
+    "lead": "Even equally fast processes can produce different sample averages. How often would chance alone give a ratio this large under that model?",
+    "clarify": [
+      "Is the p-value 5% because the test uses 5%?",
+      "The 5% area starts at the cutoff of about 4.26. The observed ratio, 18.5, sits much further right and leaves a much smaller tail."
+    ]
+  },
+  "anova-step-6": {
+    "lead": "The overall test is a single alarm for the whole set of means. A manager still needs to know which differences matter.",
+    "clarify": [
+      "Does 80.4% mean 80.4% of orders became faster?",
+      "It is the share of squared variation associated with differences between process means in these records. No before-and-after speed change was measured."
+    ]
+  },
+  "anova-comparisons": {
+    "lead": "The more comparisons you make, the more chances you have to draw a mistaken conclusion. Plan which differences you need to report together.",
+    "clarify": [
+      "Does the interval for C minus B prove they tie?",
+      "It extends from just below zero to more than six minutes. The data leave room for equality and for a gap a manager might care about."
+    ]
+  },
+  "anova-step-7": {
+    "lead": "Start a new retail example. Each sale has two labels, the offer and the day type. A cell is one combination of the two labels.",
+    "clarify": [
+      "Could four cell averages replace twelve transactions?",
+      "The four averages preserve the pattern of differences. Without the individual values or their spreads, we lose the evidence about variation within cells."
+    ]
+  },
+  "anova-step-9": {
+    "lead": "A shop that sells mainly on weekdays may care about a different average from a shop that splits sales equally across the week.",
+    "clarify": [
+      "Would every store use an $8 gain for planning?",
+      "That average gives weekdays and weekends equal weight. A store with three weekend transactions for every weekday transaction would use a $10 weighted gap here."
+    ]
+  },
+  "anova-step-8": {
+    "lead": "First try a simple forecast. Add one adjustment for the day and another for the offer. Which cell averages does that miss?",
+    "clarify": [
+      "How can two different $2 gaps appear in one cell?",
+      "One compares the bundle-weekend cell mean of $38 with the additive fit of $36. The other compares a $40 sale with its own cell mean of $38."
+    ]
+  },
+  "anova-step-12": {
+    "lead": "Compare the size of the bundle gain on the two day types. The offer can help on both days and still help much more on one.",
+    "clarify": [
+      "Must the two gains have opposite signs for interaction?",
+      "A $4 weekday gain and a $12 weekend gain both point up. The change in size alone produces an $8 interaction."
+    ]
+  },
+  "anova-step-10": {
+    "lead": "Sort the variation in spending into four sources. What can the offer, day type and their combination explain? What still varies within a cell?",
+    "clarify": [
+      "Which dollars belong to unexplained variation?",
+      "Compare each purchase with its own cell average. The squared gaps from those averages give 32 dollars squared across all four cells."
+    ]
+  },
+  "anova-interaction-contrast": {
+    "lead": "The interaction is a comparison of two gains. Both gains come from samples, so the comparison carries uncertainty from all four cells.",
+    "clarify": [
+      "Why do all four cells contribute uncertainty?",
+      "Each gain compares two estimated averages. Subtracting the gains reverses signs, but each independent average still contributes a positive variance."
+    ]
+  },
+  "anova-step-11": {
+    "lead": "A single table answers three questions. Look for the average offer difference, the average day difference and the change in the offer difference.",
+    "clarify": [
+      "Is there a single 5% guarantee across the three tests?",
+      "Each 5% rule controls its own false alarm risk under its null. A guarantee for a family of decisions needs a joint plan."
+    ]
+  },
+  "anova-step-13": {
+    "lead": "If several purchases come from one customer, the number of receipts can overstate how much independent evidence the shop has.",
+    "clarify": [
+      "What if three receipts belong to the same shopper?",
+      "Shared preferences can link the purchases. Check how many shoppers supplied the evidence and how they received their offers."
+    ]
+  },
+  "anova-step-14": {
+    "lead": "A larger average sale can still be less profitable. Match the estimated gains to the shop’s day mix, costs and decision.",
+    "clarify": [
+      "Would the $12 weekend gain pay for a promotion costing $12 per sale?",
+      "The observed gain is in sales. Profit also depends on margins, extra costs and whether the offer caused those sales."
+    ]
+  },
+  "anova-software": {
+    "lead": "Before using the software output, trace one number back to the orders. Check which observations and which source of noise the calculation used.",
+    "clarify": [
+      "What if the software gives almost one for the packing example?",
+      "Check which side of 18.5 it counted. The evidence against equal means is the small area to the right, using 2 and 9 degrees of freedom in that order."
+    ]
+  },
+  "regression-step-1": {
+    "lead": "As in Class 1, keep the two measurements together. One dot pairs ad spend and orders for the same market in the same week.",
+    "hints": [
+      "Imagine sorting spend from low to high while leaving the order counts in their old order.",
+      "What link would be broken? What could make both spend and orders rise together?"
+    ],
+    "notes": "The pairing describes an association. A holiday could raise both demand and advertising budgets. Preserving pairs is necessary for the plot, and a separate design is needed for causation."
+  },
+  "regression-step-2": {
+    "lead": "Trace the line one step to the right. Read how far up it moves, then translate both axes back into money and orders.",
+    "hints": [
+      "What dollar amount does one horizontal step represent?",
+      "Does a rise of 1.93 on the vertical axis mean about two orders or about twenty?"
+    ],
+    "notes": "The response axis counts tens of orders. The fitted change for another $100 is about 19.29 orders. It describes the line, without guaranteeing an effect on an individual week.",
+    "clarify": [
+      "Would $1 more advertising predict 19 more orders?",
+      "One step on this horizontal axis costs $100. For a $1 difference the fitted change is only about 0.193 order on average."
+    ]
+  },
+  "regression-step-3": {
+    "lead": "Score both predictions on the same weeks. A miss of ten orders above the target should not erase a miss of ten below.",
+    "hints": [
+      "Start with a rule that always predicts 175 orders. What does it ignore?",
+      "Could the best-fitting straight line copy the constant rule if spend were useless?"
+    ],
+    "notes": "A horizontal line with slope zero and intercept 17.5 is allowed. The best fitted line cannot have a larger training sum of squares than this candidate. Future weeks are a separate test.",
+    "clarify": [
+      "Why not just add up the misses?",
+      "A fitted value ten orders too high and another ten too low give a total signed error of zero. Squaring counts both misses against the line."
+    ]
+  },
+  "regression-centered-sums": {
+    "lead": "Imagine balancing the cloud of dots on a fingertip. Its center can sit in empty space between actual observations.",
+    "hints": [
+      "The spend values are whole numbers from 1 to 8. Was there a week at 4.5?",
+      "Where should a line sit if its vertical misses are to balance?"
+    ],
+    "notes": "The fitted line with an intercept must pass through the pair of sample means. That location need not be observed. Here there is no $450 training week.",
+    "clarify": [
+      "Can two negative gaps support a positive slope?",
+      "Yes. The first week has both lower spend and fewer orders than average. Multiplying its two negative gaps gives a positive contribution of 22.75."
+    ]
+  },
+  "regression-step-4": {
+    "lead": "First decide how steep the line should be. Then slide it up or down until it passes through the center.",
+    "hints": [
+      "Which sum measures variation in spend alone? Which tracks movement in both variables?",
+      "After finding the slope, what value must the line give at a spend of $450?"
+    ],
+    "notes": "The slope divides the sum of paired centered products by the sum of squared spend deviations. Use the center to recover the intercept. Check the result in orders.",
+    "clarify": [
+      "What quick check catches a wrong intercept?",
+      "Insert the average spend of $450. A least-squares line fitted with an intercept must give the observed average of 175 orders there, up to rounding."
+    ]
+  },
+  "regression-step-5": {
+    "lead": "Changing the size of a measuring unit moves the tick marks. The same week still has the same budget and orders.",
+    "hints": [
+      "How many $50 steps make the same move as one $100 step?",
+      "If the spend number doubles, what must happen to the slope per step?"
+    ],
+    "notes": "The numerical slope halves. The product of slope and predictor stays unchanged, so fitted values, residuals and the fit share are unchanged.",
+    "clarify": [
+      "Has advertising become less effective when the slope halves?",
+      "The new horizontal unit costs only $50. It takes two new steps to cover the original $100, giving the same fitted change in orders."
+    ]
+  },
+  "regression-step-6": {
+    "lead": "Drawing the line is a calculation on eight points. A confidence statement reaches beyond those points to other possible samples.",
+    "hints": [
+      "Could you calculate the squared misses if the pattern were curved?",
+      "Which extra assumptions would you need to trust a test about the population slope?"
+    ],
+    "notes": "A unique straight-line fit requires variation in spend. For the classical exact t reference, check a linear conditional mean and independent, normal errors with equal variance.",
+    "clarify": [
+      "Does getting a straight line from software confirm the model?",
+      "Software can fit a line to a curved pattern. Look for systematic misses and ask whether the weeks were collected in a comparable way."
+    ]
+  },
+  "regression-step-7": {
+    "lead": "A residual measures the signed gap for a week used to fit the line. Read it vertically at that week’s spend.",
+    "hints": [
+      "Imagine one miss of +10 orders and another of −10. What does their sum say?",
+      "Which calculation would still record how far the two predictions missed?"
+    ],
+    "notes": "The errors balance in a signed total but contribute 200 squared orders. With an intercept, residuals sum to zero by construction. Inspect their size and pattern.",
+    "clarify": [
+      "Why is the $300 week’s residual positive?",
+      "The 160 actual orders sit above the fitted value of about 146.07 orders. Starting with the fitted value in the subtraction would reverse the sign."
+    ]
+  },
+  "regression-noise": {
+    "lead": "Every fitted coefficient uses information. The misses left after fitting must satisfy two balancing rules.",
+    "hints": [
+      "Which two numbers did the eight weeks have to supply for the line?",
+      "How many independent directions are left for residual variation after fitting them?"
+    ],
+    "notes": "The residuals sum to zero and their products with spend sum to zero. The two constraints leave six residual degrees of freedom. Use this divisor to estimate the error variance.",
+    "clarify": [
+      "Why divide by six for eight observations?",
+      "Choosing the level and the slope uses two pieces of information. The eight residuals must satisfy two balancing equations, leaving six free."
+    ]
+  },
+  "regression-step-8": {
+    "lead": "Imagine drawing lines through two clouds with the same trend. In the more scattered cloud, more slopes may look plausible.",
+    "hints": [
+      "Keep the eight spending levels fixed. Double the typical vertical scatter around the line.",
+      "Does a noisier cloud force the fitted slope to double, or change how precisely it is estimated?"
+    ],
+    "notes": "In this comparison the fitted slope is held fixed. The slope standard error and interval margin double when residual spread doubles and predictor spread is unchanged.",
+    "clarify": [
+      "What does the interval say in orders?",
+      "Multiply the slope limits by ten. The range is about 15.58 to 22.99 more orders on average per $100 of additional spend, subject to the model. Extra sales caused by an ad need different evidence."
+    ]
+  },
+  "regression-intercept": {
+    "lead": "The intercept gives the height of the line wherever you put zero on the horizontal scale.",
+    "hints": [
+      "Look for a zero-spend observation. How far is zero from the nearest observed budget?",
+      "What budget would give a more useful starting point for a manager planning a typical week?"
+    ],
+    "notes": "Zero ad spend is outside the sample. Measuring spend relative to $450 makes the intercept the fitted mean at a central budget. This leaves predictions and the slope unchanged.",
+    "clarify": [
+      "Is zero spend a week we observed?",
+      "The smallest spend was $100. Moving the origin to $450 makes the intercept describe a point inside the observed range."
+    ]
+  },
+  "regression-step-9": {
+    "lead": "Start with the squared misses from always predicting the average. How much can using spend save on the same eight rows?",
+    "hints": [
+      "Imagine a perfect line through all eight observations. What would remain unexplained?",
+      "Now imagine the fitted line is horizontal. How much would it improve on the mean?"
+    ],
+    "notes": "The two extremes give the meaning of the fitted and residual shares. The decomposition of squared deviations holds in ordinary least squares with an intercept.",
+    "clarify": [
+      "Where did 162 come from?",
+      "Before using spend, predict 175 orders for every week. Measuring orders in tens, the squared gaps from that rule add to 162."
+    ]
+  },
+  "regression-step-10": {
+    "lead": "The weeks that helped choose the line also helped it look good. A fair forecast check needs a week that played no part in fitting.",
+    "hints": [
+      "Write down the two rules you would compare before the next order count arrives.",
+      "Which kind of evidence would you trust for planning, a high fit share or repeated success on later weeks?"
+    ],
+    "notes": "Keep both rules fixed. The later $600 example compares a fitted forecast of about 204 with a baseline of 175. A single comparison is useful evidence about that week only.",
+    "clarify": [
+      "Can a line that explains 96.43% of past variation lose to the old average?",
+      "At $600 the line forecasts about 204. If 180 orders arrive, the line misses by about 24 and the old mean of 175 misses by five. Repeat the comparison on more unseen weeks."
+    ]
+  },
+  "regression-step-11": {
+    "lead": "One predictor gives the line one way to tilt. We can test that tilt directly or ask how much squared variation it explains.",
+    "hints": [
+      "What happens to the sign of a slope statistic if a trend of equal strength points down?",
+      "Would the amount of variation explained also turn negative?"
+    ],
+    "notes": "With one predictor, an intercept and the same classical model, the regression F equals the squared slope t. It therefore matches a two-sided slope test and loses the sign.",
+    "clarify": [
+      "Why can the F result hide the direction?",
+      "Squaring a negative score and a positive score of the same size gives the same F. Read the sign from the fitted slope."
+    ]
+  },
+  "regression-step-12": {
+    "lead": "Imagine tilting a ruler slightly while holding its center still. Its ends move further than its middle.",
+    "hints": [
+      "Which is closer to the average observed spend, $450 or $800?",
+      "Where would uncertainty about the tilt matter more for estimating average demand?"
+    ],
+    "notes": "The interval is narrowest at the sample mean of spend. The uncertainty there is still positive because the overall level is estimated.",
+    "clarify": [
+      "Why is the range narrower at $450 than at $800?",
+      "Plausible lines can pivot around the center of the data. A small change in slope moves the prediction more near the edge."
+    ]
+  },
+  "regression-step-13": {
+    "lead": "Knowing the average for comparable weeks would still leave good weeks and bad weeks around that average.",
+    "hints": [
+      "Suppose we knew the true mean at $450 exactly. Would every new week bring exactly that many orders?",
+      "Which interval should a manager use when stocking for a single week?"
+    ],
+    "notes": "A prediction interval includes fresh week-to-week noise as well as uncertainty about the fitted mean. At a fixed spend it is wider than the confidence interval for that mean.",
+    "clarify": [
+      "Which range should the stock planner use?",
+      "For one comparable $450 week, allow for the week’s own variation. The model gives roughly 150 to 200 orders, wider than the range for average demand."
+    ]
+  },
+  "regression-step-14": {
+    "lead": "A straight line keeps going beyond the last data point. Customers may respond differently once a campaign reaches a new audience.",
+    "hints": [
+      "Where is $1,000 relative to the largest budget actually observed?",
+      "Would a wider range catch every possible change in the relationship beyond $800?"
+    ],
+    "notes": "The calculation assumes the same straight-line pattern continues. A wider interval from that model cannot check the assumption. Seek observations near the proposed spend.",
+    "clarify": [
+      "Can a point close to the line still influence it?",
+      "An extreme spend can pull the line towards itself. Check how much the fit changes when you investigate that week, even if its residual is small."
+    ]
+  },
+  "regression-step-15": {
+    "lead": "Ordering stock and deciding to spend more on advertising are two different management decisions.",
+    "hints": [
+      "For stock, name a forecast and the uncertainty that matters for a single week.",
+      "For a bigger advertising budget, what evidence would separate the effect of ads from seasonal demand?"
+    ],
+    "notes": "Use the prediction range for planning under comparable conditions. Increasing spend requires evidence about its causal effect and incremental profit, such as a suitable randomized comparison with costs.",
+    "clarify": [
+      "What would justify spending another $100?",
+      "Estimate the extra orders caused by the spend and their contribution to profit. A strong past association alone cannot supply that causal estimate."
+    ]
+  },
+  "regression-software": {
+    "lead": "A spreadsheet cannot tell whether you kept the right pairs together or measured orders in tens.",
+    "hints": [
+      "Which column is the quantity to predict? Which one is the predictor?",
+      "Use the averages to check the line at $450 before interpreting any additional output."
+    ],
+    "notes": "Excel SLOPE takes the outcome values first and predictor values second. Check the paired rows, scale, fitted center, residuals and residual degrees of freedom before using the reported test.",
+    "clarify": [
+      "How can you spot a unit error in the output?",
+      "Find the fitted value at $450. With orders in tens the output should be 17.5. Translate it to 175 orders before reporting to the shop."
+    ]
+  }
+}

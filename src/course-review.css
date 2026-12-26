@@ -1,10 +1,219 @@
-body.course-review{background:#f5f3ec;color:#183e36} .course-review main{max-width:1180px;margin:auto;padding:1.25rem clamp(1rem,4vw,3rem) 5rem}.review-hero{background:#173f36;color:#fff;border-radius:24px;padding:clamp(1.4rem,4vw,3rem);margin:1.5rem 0}.review-hero .eyebrow{color:#b8d9be}.review-hero h1{font-size:clamp(2.2rem,5vw,4.5rem);line-height:1.03;margin:.5rem 0 1rem;max-width:15ch}.review-hero p{font-size:clamp(1rem,1.7vw,1.22rem);max-width:65ch}.review-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}.review-actions a,.review-actions button,.review-controls button{background:#e5f1e7;color:#173f36;border:1px solid #c9e0cc;border-radius:999px;padding:.65rem 1rem;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}.review-actions a:hover,.review-actions button:hover,.review-controls button:hover{background:#fff}.review-local,.equation-toc{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 2rem}.review-local a,.equation-toc a{color:#173f36;border:1px solid #cbd8ce;border-radius:999px;padding:.35rem .7rem;background:#fff;text-decoration:none;font-size:.9rem}.review-scene,.equation-group{background:#fff;border:1px solid #d6ded5;border-radius:20px;padding:clamp(1.2rem,3vw,2rem);margin:1rem 0 1.5rem;break-inside:avoid}.review-scene-head{margin-bottom:1.2rem}.review-scene h2,.equation-group h2{font-size:clamp(1.45rem,2.6vw,2.3rem);line-height:1.15;margin:.4rem 0}.review-scene p{line-height:1.5}.review-route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem}.review-route-card{display:flex;flex-direction:column;gap:.5rem;min-height:9rem;padding:1rem;border:1px solid #d7e1d7;border-radius:14px;text-decoration:none;color:#173f36;background:#f4f8f3}.review-route-card span{font-size:.8rem;color:#8a4e31}.review-route-card small{line-height:1.4}.review-keyline{background:#e6efe5;padding:.8rem 1rem;border-radius:12px;font-weight:700;margin:1.2rem 0 0}.review-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}.review-choices>div,.review-columns article{padding:1rem;border:1px solid #dbe3da;border-radius:14px;background:#fafbf8}.review-choices p{margin:.4rem 0 0}.review-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}.review-columns.three{grid-template-columns:repeat(3,minmax(0,1fr))}.review-columns h3{margin:.1rem 0 .6rem}.review-brief{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;list-style:none;counter-reset:brief;padding:0}.review-brief li{counter-increment:brief;padding:1rem;border:1px solid #dbe3da;border-radius:14px}.review-brief li:before{content:counter(brief,decimal-leading-zero);display:block;color:#9a4e2c;font-weight:800;margin-bottom:.3rem}.equation-notation,.equation-end{padding:1.2rem 1.5rem;border-radius:16px;background:#e6efe5;margin:1.5rem 0}.equation-notation h2,.equation-end h2{margin:0 0 .5rem}.equation-notation p,.equation-end p{margin:.3rem 0;line-height:1.5}.equation-group-head{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}.equation-group-head h2{flex:1;margin:.25rem 0}.equation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.equation-card{border:1px solid #dbe3da;border-radius:14px;padding:1rem;min-width:0}.equation-card h3{margin:0 0 .8rem;font-size:1.1rem}.equation-card p{line-height:1.45;margin:.7rem 0 0}.equation-formula{overflow-x:auto;background:#f5f8f3;padding:1rem .5rem;border-radius:9px;text-align:center;font-size:1.15rem}.equation-table-wrap{overflow-x:auto}.equation-table-wrap table{width:100%;border-collapse:collapse;min-width:560px}.equation-table-wrap th,.equation-table-wrap td{text-align:left;border-bottom:1px solid #dbe3da;padding:.75rem;white-space:nowrap}.equation-caution{line-height:1.5;background:#fff3e9;padding:1rem;border-left:4px solid #a85125}.review-controls{position:sticky;bottom:.6rem;display:flex;align-items:center;justify-content:center;gap:.7rem;background:#173f36;color:#fff;border-radius:999px;padding:.4rem;width:max-content;max-width:100%;margin:1rem auto}.review-controls[hidden]{display:none}.review-controls button{padding:.45rem .7rem;font-size:.85rem}.course-review a:focus-visible,.course-review button:focus-visible,.equation-formula:focus-visible,.equation-table-wrap:focus-visible{outline:3px solid #b04c25;outline-offset:2px}
-.course-review main{padding-top:.7rem}.review-hero{padding:1.5rem 2rem;margin:.75rem 0;border-radius:18px}.review-hero h1{font-size:clamp(2rem,3.4vw,3rem);line-height:1.08;max-width:none;margin:.35rem 0 .6rem}.review-hero p{margin:.4rem 0;max-width:75ch}.review-actions{margin-top:1rem;gap:.5rem}.review-actions a,.review-actions button{padding:.5rem .85rem;font-size:.9rem}.review-local,.equation-toc{flex-wrap:nowrap;overflow-x:auto;gap:.4rem;margin:.7rem 0 .75rem;padding-bottom:.2rem}.review-local a,.equation-toc a{flex:none;white-space:nowrap}
-.review-local,.equation-toc{scrollbar-width:none}.review-local::-webkit-scrollbar,.equation-toc::-webkit-scrollbar{display:none}
-@media(max-width:760px){.course-review main{padding-top:.5rem}.review-hero{padding:1rem 1.15rem;margin:.5rem 0;border-radius:16px}.review-hero h1{font-size:clamp(1.8rem,8vw,2.25rem);margin:.3rem 0 .5rem}.review-hero p{font-size:.95rem;line-height:1.4}.review-actions{margin-top:.7rem;gap:.4rem}.review-actions a,.review-actions button{padding:.4rem .7rem;font-size:.83rem}.review-local,.equation-toc{margin:.55rem 0 .7rem}.review-scene,.equation-group{margin-top:.5rem}.equation-notation{margin:.7rem 0}}
-body.review-present .review-hero,body.review-present .review-local,body.review-present .course-header,body.review-present footer{display:none}body.review-present main{max-width:none;padding:.5rem clamp(.5rem,2vw,2rem)}body.review-present .review-scene{display:none;min-height:calc(100vh - 6rem);margin:0;box-sizing:border-box}body.review-present .review-scene.is-active{display:block}body.review-present .review-route-card{min-height:7rem}body.review-present .review-scene-head{margin-bottom:1rem}body.review-present .review-scene h2{font-size:clamp(1.8rem,3.1vw,2.7rem)}
-@media(max-width:760px){.review-route{grid-template-columns:repeat(2,minmax(0,1fr))}.review-columns.three{grid-template-columns:1fr}.review-choices,.review-columns,.equation-grid{grid-template-columns:1fr}.review-brief{grid-template-columns:1fr}body.review-present .review-scene{min-height:0}body.review-present .review-route-card{min-height:5.5rem}.review-scene,.equation-group{padding:1rem}.review-route-card{padding:.7rem;min-height:7rem}}
-@media(max-width:380px){.review-route{grid-template-columns:1fr 1fr}.review-route-card small{font-size:.78rem}.review-controls{gap:.25rem}.review-controls button{font-size:.75rem;padding:.35rem .45rem}}
-@media(max-width:760px){.equation-table-wrap table,.equation-table-wrap tbody,.equation-table-wrap tr,.equation-table-wrap th,.equation-table-wrap td{display:block;min-width:0;width:auto}.equation-table-wrap thead{display:none}.equation-table-wrap tr{border:1px solid #dbe3da;border-radius:12px;margin:.6rem 0;padding:.4rem}.equation-table-wrap th,.equation-table-wrap td{border:0;padding:.4rem .6rem;white-space:normal}.equation-table-wrap td:before{display:block;color:#6b746b;font-size:.78rem;font-weight:700}.equation-table-wrap td:nth-child(2):before{content:'Alternative'}.equation-table-wrap td:nth-child(3):before{content:'Null boundary'}.equation-table-wrap td:nth-child(4):before{content:'Extreme evidence'}}
-@media print{.course-review main{max-width:none;padding:0}.course-review .course-header,.review-actions,.review-local,.equation-toc,.review-controls,.course-review footer{display:none!important}.review-hero{background:#fff!important;color:#000;padding:0;margin:.5cm 0}.review-hero .eyebrow{color:#000}.review-scene,.equation-group{display:block!important;break-inside:avoid;border:1px solid #aaa;box-shadow:none}.review-route{grid-template-columns:repeat(4,minmax(0,1fr))}.review-route-card,.review-keyline,.equation-formula{background:#fff!important;color:#000}.equation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}a{color:#000!important;text-decoration:underline!important}body.review-present .review-scene{min-height:0}}
+/* Synthesis and formula reference use the same reading and printing styles. */
+body.course-review {background:#f5f3ec;color:#183e36}
+.course-review main {max-width:1180px;margin:auto;padding:.7rem clamp(1rem,4vw,3rem) 5rem}
+.review-hero {background:#173f36;color:#fff;border-radius:18px;padding:1.5rem 2rem;margin:.75rem 0}
+.review-hero .eyebrow {color:#bfdcc3}
+.review-hero h1 {font-size:clamp(2rem,3.4vw,3rem);line-height:1.08;max-width:none;margin:.35rem 0 .6rem}
+.review-hero p {font-size:clamp(1rem,1.7vw,1.22rem);margin:.4rem 0;max-width:75ch}
+.review-actions {display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.review-actions a,.review-actions button,.review-controls button {
+  background:#e5f1e7;color:#173f36;border:1px solid #c9e0cc;border-radius:999px;
+  padding:.5rem .85rem;font-size:.9rem;line-height:1.4;cursor:pointer;text-decoration:none;
+}
+.review-actions a:hover,.review-actions button:hover,.review-controls button:hover {background:#fff}
+.review-controls button:disabled {opacity:.66;cursor:default}
+.review-local,.equation-toc {
+  display:flex;flex-wrap:nowrap;overflow-x:auto;gap:.4rem;margin:.7rem 0 .75rem;
+  padding:5px;scrollbar-width:none;
+}
+.review-local::-webkit-scrollbar,.equation-toc::-webkit-scrollbar {display:none}
+.review-local a,.equation-toc a {
+  flex:none;white-space:nowrap;color:#173f36;border:1px solid #cbd8ce;
+  border-radius:999px;padding:.4rem .75rem;background:#fff;text-decoration:none;font-size:.9rem;
+}
+.course-review :is(a,button):focus-visible {outline:3px solid #a84820;outline-offset:2px}
+.course-review :is(.review-hero,.review-controls) :is(a,button):focus-visible {outline-color:#f5d798}
+.review-scene,.equation-group {
+  background:white;border:1px solid #d6ded5;border-radius:20px;
+  padding:clamp(1.2rem,3vw,2rem);margin:1rem 0 1.5rem;
+}
+.review-scene-head {margin-bottom:1.2rem}
+.review-scene h2,.equation-group h2 {font-size:clamp(1.45rem,2.6vw,2.3rem);line-height:1.15;margin:.4rem 0}
+.review-scene p {line-height:1.5}
+.review-route {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem}
+.review-route-card {
+  display:flex;flex-direction:column;gap:.48rem;min-height:9rem;padding:1rem;
+  border:1px solid #d7e1d7;border-radius:14px;text-decoration:none;color:#173f36;background:#f4f8f3;
+}
+.review-route-card:hover,.review-local a:hover,.equation-toc a:hover {background:#e6efe5}
+.review-route-card span {font-size:.82rem;color:#874523}
+.review-route-card small {font-size:.94rem;line-height:1.4}
+.review-keyline {background:#e6efe5;padding:.8rem 1rem;border-radius:12px;font-weight:700;margin:1.2rem 0 0}
+.review-choices,.review-columns,.review-brief {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+.review-choices>div,.review-columns article,.review-brief li {
+  min-width:0;padding:1rem;border:1px solid #dbe3da;border-radius:14px;background:#fafbf8;
+}
+.review-choices p,.review-columns p {margin:.4rem 0 0}
+.review-choices a,.review-columns a,.equation-card a,.equation-group-head a,.equation-end a {
+  color:#13584b;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em;
+}
+.review-columns.three {grid-template-columns:repeat(3,minmax(0,1fr))}
+.review-columns h3 {font-size:1.2em;margin:.1rem 0 .6rem;line-height:1.2}
+.review-calc {display:grid;gap:.3rem;justify-items:start;color:#173f36;font-size:1em}
+.review-brief {list-style:none;padding:0;margin:0}
+.review-brief li:last-child {grid-column:1/-1}
+.review-brief b {display:block;color:#81411e;margin-bottom:.2rem}
+.equation-notation,.equation-end {padding:1.2rem 1.5rem;border-radius:16px;background:#e6efe5;margin:1rem 0}
+.equation-notation h2,.equation-end h2 {margin:0 0 .5rem}
+.equation-notation p,.equation-end p {margin:.3rem 0;line-height:1.5}
+.equation-group-head {display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap;margin-bottom:1rem}
+.equation-group-head .eyebrow {margin:0;color:#97451f}
+.equation-group-head h2 {flex:1;margin:.25rem 0}
+.equation-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+.equation-card {
+  border:1px solid #dbe3da;border-radius:14px;padding:1rem;min-width:0;scroll-margin-top:1rem;
+}
+.equation-card:target {border-color:#8a4224;box-shadow:0 0 0 1px #8a4224}
+.equation-card h3 {margin:0 0 .8rem;font-size:1.07rem;line-height:1.35}
+.equation-card p {line-height:1.48;margin:.7rem 0 0}
+.equation-formula,.equation-example {
+  display:grid;grid-template-columns:minmax(0,1fr);align-content:center;gap:.25rem;
+  text-align:center;min-width:0;overflow-x:auto;
+}
+.equation-formula {min-height:5rem;padding:.65rem .15rem;background:#f3f7f1;border-radius:8px;font-size:1rem}
+.equation-example {min-height:3.6rem;margin:.4rem 0;padding:.2rem 0;color:#164f40;font-size:.96rem}
+.equation-card .equation-condition {padding-top:.65rem;margin-top:.25rem;border-top:1px solid #dbe3da;font-size:.94rem;color:#314e44}
+.equation-table-wrap {overflow-x:auto;margin:1rem 0}
+.equation-table-wrap table {width:100%;border-collapse:collapse;background:white}
+.equation-table-wrap caption {text-align:left;font-weight:700;margin-bottom:.8rem}
+.equation-table-wrap :is(caption,th,td) {font-size:1rem;text-align:left}
+.equation-table-wrap :is(th,td) {border-bottom:1px solid #dbe3da;padding:.75rem;vertical-align:middle}
+.equation-caution {line-height:1.5;background:#fff3e9;padding:1rem;border-left:3px solid #994523}
+@media screen and (min-width:961px) {
+  .equation-grid {grid-template-rows:auto auto auto auto auto}
+  .equation-card {display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0}
+}
+@media screen and (max-width:960px) {
+  .equation-grid {grid-template-columns:minmax(0,1fr)}
+  .review-route {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media screen and (min-width:601px) and (max-width:960px) {
+  .equation-card {display:grid;grid-template-columns:minmax(14.6rem,1fr) minmax(0,1.4fr);align-items:center;gap:.6rem 1.2rem}
+  .equation-card h3 {grid-column:1/-1;margin-bottom:0}
+  .equation-card p {margin:0}
+  .equation-card .equation-condition {margin:0;border-top:0;padding:0}
+}
+@media screen and (max-width:760px) {
+  .course-review main {padding-top:.5rem}
+  .review-hero {padding:1rem 1.15rem;margin:.5rem 0;border-radius:16px}
+  .review-hero h1 {font-size:clamp(1.8rem,8vw,2.25rem);margin:.3rem 0 .5rem}
+  .review-hero p {font-size:.95rem;line-height:1.4}
+  .review-actions {margin-top:.7rem;gap:.4rem}
+  .review-actions a,.review-actions button {padding:.48rem .72rem;font-size:.87rem}
+  .review-local,.equation-toc {margin:.55rem 0 .7rem}
+  .review-choices,.review-columns,.review-columns.three,.review-brief {grid-template-columns:minmax(0,1fr)}
+  .review-scene,.equation-group,.equation-notation,.equation-end {margin-top:.6rem;padding:1rem}
+  .review-route-card {padding:.7rem;min-height:7rem}
+  .review-route-card small {font-size:.88rem}
+  .equation-card {padding:.9rem}
+  .equation-group-head {display:block}
+  .equation-table-wrap table,.equation-table-wrap tbody,.equation-table-wrap tr,.equation-table-wrap th,.equation-table-wrap td {
+    display:block;min-width:0;width:auto;
+  }
+  .equation-table-wrap thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .equation-table-wrap tr {border:1px solid #dbe3da;border-radius:12px;margin:.6rem 0;padding:.4rem}
+  .equation-table-wrap th,.equation-table-wrap td {border:0;padding:.38rem .6rem;white-space:normal}
+  .equation-table-wrap td:before {display:inline-block;min-width:min(9rem,100%);color:#465c4f;font-size:.88rem;font-weight:700}
+  .equation-table-wrap td:nth-child(2):before {content:'Alternative'}
+  .equation-table-wrap td:nth-child(3):before {content:'Null hypothesis'}
+  .equation-table-wrap td:nth-child(4):before {content:'Tail'}
+  .equation-table-wrap td:nth-child(5):before {content:'Normal p-value'}
+}
+@media screen and (max-width:380px){
+  .equation-group {padding:.85rem .55rem}
+  .equation-card {padding:.7rem}
+  .equation-formula,.equation-example {font-size:.9rem}
+  .review-route-card {padding:.55rem}
+  .review-calc {font-size:.88rem}
+}
+/* Keep the deck buttons available, even for unusually short windows. */
+.review-controls {
+  position:sticky;bottom:.45rem;display:flex;align-items:center;justify-content:center;
+  gap:.65rem;background:#173f36;color:white;border-radius:999px;padding:.4rem;
+  width:max-content;max-width:100%;margin:.5rem auto 0;
+}
+.review-scene h2[tabindex="-1"]:focus {outline:0}
+.review-controls[hidden] {display:none}
+.review-controls button {padding:.45rem .75rem;font-size:.9rem;min-height:40px}
+body.review-present :is(.review-hero,.review-local,.course-header,footer) {display:none}
+body.review-present main {max-width:none;padding:.5rem clamp(.5rem,2vw,2rem)}
+body.review-present .review-scene {display:none;min-height:calc(100dvh - 5.6rem);margin:0}
+body.review-present .review-scene.is-active {display:block}
+body.review-present .review-route-card {min-height:7rem}
+body.review-present .review-scene-head {margin-bottom:1rem}
+body.review-present .review-scene h2 {font-size:clamp(1.8rem,3.1vw,2.7rem)}
+@media screen and (min-width:961px) {
+  body.review-present .review-scene {font-size:clamp(18px,1.6vw,25px)}
+  body.review-present .review-route-card small {font-size:.93em}
+  body.review-present .review-brief li {line-height:1.37}
+}
+@media screen and (max-width:760px) {
+  .review-controls {gap:.4rem}
+  .review-controls button {font-size:.84rem;padding:.35rem .55rem}
+  body.review-present main {padding:.35rem}
+  body.review-present .review-scene {padding:.65rem;line-height:1.34}
+  body.review-present .review-scene h2 {font-size:clamp(1.3rem,5.6vw,1.75rem);margin:.2rem 0}
+  body.review-present .review-scene-head {margin-bottom:.65rem}
+  body.review-present .review-route,body.review-present :is(.review-choices,.review-columns,.review-brief) {gap:.42rem}
+  body.review-present .review-route-card {display:block;min-height:0;padding:.45rem}
+  body.review-present .review-route-card span {margin-right:.3rem}
+  body.review-present .review-route-card small {display:block;margin-top:.18rem;line-height:1.25}
+  body.review-present :is(.review-choices>div,.review-columns article,.review-brief li) {padding:.65rem}
+  body.review-present .review-scene p {margin-top:.24rem;line-height:1.35}
+  body.review-present .review-columns h3 {margin:.12rem 0;font-size:1.05rem}
+  body.review-present .review-keyline {padding:.5rem .65rem;margin-top:.6rem;font-size:.95rem}
+  body.review-present .review-brief b {display:inline;margin:0 .3rem 0 0}
+}
+@media screen and (min-width:761px) and (max-width:960px) and (max-height:790px) {
+  body.review-present .review-route-card {min-height:0;display:block;padding:.6rem .8rem}
+  body.review-present .review-route-card span {margin-right:.5rem}
+  body.review-present .review-route-card small {display:block;margin-top:.25rem;line-height:1.25}
+}
+@media screen and (max-width:410px) and (max-height:720px) {
+  body.review-present main {padding:.25rem}
+  body.review-present .review-scene {padding:.5rem}
+  body.review-present .review-scene-head {margin-bottom:.4rem}
+  body.review-present :is(.review-choices>div,.review-columns article,.review-brief li) {padding:.4rem .5rem;line-height:1.26}
+  body.review-present .review-scene p {line-height:1.28;margin-top:.2rem}
+  body.review-present .review-keyline {padding:.4rem .5rem}
+  body.review-present .eyebrow {letter-spacing:.12em}
+  body.review-present .review-columns h3 {font-size:1rem;margin:0}
+}
+@media screen and (max-width:360px) and (max-height:610px) {
+  body.review-present :is(.review-columns,.review-choices,.review-brief) {gap:.25rem}
+  body.review-present .review-scene:not(#route) .eyebrow {position:absolute;clip-path:inset(50%);block-size:1px;overflow:hidden}
+  body.review-present .review-choices b,body.review-present .review-choices p,
+  body.review-present .review-columns h3,body.review-present .review-columns h3+p:not(.review-calc) {display:inline}
+  body.review-present .review-columns h3,body.review-present .review-choices b {margin-right:.4rem}
+  body.review-present :is(.review-choices>div,.review-columns article,.review-brief li) {padding:.34rem .4rem}
+  body.review-present .review-calc {gap:.12rem}
+}
+@media print {
+  @page {margin:12mm}
+  body.course-review {background:#fff;color:black;font-size:10.5pt}
+  .course-review main {max-width:none;padding:0}
+  .course-review .course-header,.review-actions,.review-local,.equation-toc,.review-controls,.course-review footer {display:none!important}
+  .review-hero {background:#fff!important;color:#000;padding:0;margin:0 0 .35cm}
+  .review-hero h1 {font-size:21pt;margin:.5em 0}
+  .review-hero .eyebrow {color:#000}
+  .review-scene,.equation-group,body.review-present .review-scene {
+    display:block!important;min-height:0;break-inside:avoid;border:1px solid #777;box-shadow:none;margin:3mm 0;padding:3mm;
+  }
+  .review-hero p,.review-keyline,.equation-card p,.equation-card .equation-condition,.equation-table-wrap :is(caption,th,td) {font-size:10pt}
+  .review-choices>div,.review-columns article,.review-route-card,.review-brief li {padding:2.5mm;min-height:0}
+  .review-scene h2,.equation-group h2 {font-size:16pt}
+  .review-route,.review-columns,.review-choices,.review-brief,.equation-grid {gap:2mm}
+  .review-route-card,.review-keyline,.equation-formula {background:#fff!important;color:#000}
+  .review-route-card small {font-size:10pt}
+  .equation-notation,.equation-end,.equation-caution {padding:2mm 3mm;margin:2mm 0}
+  .equation-notation h2,.equation-end h2 {font-size:13pt}
+  .equation-group-head {margin-bottom:1mm}
+  .equation-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .equation-card {padding:2mm;border-radius:3mm;break-inside:avoid}
+  .equation-card h3 {font-size:11pt}
+  .equation-card p,.equation-card .equation-condition {line-height:1.32;margin-top:1.5mm}
+  .equation-formula,.equation-example {font-size:9pt;overflow:visible;padding:0;min-height:0;margin:2mm auto}
+  .equation-table-wrap {overflow:visible}
+  a {color:#000!important}
+}
 

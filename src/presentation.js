@@ -45,24 +45,26 @@
     if (stage.hidden || innerWidth > 600 || notesOpen) return;
     // Preserve readable controls and text on short screens; scrolling remains
     // available when a visual cannot fit at the minimum readable scale.
-    for (let scale = 1; scale >= .7; scale -= .05) {
+    for (const scale of [1, .95, .9, .85]) {
       stage.style.zoom = scale.toFixed(2);
       if (main.scrollHeight <= main.clientHeight &&
           stage.getBoundingClientRect().bottom <= main.getBoundingClientRect().bottom - 5) return;
     }
-    stage.style.zoom = '.7';
+    stage.style.zoom = '.85';
   }
   window.addEventListener('resize', () => {
     const compact = innerWidth <= 600;
     if (compact !== compactControls) {
       compactControls = compact;
       more.open = !compact;
+      if (dialog.open && frames[current]?.chartCue) showReading(frames[current]);
     }
     fitScene();
   });
 
   function sectionFor(frame) {
     const part = parts.get(frame.part);
+    if (frame.kind === 'illustration') return part.querySelector('[data-learning-figure]');
     if ([1,3,4,5,6,8].includes(config.classNumber)) return part;
     return part.querySelector(`:scope > .${config.partClass === 'c2-part' ? 'c2' : 'c7'}-${frame.kind === 'reason' ? 'scene' : frame.kind}`);
   }
@@ -84,10 +86,12 @@
     const heading = document.createElement('h3');
     heading.textContent = 'Teaching notes';
     notes.append(heading);
+    const check = part.querySelector(':scope > .step-clarification');
     if (frame.format === 'question') {
       const guidance = document.createElement('p');
-      guidance.textContent = frame.notes || 'Invite a prediction, then advance to discuss the visual and calculation.';
+      guidance.textContent = frame.notes;
       notes.append(guidance);
+      if (check) notes.append(cleanCopy(check));
       return;
     }
     if (frame.phase) {
@@ -99,6 +103,7 @@
     const headingClass = {'case-part': 'case-part-heading', 'c2-part': 'c2-part-heading', 'c3-part': 'c3-part-heading', 'c4-part': 'c4-part-heading', 'c5-part': 'c5-part-heading', 'c6-part': 'c6-part-heading', 'c7-part': 'c7-part-heading', 'c8-part': 'c8-part-heading'}[config.partClass];
     const intro = part.querySelector(`:scope > .${headingClass} > p`);
     if (intro) notes.append(cleanCopy(intro));
+    if (check) notes.append(cleanCopy(check));
     for (const lesson of part.querySelectorAll(':scope > details.lesson')) {
       const title = document.createElement('h4');
       title.textContent = lesson.querySelector('summary b')?.textContent || lesson.querySelector('summary')?.textContent || 'Explanation';
@@ -122,6 +127,18 @@
   }
   function makeGraphic(visual) {
     const figure = document.createElement('figure');
+    // Only build-time diagrams from the course's own plot library are allowed.
+    if (visual.svg) {
+      figure.className = 'learning-figure';
+      const heading = document.createElement('figcaption');
+      heading.textContent = visual.title;
+      figure.append(heading);
+      figure.insertAdjacentHTML('beforeend', visual.svg);
+      const reading = document.createElement('p');
+      reading.textContent = visual.read;
+      figure.append(reading);
+      return figure;
+    }
     figure.className = 'presentation-bars';
     figure.setAttribute('role', 'img');
     figure.setAttribute('aria-label', visual.title + ': ' + visual.items.map(item => `${item[0]} ${item[2]}`).join(', '));
@@ -140,6 +157,32 @@
     }
     return figure;
   }
+  // Use the lesson's model and live input values. The full tree stays in
+  // the reading view. Here the two paths end in one queue of flagged orders.
+  function alertPaths() {
+    const panel = document.createElement('div');
+    panel.className = 'presentation-alerts';
+    panel.innerHTML = '<table><caption>Expected counts in 10,000 orders</caption>' +
+      '<thead><tr><th scope="col">Start with</th><th scope="col">Alert rate</th><th scope="col">Alerts</th></tr></thead>' +
+      '<tbody><tr><th scope="row"></th><td></td><td></td></tr><tr><th scope="row"></th><td></td><td></td></tr></tbody></table>' +
+      '<p role="status" aria-atomic="true"></p>';
+    updateAlertPaths(panel);
+    return panel;
+  }
+  function updateAlertPaths(panel) {
+    const [p,s,f] = ['prior','sensitivity','false-positive'].map(id => Number(document.getElementById(id).value));
+    const v = window.Probability.bayes(p/100,s/100,f/100);
+    const count = n => n.toLocaleString('en-US',{maximumFractionDigits:2});
+    const cells = panel.querySelectorAll('tbody :is(th,td)');
+    const entries = [count(p*100)+' with an issue',s+'%',count(v.tp),
+      count(10000-p*100)+' without an issue',f+'%',count(v.fp)];
+    cells.forEach((cell,i) => { cell.textContent = entries[i]; });
+    const result = v.posteriorPositive === null
+      ? 'There are no alerts. The share with an issue is undefined because the denominator is zero.'
+      : `Of ${count(v.positive)} expected alerts, ${count(v.tp)} involve a real issue (${count(100*v.posteriorPositive)}%).`;
+    const status = panel.querySelector('[role=status]');
+    if (status.textContent !== result) status.textContent = result;
+  }
   function address(frame) {
     const url = new URL(location.href);
     url.searchParams.set('present', '1');
@@ -147,7 +190,37 @@
     url.hash = '';
     history.replaceState(null, '', url);
   }
+  // On a teaching screen, put the result beside the graph and use the
+  // prompt to tell the class where to look. On a phone show the result
+  // once, above the controls, with no extra panel.
+  const captionSelector = '.c2-figure figcaption, .c4-figure figcaption, .c5-figure figcaption, .c4-caption, .c5-caption';
+  let restoreCaption = null;
+  function clearCaption() {
+    restoreCaption?.();
+    restoreCaption = null;
+  }
+  function readingFor(frame) {
+    if (!frame.readings) return frame.context;
+    const active = sectionFor(frame).querySelector('button[data-view][aria-pressed="true"]');
+    return frame.readings[active?.dataset.view] || frame.context;
+  }
+  function showReading(frame) {
+    clearCaption();
+    const reading = readingFor(frame);
+    const caption = frame.chartCue && !compactControls && sectionFor(frame).querySelector(captionSelector);
+    $('.presentation-prompt').textContent = caption ? frame.chartCue : reading;
+    if (!caption) return;
+    const full = [...caption.childNodes];
+    const brief = document.createTextNode(reading);
+    caption.replaceChildren(brief);
+    // Some controls rebuild an entire figure. Others replace its caption
+    // in place. Never restore a previous selection over a new one.
+    restoreCaption = () => {
+      if (brief.parentNode === caption) brief.replaceWith(...full);
+    };
+  }
   function render(index) {
+    clearCaption();
     current = Math.max(0, Math.min(frames.length - 1, index));
     const frame = frames[current];
     const part = parts.get(frame.part);
@@ -166,21 +239,27 @@
     const classNumber = config.classNumber || (config.partClass === 'c2-part' ? 2 : 7);
     $('.presentation-phase').textContent = `Class ${classNumber} · ${frame.phase || part.querySelector('h2')?.textContent.trim() || 'Lesson'}`;
     const isScene = frame.kind === 'scene';
-    $('.presentation-prompt').textContent = frame.context;
+    showReading(frame);
     if (frame.lineHtml) $('.presentation-line').innerHTML = frame.lineHtml;
     else $('.presentation-line').textContent = frame.line || '';
     $('.presentation-line').hidden = !frame.line;
-    $('.presentation-explanation').dataset.mode = frame.format || 'explain';
     $('.presentation-points').replaceChildren(...(frame.points || []).map(point => {
       const item = document.createElement('li');
       item.textContent = point;
       return item;
     }));
-    $('.presentation-explanation').hidden = isScene || frame.kind === 'graphic';
+    const hasFigure = frame.kind === 'graphic' || frame.kind === 'illustration';
+    $('.presentation-explanation').hidden = isScene || hasFigure;
     const graphic = $('.presentation-graphic');
-    graphic.hidden = frame.kind !== 'graphic';
-    graphic.replaceChildren(...(frame.visual ? [makeGraphic(frame.visual)] : []));
-    $('.presentation-stage').hidden = !isScene;
+    graphic.hidden = !hasFigure;
+    graphic.replaceChildren();
+    if (frame.kind === 'illustration') graphic.append(sectionFor(frame).cloneNode(true));
+    else if (frame.visual) graphic.append(makeGraphic(frame.visual));
+    stage.hidden = !isScene;
+    stage.dataset.part = frame.part;
+    stage.toggleAttribute('data-chart-cue', Boolean(frame.chartCue));
+    stage.querySelector('.presentation-alerts')?.remove();
+    if (isScene && frame.part === 'prob-step-5') stage.append(alertPaths());
     $('.presentation-counter').textContent = `${current + 1} / ${frames.length}`;
     chooser.value = frame.id;
     $('[data-presentation-prev]').disabled = current === 0;
@@ -199,6 +278,7 @@
     if (!dialog.open) return;
     const partId = anchor || frames[current].part;
     if (ownsFullscreen && document.fullscreenElement === document.documentElement) document.exitFullscreen().catch(() => {});
+    clearCaption();
     dialog.close();
     returnPart();
     document.documentElement.classList.remove('presenting');
@@ -246,7 +326,14 @@
     else close(link.hash.slice(1));
   });
   for (const type of ['click', 'change', 'input']) {
-    stage.addEventListener(type, () => requestAnimationFrame(fitScene));
+    stage.addEventListener(type, () => {
+      // The lesson updates aria-pressed on the button before this event bubbles.
+      const frame = frames[current];
+      if (frame.readings) showReading(frame);
+      const panel = stage.querySelector('.presentation-alerts');
+      if (panel) updateAlertPaths(panel);
+      requestAnimationFrame(fitScene);
+    });
   }
   dialog.addEventListener('keydown', event => {
     if (event.ctrlKey || event.altKey || event.metaKey || event.target.closest('button,select,input,textarea,summary,a')) return;
@@ -255,6 +342,44 @@
     if (event.key === 'Home') { event.preventDefault(); render(0); }
     if (event.key === 'End') { event.preventDefault(); render(frames.length - 1); }
   });
+  // Select from the original lesson first. cleanCopy removes every id, so
+  // locating the Class 4 "core" by id on an already cleaned copy loses it.
+  function printableScene(frame) {
+    const n = config.classNumber || (config.partClass === 'c2-part' ? 2 : 7);
+    const container = sectionFor(frame);
+    const scene = container.matches(`.c${n}-scene`) ? container : container.querySelector(`.c${n}-scene`);
+    const visual = document.createElement('div');
+    visual.className = 'presentation-print-visual';
+    visual.dataset.part = frame.part;
+    if (frame.part === 'prob-step-5') {
+      visual.append(alertPaths());
+      return visual;
+    }
+    const selected = scene.querySelector('button[aria-pressed="true"]');
+    if (selected) {
+      const view = document.createElement('p');
+      view.className = 'presentation-print-view';
+      view.textContent = selected.textContent.trim();
+      visual.append(view);
+    }
+    const include = n === 2
+      ? '.c2-outcome-grid, .c2-choice-stages, .c2-role-labels, .c2-assignments, .c2-team-arrow, .c2-one-team, .c2-compare-cards, .c2-paths, .c2-contributions, .c2-figure, .c2-brief'
+      : n === 4 ? '.c4-result, .c4-core-scroll' : `.c${n}-result`;
+    for (const element of scene.children) {
+      if (!element.matches(include)) continue;
+      const copy = cleanCopy(element);
+      if (n === 7) {
+        const count = frame.part === 'anova-step-11' ? 2 : 1;
+        for (const child of [...copy.children].slice(count)) child.remove();
+      }
+      visual.append(copy);
+    }
+    if (frame.chartCue) {
+      const caption = visual.querySelector(captionSelector);
+      if (caption) caption.textContent = readingFor(frame);
+    }
+    return visual;
+  }
   $('[data-presentation-print]').addEventListener('click', () => {
     document.getElementById('printed-slides')?.remove();
     const deck = document.createElement('div');
@@ -267,33 +392,14 @@
       page.append(heading);
       const context = document.createElement('p');
       context.className = 'presentation-print-prompt';
-      context.textContent = frame.context;
+      context.textContent = frame.chartCue || readingFor(frame);
       page.append(context);
-      if (frame.kind === 'graphic') {
+      if (frame.kind === 'illustration') {
+        page.append(sectionFor(frame).cloneNode(true));
+      } else if (frame.kind === 'graphic') {
         page.append(makeGraphic(frame.visual));
       } else if (frame.kind === 'scene') {
-        const content = cleanCopy(sectionFor(frame));
-        const visual = config.partClass === 'c4-part' ? '[id^="c4-core"]'
-          : config.partClass === 'c5-part' ? '.c5-scene'
-          : config.partClass === 'c6-part' ? '.c6-scene'
-          : config.partClass === 'c8-part' ? '.c8-scene'
-          : config.partClass === 'c2-part'
-          ? '.c2-outcome-grid, .c2-choice-stages, .c2-role-labels, .c2-assignments, .c2-team-arrow, .c2-one-team, .c2-compare-cards, .c2-paths, .c2-contributions, .c2-figure, .bayes-tree-card, .c2-brief'
-          : '.c7-result';
-        for (const child of [...content.children]) if (!child.matches(visual)) child.remove();
-        if (['c4-part','c5-part'].includes(config.partClass)) {
-          const scene = content.querySelector('.c4-scene, .c5-scene');
-          for (const child of [...(scene?.children || [])]) if (!child.matches('.c4-visual-controls, .c4-result, .c4-core-scroll, .c5-visual-controls, .c5-result')) child.remove();
-        }
-        if (['c6-part','c8-part'].includes(config.partClass)) {
-          const scene = content.querySelector('.c6-scene, .c8-scene');
-          for (const child of [...(scene?.children || [])]) if (!child.matches('.c6-result, .c8-result')) child.remove();
-        }
-        if (config.partClass === 'c7-part') {
-          const result = content.querySelector('.c7-result');
-          for (const child of [...(result?.children || [])].slice(frame.part === 'anova-step-11' ? 2 : 1)) child.remove();
-        }
-        page.append(content);
+        page.append(printableScene(frame));
       } else {
         const line = document.createElement('p');
         line.className = 'presentation-print-line';

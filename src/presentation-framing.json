@@ -6,12 +6,12 @@
         "part": "case-part-1",
         "kind": "reason",
         "phase": "Introduction",
-        "title": "Class 1: describe before deciding",
-        "context": "A synthetic retailer asks about ordinary purchases, dependable deliveries and advertising. These are three separate files, with different rows and units.",
-        "line": "Three records. Three questions. One careful briefing.",
+        "title": "Class 1: how much is a typical order?",
+        "context": "A retailer sees an average purchase of $45, yet most orders cost less. It also wants to compare suppliers and decide whether to spend more on ads.",
+        "line": "Three questions, three separate files of synthetic records.",
         "points": [
-          "A useful summary describes the right observation, not just a convenient number.",
-          "The manager needs evidence, a next step and a limit for each decision."
+          "Is each row an order, a delivery or a branch? That choice changes what the numbers mean.",
+          "Use each file to give the manager one finding and one limit on what it can support."
         ],
         "notes": "The purchase file records orders, the delivery file records shipments, and the marketing file records branches. They cannot be joined by row number. All figures in this case are synthetic teaching data."
       },
@@ -21,8 +21,8 @@
         "kind": "reason",
         "phase": "Preview",
         "title": "Four moves take us from rows to a briefing",
-        "context": "The fourteen teaching steps build one decision brief; the calculations serve that final task.",
-        "line": "The route is from raw records to a qualified business claim.",
+        "context": "Use the same twelve orders to compare a middle purchase with revenue per order. Then examine delivery times and paired branch records.",
+        "line": "From raw records to a recommendation with limits",
         "points": [
           "Check what each row and unit represents.",
           "Display the pattern in a suitable table or chart.",
@@ -38,10 +38,10 @@
         "phase": "Learning objectives",
         "title": "By the end, make three defensible claims",
         "context": "Use the purchase, supplier and branch records to answer the manager's three questions.",
-        "line": "Your final product is an evidence-limited brief for three decisions.",
+        "line": "Choose a summary that fits the question and explain what the manager can do with it.",
         "points": [
-          "Calculate and explain center, spread, shape and correlation in their original units.",
-          "Separate description from prediction or causation, then propose a next check."
+          "Explain center and spread in dollars or days, and why variance uses squared units.",
+          "Interpret shape and correlation without units. Name the evidence needed for a prediction or a causal claim."
         ],
         "notes": "A successful briefing uses the median and mean for different purchase questions, examines delivery variation and target misses, and describes the branch association without calling it advertising lift."
       }
@@ -53,11 +53,12 @@
         "kind": "reason",
         "phase": "Takeaways",
         "title": "Each of the three results needs a different caution",
-        "context": "In the fixed synthetic files, the ordinary basket, supplier reliability and advertising question do not have the same answer type.",
+        "context": "The manager wants a typical order, a supplier comparison and a reason to increase advertising.",
         "line": "Describe the typical value, the risk and the relationship separately.",
         "points": [
-          "For purchases, median $31 describes the middle of the values while mean $45 includes the $200 order; suppliers tie at five days on average but differ in late counts (A 0/5, B 2/5).",
-          "Across five branches, r is about 0.52: positive association is not a measured ad return."
+          "The median was $31. The $200 order pulled the mean up to $45.",
+          "Both suppliers averaged five days. A had no late deliveries in five, B had two.",
+          "Across five branches the correlation was about 0.52. We still need evidence of what ads caused."
         ],
         "notes": "The median describes the middle recorded purchase while the mean preserves the effect of the $200 order on total revenue. The supplier result is based on five deliveries each, and comparability still needs checking. The branch correlation is descriptive, not causal."
       },
@@ -99,7 +100,7 @@
         "kind": "reason",
         "phase": "Preview",
         "title": "Follow one alert from cases to action",
-        "context": "The course moves from a complete outcome list to a conditional chance and then a decision.",
+        "context": "Class 1 asked which rows belong below a fraction. Now a new fact, such as an alert, changes which rows to keep.",
         "line": "We move from possible cases to a justified review choice.",
         "points": [
           "Define the possible outcomes and events.",
@@ -115,7 +116,7 @@
         "kind": "reason",
         "phase": "Learning objectives",
         "title": "By the end, answer the right conditional question",
-        "context": "The review decision requires P(issue given alert), not P(alert given issue).",
+        "context": "The system reports how often it flags a problem. The reviewer wants to know how often a flag means there is a problem.",
         "line": "An answer is useful when it names the chance and supports an action.",
         "points": [
           "Calculate and check conditional probabilities with counts, rules or a tree.",
@@ -134,8 +135,8 @@
         "context": "For the original synthetic model, 1% of orders have an issue, sensitivity is 90% and the false-alert rate is 5%.",
         "line": "P(issue given alert) = 0.009 / (0.009 + 0.0495) ≈ 15.4%.",
         "points": [
-          "The 90% catch rate answers the reverse conditional question.",
-          "With hypothetical $5 review and $50 missed-issue costs, review is favored above 10% risk."
+          "Among 100 issue orders, expect 90 flags. Among 585 flags, only 90 are expected to be real issues.",
+          "If a $5 review prevents a $50 loss and there are no other costs, review when risk exceeds 10%."
         ],
         "notes": "The numerator is the share of all orders that both have an issue and alert. The denominator includes both true and false alerts. The cost threshold uses a simplified decision with perfect review and no other costs."
       },
@@ -145,7 +146,7 @@
         "kind": "reason",
         "phase": "Conclusion",
         "title": "Recalculate when the population or costs change",
-        "context": "The 15.4% posterior and the illustrative review choice belong to this model and its assumed costs.",
+        "context": "The updated chance of an issue after an alert is about 15.4% in this model. That updated probability is called the posterior.",
         "line": "Event → denominator → updated chance → consequence.",
         "points": [
           "Check the current issue rate and alert performance before reusing the percentage.",
@@ -162,7 +163,7 @@
         "part": "rv-step-1",
         "kind": "reason",
         "phase": "Introduction",
-        "title": "Class 3: the mean can fit while overload remains",
+        "title": "Class 3: can one worker handle the rush?",
         "context": "A synthetic shop can handle two orders per pickup slot. Its possible demand counts are 0, 1, 2 and 3.",
         "line": "Mean demand is 1.7 orders; overload is still possible.",
         "points": [
@@ -177,7 +178,7 @@
         "kind": "reason",
         "phase": "Preview",
         "title": "Build the model, then make a capacity decision",
-        "context": "The fifteen steps move from a rule for naming an outcome to a cost comparison.",
+        "context": "Class 2 gave a probability to an event. Now give each possible workload a probability and work out the cost of a busy slot.",
         "line": "We map outcomes to chances, then use risk and cost to choose capacity.",
         "points": [
           "Define a number for each possible outcome.",
@@ -196,7 +197,7 @@
         "context": "A model is useful only when its possible values, probabilities and assumptions match the business question.",
         "line": "A useful model connects possible outcomes to a decision in the right units.",
         "points": [
-          "Compute event chances, expectation and spread from a PMF, CDF or density.",
+          "Use probabilities of exact counts, running totals and areas under curves to calculate chances, averages and spread.",
           "Translate tails and expected costs back into orders, time or money."
         ],
         "notes": "PMF applies to discrete outcomes, while a density gives continuous interval probabilities through area. A CDF accumulates either type of model. Interpret each answer with its original units."
@@ -227,7 +228,7 @@
         "line": "Model the outcomes. Price the shortfall. Check sensitivity.",
         "points": [
           "At $50 per excess order, expected delay cost becomes $10 and exceeds the $8 staff cost.",
-          "Keep separate teaching models separate. Class 4 asks how estimates vary across repeated samples."
+          "Class 4 asks a new question. If we observed a fresh sample of slots, how much could its average change?"
         ],
         "notes": "The $30 and $50 penalties and $8 staffing cost are hypothetical. Re-estimate probabilities and actual costs before applying the comparison to a store."
       }
@@ -240,12 +241,12 @@
         "part": "anova-step-1",
         "kind": "core",
         "phase": "Introduction",
-        "title": "Class 7: compare groups without losing the design",
-        "context": "Separate synthetic examples compare packing processes and examine whether a retailer's offer effect changes between weekdays and weekends.",
-        "line": "Group differences need a noise baseline and a sound study design.",
+        "title": "Class 7: are the packing processes equally fast?",
+        "context": "Class 6 compared two groups. This synthetic example compares three packing processes, then a new example compares two offers on two day types.",
+        "line": "Analysis of variance (ANOVA) compares the gaps between groups with the variation inside them.",
         "points": [
-          "One-way ANOVA asks whether process means differ beyond within-process variation.",
-          "Two-way ANOVA asks whether the offer effect changes with day type."
+          "First, compare three mean packing times. One factor, the process, defines the groups.",
+          "Then add a second factor. Does the bundle make the same difference on weekdays and weekends?"
         ],
         "notes": "The packing and retailer examples are different datasets. In each, first name the independent observation, response and factor assignments. A small p-value alone cannot tell the business what to do."
       },
@@ -288,10 +289,10 @@
         "phase": "Takeaways",
         "title": "An F result does not choose a profitable policy",
         "context": "The separate packing and retailer examples lead to different questions, despite both using ANOVA.",
-        "line": "Statistical differences are evidence, not a finished policy.",
+        "line": "Use each result to narrow the decision.",
         "points": [
-          "Packing: F = 18.5 challenges equal process means, but does not identify useful savings.",
-          "Retailer: interaction F = 12; Bundle lifts sample spending by $4 on weekdays and $12 on weekends, but profit needs more data."
+          "The packing F statistic of 18.5 challenges equal means. Compare specific pairs for useful time savings.",
+          "The bundle averaged $4 more on weekdays and $12 more on weekends. To judge profit, also check costs."
         ],
         "notes": "The F statistics belong to two distinct synthetic datasets. The weekday and weekend figures are sample spending differences, not profit gains or guaranteed future effects."
       },

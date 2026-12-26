@@ -1,0 +1,429 @@
+{
+  "prob-step-2": {
+    "cue": "A fair die has six faces. E means even and L means at least 4.",
+    "views": {
+      "intersection": "Only 4 and 6 meet both conditions. That makes two of six equally likely rolls.",
+      "union": "Keep every even number and every number at least 4. Count 4 and 6 only once. Four of six rolls qualify.",
+      "complement": "To find the complement of even, keep the three odd rolls. Every roll must fall on one side of this split."
+    }
+  },
+  "prob-step-3": {
+    "cue": "Keep an eye on the same 15 orders as the group changes.",
+    "views": {
+      "express": "Start with the 40 express orders. Of those, 15 arrived on time. That makes 37.5% of express orders.",
+      "ontime": "Start with the 35 on-time orders. Of those, 15 were express. The same 15 now make up about 42.86%.",
+      "joint": "Keep all 80 orders. The 15 express orders that arrived on time make up 18.75% of all deliveries."
+    }
+  },
+  "prob-step-6": {
+    "cue": "Each fresh positive doubles the odds under this signal model.",
+    "views": {
+      "0": "Before either signal, 40 of 100 cases have the condition. Compare that group with the other 60.",
+      "1": "A positive signal is twice as likely with the condition as without it. The chance rises from 40% to 57.14%.",
+      "2": "If the signals are independent within each group, a fresh positive raises the chance to 72.73%. A copied result adds nothing."
+    }
+  },
+  "sampling-step-1": {
+    "cue": "The director wants to include all eligible support tickets this quarter.",
+    "views": {
+      "weekday": "Weekends are absent. More weekday records cannot tell us how long weekend tickets take.",
+      "all": "Every day is now covered. Check how tickets are selected and whether one incident creates many records."
+    }
+  },
+  "sampling-step-2": {
+    "cue": "Draw twice with replacement from three equally likely credits.",
+    "views": {
+      "10": "Both draws must be $10 to average $10. Only one of the nine equally likely pairs works.",
+      "20": "The two draws can both be $20, or $10 and $30 in either order. Three of nine pairs work.",
+      "30": "Only two $30 draws can average $30. Compare its one matching pair with the three ways to average $20."
+    }
+  },
+  "sampling-step-3": {
+    "cue": "Ticket times have mean 12 minutes and SD 12 minutes. Follow the length of each line.",
+    "views": {
+      "1": "One ticket is its own average. Each line reaches one standard deviation either side of its center.",
+      "25": "For batches of 25 independent tickets, the spread of the averages falls to 2.4 minutes. Individual times still have SD 12.",
+      "100": "The averages now have a standard error of 1.2 minutes. More tickets make the estimate steadier. A single wait is just as variable."
+    }
+  },
+  "sampling-step-4": {
+    "cue": "The long-run mean is 12 minutes. Follow one growing sample.",
+    "views": {
+      "4": "The first four tickets average exactly 12 minutes, the long-run mean. What will a 32-minute ticket do?",
+      "5": "The fifth ticket lifts the average to 16 minutes. One more observation has taken us farther from the target.",
+      "20": "After 20 tickets this average is 12.6 minutes. Large samples are more likely to be close even when the path zigzags."
+    }
+  },
+  "sampling-step-5": {
+    "cue": "Compare the bars of standardized averages with the normal curve.",
+    "views": {
+      "1": "The bars come from 2,000 simulated samples. With one ticket per sample, the right tail is still long.",
+      "5": "Each average now combines five independent ticket times. Compare the bars with the smooth normal curve, especially on the right.",
+      "30": "The bars for standardized 30-ticket averages now follow the curve more closely. Thirty is no universal cutoff.",
+      "100": "With 100 tickets per average, the bars come close to a bell shape. Individual ticket times are still right-skewed."
+    }
+  },
+  "sampling-step-6": {
+    "cue": "Delivery times are independent and normal with mean 40 and SD 12 minutes.",
+    "views": {
+      "36": "At 36 deliveries, 37 is 1.5 standard errors below 40. About 6.68% of sample averages fall this low.",
+      "144": "With 144 deliveries, 37 is three standard errors below 40. Only about 0.13% of averages fall this low."
+    }
+  },
+  "sampling-count-event": {
+    "cue": "Each of 80 independent visitors buys with probability 30%.",
+    "views": {
+      "count": "In 80 visits, 19 buyers qualify and 20 do not. Use 19.5 as the boundary when a smooth curve replaces whole counts.",
+      "rate": "Divide by 80. Fewer than 20 buyers means a rate below 25%. Exactly 25% is still excluded."
+    }
+  },
+  "sampling-student": {
+    "cue": "For 16 independent normal job times, compare a 47-minute average with 50.",
+    "views": {
+      "8": "With sample SD 8, the gap is 1.5 standard errors below 50. The area under the solid t curve to the left is 7.72%.",
+      "16": "Double the SD to 16. The same gap spans 0.75 standard errors. The left tail grows to 23.24%."
+    }
+  },
+  "sampling-step-9": {
+    "cue": "The director wants to generalize from these 100 tickets to other incidents.",
+    "views": {
+      "outage": "One outage produced 100 tickets. A shared delay can move them all together.",
+      "independent": "Even across incidents and days, check whether the tickets can move together."
+    }
+  },
+  "sampling-step-10": {
+    "views": {
+      "baseline": "A single ticket has an SD of 12 minutes. The mean of 25 independent tickets has an SE of 2.4 minutes.",
+      "simulate": "The computer can repeat the model 10,000 times. The 25 real tickets still give an SE of 2.4 minutes.",
+      "larger": "From 25 to 100 tickets, SE drops from 2.4 to 1.2 minutes."
+    }
+  },
+  "estimation-step-1": {
+    "cue": "A retailer draws five orders from this quarter’s records.",
+    "views": {
+      "sample": "Five orders cost $46, $52, $48, $54 and $50. How would you estimate the average for the whole quarter?",
+      "estimate": "The rule is to average the sampled orders. Today it gives $50. A fresh sample could give a different answer."
+    }
+  },
+  "estimation-consistency": {
+    "cue": "Compare the ordinary mean with a rule that adds a charge.",
+    "views": {
+      "25": "The population mean is $50. A faulty till adds $2 to each order. The orange averages center on $52.",
+      "100": "The 100-order averages are less scattered. The faulty till still pushes their center $2 too high.",
+      "shrinking": "Try a rule that adds $12 divided by the sample size. With 100 orders the bias is only 12 cents and keeps shrinking."
+    }
+  },
+  "estimation-step-3": {
+    "cue": "The five orders average $50. Follow each gap through the calculation.",
+    "views": {
+      "deviations": "Measure each order against the sample mean of $50. The gaps must sum to zero, so the first four determine the fifth.",
+      "variance": "The five squared gaps total 40 dollars². Divide by four free deviations to estimate a variance of 10 dollars²."
+    }
+  },
+  "estimation-rate-error": {
+    "cue": "Each mark stands for a different visitor. Count the buyers.",
+    "views": {
+      "count": "Of 200 independent visitors, 48 buy. Count each purchase as 1 and each visit without a purchase as 0.",
+      "rate": "The average of the 200 zeros and ones is 24%. Its estimated standard error is about 3.02 percentage points."
+    }
+  },
+  "estimation-step-5": {
+    "cue": "The retailer needs mean order value above $70. Follow how the margin changes.",
+    "views": {
+      "95": "The 95% interval for the mean runs from $68.08 to $75.92. It leaves room for a mean below $70.",
+      "99": "The same data give a 99% interval of $66.85 to $77.15. More confidence calls for a wider range.",
+      "point": "The 81 orders average $72. With known SD $18, the standard error is $2. What margin should we allow?"
+    }
+  },
+  "estimation-step-6": {
+    "cue": "Count the intervals that reach the true mean of $50. Each uses a fresh sample of 25 orders.",
+    "views": {
+      "one": "In this demonstration we know the true mean is $50. Check whether the interval for these 25 orders covers it.",
+      "many": "Here 19 of 20 intervals cover the mean. The dashed interval misses. The 95% describes coverage over many samples."
+    }
+  },
+  "estimation-step-7": {
+    "cue": "Sixteen independent normal repair times average 47 minutes. Is 8 the sample SD or the population SD?",
+    "views": {
+      "t": "Estimating the SD from these repairs gives a 95% interval of 42.74 to 51.26 minutes.",
+      "z": "If the population SD were known to be 8 minutes, the 95% margin would shrink from 4.26 to 3.92 minutes."
+    }
+  },
+  "estimation-step-8": {
+    "cue": "Compare two ways of estimating a rate from 200 independent visits.",
+    "views": {
+      "0": "The Wald range collapses. Wilson still allows purchase rates up to about 1.88% after 200 visits with no sales.",
+      "48": "With 48 purchases, both 95% methods give similar ranges. Now try zero purchases."
+    }
+  },
+  "estimation-step-9": {
+    "cue": "The retailer wants a 95% interval for the mean. Try halving the margin.",
+    "views": {
+      "3": "At 95% confidence with a planning SD of $18, a $3 margin needs 139 orders. Round up to meet the target.",
+      "1.5": "Halving the margin from $3 to $1.50 takes the plan from 139 to 554 orders, about four times as many."
+    }
+  },
+  "estimation-rate-plan": {
+    "cue": "Choose a planning rate for a 95% interval. Both plans use independent visits.",
+    "views": {
+      "rate24": "At 95% confidence, planning around a 24% purchase rate takes 438 visits. The actual rate could differ.",
+      "rate50": "A 50% rate gives the greatest variation. Planning for it raises the target to 601 visits."
+    }
+  },
+  "estimation-step-10": {
+    "cue": "The budget depends on a mean above $70. Compare the two briefs.",
+    "views": {
+      "range": "The 95% interval includes means below $70. Ask how costly a shortfall would be before committing.",
+      "point": "The average of $72 clears the target in the sample. What could we miss by ignoring the uncertainty?"
+    }
+  },
+  "hypothesis-step-1": {
+    "views": {
+      "question": "The manager worries about a mean above 24 hours. Decide which direction matters before looking at any times.",
+      "rule": "The null allows a mean of 24 hours or less. We need evidence of a higher mean to trigger an investigation."
+    }
+  },
+  "hypothesis-power": {
+    "views": {
+      "64": "The rule flags 5% of samples at a true mean of 50 minutes. If the mean is actually 52, it flags 63.9%. That second chance is power.",
+      "128": "Doubling the sample to 128 narrows both curves. Power rises to 88.2% at 52 minutes, with the same 5% alarm rate at 50."
+    }
+  },
+  "hypothesis-step-3": {
+    "views": {
+      "greater": "Under the null, only 2.28% of averages reach 52 minutes or higher. The observed score of 2 passes the dashed 5% cutoff.",
+      "two": "Had we planned to test for either direction, both tails would count. Beyond −2 and 2 they total 4.55%, still below 5%.",
+      "less": "A planned decrease test would count everything to the left of 2, about 97.72%. The observed increase gives no evidence of a drop."
+    }
+  },
+  "hypothesis-student": {
+    "views": {
+      "z": "If 4 minutes were the known population SD, a score of 2 would pass the two-sided 5% cutoff of 1.96. Here p is 0.0455.",
+      "t": "We estimated the SD from 16 jobs. A score of 2 falls short of the t cutoff of 2.131. With p about 0.064, we fail to reject at 5%."
+    }
+  },
+  "hypothesis-step-5": {
+    "views": {
+      "two": "The 95% interval runs from 49.87 to 54.13 minutes. It includes 50, so the matching two-sided test fails to reject at 5%.",
+      "one": "For a planned increase test, use the 95% lower bound of 50.25 minutes. It exceeds 50. The matching test rejects at 5%."
+    }
+  },
+  "hypothesis-step-6": {
+    "views": {
+      "null": "At 25%, expect 50 buyers among 200 independent visitors. This rate sets the test’s standard error of 3.06 percentage points.",
+      "observed": "We saw 66 buyers. The 33% sample rate is 2.61 standard errors above 25%. The right-tail p-value is about 0.0045."
+    }
+  },
+  "hypothesis-step-7": {
+    "views": {
+      "independent": "Two teams have different people. Sharing a row on a spreadsheet gives them no natural pairing.",
+      "paired": "Match each employee with their own earlier result. Four people give four changes, even though we recorded eight times."
+    }
+  },
+  "hypothesis-step-8": {
+    "views": {
+      "welch": "Team A averages 28 minutes and B averages 31. The Welch interval for A minus B runs from −7.12 to 1.12 minutes and includes zero.",
+      "pooled": "Pooling assumes the teams have equal population variances. This interval still crosses zero. Neither test establishes equal means."
+    }
+  },
+  "hypothesis-step-9": {
+    "views": {
+      "original": "For each person, subtract after from before. What is the average saving?",
+      "shifted": "Add ten minutes to both times. Each difference stays the same, averaging three minutes saved."
+    }
+  },
+  "hypothesis-step-10": {
+    "views": {
+      "original": "The rates differ by six percentage points. At 400 independent visitors per design, the test’s standard error is 2.72 points.",
+      "double": "Doubling both counts and sample sizes leaves the gap at six points. The standard error falls to 1.92 points."
+    }
+  },
+  "hypothesis-step-11": {
+    "views": {
+      "original": "Divide A’s variance by B’s. The ratio is 2.25. The two-sided p-value of about 0.060 falls just above 5%.",
+      "swap": "Reversing the order gives about 0.44 and reverses the degrees of freedom. The two-sided decision stays the same."
+    }
+  },
+  "hypothesis-step-12": {
+    "views": {
+      "question": "The examples in minutes came from other studies. We still need dispatch data.",
+      "plan": "Decide what delay matters before sampling."
+    }
+  },
+  "anova-step-1": {
+    "views": {
+      "dots": "Each dot is one order. Read left to right in minutes. Which groups look far apart relative to their own spread?",
+      "means": "The marks show the average time for each process. The means are 20, 24 and 27 minutes. How much do orders vary around each one?"
+    }
+  },
+  "anova-step-2": {
+    "views": {
+      "equal": "With four orders in every process, averaging the three means gives the same 23.67 minutes as averaging all twelve orders.",
+      "weighted": "Try 2 orders from A, 4 from B and 6 from C. More slow orders raise the overall average to 24.83 minutes. Each process mean stays put."
+    }
+  },
+  "anova-step-3": {
+    "views": {
+      "total": "The order took 18 minutes. With one baseline for all twelve orders, it finished about 5.67 minutes faster than average.",
+      "parts": "The order beat its own process mean by 2 minutes. That process mean is another 3.67 minutes below the overall mean."
+    }
+  },
+  "anova-step-4": {
+    "views": {
+      "original": "The process means are 20, 24 and 27 minutes. Compare the gaps between them with the spread of the four dots in each row.",
+      "noise": "Double each distance from its group mean. Within-group variance quadruples. The same gap between means now looks less striking."
+    }
+  },
+  "anova-step-5": {
+    "views": {
+      "original": "Under the equal-means model, about 0.065% of results reach 18.5. The orange tail is so small it may be hard to see.",
+      "noise": "With twice the within-group spread, F falls to 4.625. About 4.15% of null results reach that far, just under 5%."
+    }
+  },
+  "anova-step-6": {
+    "views": {
+      "claim": "A has the lowest sample mean. Find the step in this argument that would need separate comparisons.",
+      "careful": "The test gives evidence of a difference somewhere. To recommend A over both rivals, compare those pairs and check costs."
+    }
+  },
+  "anova-step-7": {
+    "views": {
+      "replicated": "Switch to customer spending. For each offer and day combination, three separate transactions let us see how spending varies.",
+      "single": "With one transaction per combination we cannot estimate variation inside a cell. This limits how we can assess interaction."
+    }
+  },
+  "anova-step-9": {
+    "views": {
+      "cells": "Compare Bundle with Plain within a day type. The gap is $4 on weekdays and $12 on weekends.",
+      "marginal": "Weight each day type equally. The $8 average gap hides two different gains."
+    }
+  },
+  "anova-step-8": {
+    "views": {
+      "additive": "Start with $27 overall. The Bundle adjustment adds $4 and the weekend adjustment adds $5. Together they predict $36.",
+      "actual": "Weekend Bundle spending averages $38. The extra $2 above the additive prediction is this cell’s interaction term."
+    }
+  },
+  "anova-step-12": {
+    "views": {
+      "default": "Bundle is $4 higher on weekdays and $12 higher on weekends. The gain changes by $8.",
+      "parallel": "Both gaps are now $4. Parallel lines show the same sample advantage on both day types.",
+      "crossover": "The lines cross. A $12 weekday advantage becomes a $12 weekend disadvantage. Averaging them would hide the reversal."
+    }
+  },
+  "anova-step-10": {
+    "views": {
+      "whole": "The offer, day and interaction terms describe differences among cell means. Error measures how transactions vary inside cells.",
+      "within": "Look only at weekend Bundle purchases. The three gaps from $38 contribute 8 squared dollars to the total error of 32."
+    }
+  },
+  "anova-step-11": {
+    "views": {
+      "interaction": "Does the offer gap vary by day? The interaction mean square is 48, twelve times the error mean square of 4.",
+      "offer": "Average across day types. The offer mean square of 192 is 48 times the error mean square. Keep the day-specific gaps in view.",
+      "day": "Average across offers. The day mean square of 300 is 75 times the error mean square. This tests the average day gap."
+    }
+  },
+  "anova-step-13": {
+    "views": {
+      "independent": "Three separate transactions can give three pieces of information if the sampling design makes them independent.",
+      "copies": "A purchase copied three times is still just one purchase. The copies tell us nothing about variation among customers."
+    }
+  },
+  "anova-step-14": {
+    "views": {
+      "report": "The gain depends on the day. Check margin and costs before turning customer spending into a profit claim.",
+      "audit": "Trace each of the four combinations back to three independent transactions. Check the interaction before quoting one average."
+    }
+  },
+  "regression-step-1": {
+    "views": {
+      "dots": "Each dot represents a market-week. At 3 across and 16 up, the retailer spent $300 and received 160 orders.",
+      "trend": "Higher spending goes with more orders in these eight weeks. A busy season could increase both."
+    }
+  },
+  "regression-step-2": {
+    "views": {
+      "slope": "Moving from $400 to $500 in ads raises fitted demand by 1.93 tens, or about 19 orders. This is an association.",
+      "baseline": "The line predicts about 88 orders at zero spend. We saw spending from $100 to $800, so zero is outside the evidence."
+    }
+  },
+  "regression-step-3": {
+    "views": {
+      "mean": "One rule predicts 175 orders every week. Each vertical gap measures a prediction error in tens of orders.",
+      "line": "The line uses spending to predict orders. The sum of squared vertical gaps falls from 162 to 5.79 in the model’s squared units."
+    }
+  },
+  "regression-centered-sums": {
+    "views": {
+      "center": "The dashed lines meet at the average spend of $450 and average demand of 175 orders. This point need not be an observed week.",
+      "tilt": "The least-squares line with an intercept passes through that point. Spending and orders tend to rise together, so it tilts up."
+    }
+  },
+  "regression-step-5": {
+    "views": {
+      "hundreds": "A $450 spend is 4.5 hundreds of dollars. Read the answer in tens of orders, then multiply by ten.",
+      "fifties": "The same $450 is nine units of $50. The slope per unit halves, so the forecast stays at 175 orders."
+    }
+  },
+  "regression-step-6": {
+    "views": {
+      "fit": "We can fit a straight line to these eight weeks without assuming a bell-shaped distribution.",
+      "inference": "Exact intervals call for stronger assumptions. Which could fail in a busy season?"
+    }
+  },
+  "regression-step-7": {
+    "views": {
+      "misses": "Above zero, demand beat the forecast. At $300 spend, the line predicted about 14 too few orders.",
+      "squared": "The gaps still balance around zero. Squaring each one gives a total of 5.79 in squared tens of orders. No miss cancels another."
+    }
+  },
+  "regression-step-8": {
+    "views": {
+      "original": "The dot is the slope. Its 95% interval runs from about 15.6 to 23.0 extra fitted orders per $100 of spending.",
+      "noise": "Double each residual while keeping the same line. The estimated slope stays put. Its 95% interval becomes twice as wide."
+    }
+  },
+  "regression-step-9": {
+    "views": {
+      "mean": "The mean-only rule predicts 175 orders for each week. Its squared gaps total 162 when orders are counted in tens.",
+      "line": "The fitted line leaves about 5.79 of those 162 squared units. The reduction of about 156.21 is the explained variation."
+    }
+  },
+  "regression-step-10": {
+    "views": {
+      "original": "For the eight market-weeks, the line accounts for 96.43% of the variation in orders. We still need to check future forecasts.",
+      "curve": "Try these different data. The best straight line is flat and R² is zero, yet the dots clearly follow a curve."
+    }
+  },
+  "regression-step-11": {
+    "views": {
+      "positive": "In this one-predictor model with an intercept, squaring the positive slope t gives the regression F of 162.",
+      "negative": "Reverse the association. The slope t is negative and F is still 162. Use the slope to tell which way the line goes."
+    }
+  },
+  "regression-step-12": {
+    "views": {
+      "center": "At $450, the center of the observed spending, the 95% interval for mean demand is 166.5 to 183.5 orders.",
+      "edge": "At $800, the 95% interval for mean demand widens to 227 to 258 orders. Uncertainty about the slope matters more near the edge."
+    }
+  },
+  "regression-step-13": {
+    "views": {
+      "mean": "At $450, the fitted average is 175 orders. The narrow interval covers uncertainty in that average.",
+      "both": "One new week also has its own ups and downs. Its 95% prediction interval widens to about 149.5 to 200.5 orders."
+    }
+  },
+  "regression-step-14": {
+    "views": {
+      "inside": "At $450 the forecast lies within the observed $100 to $800 spending range. Check that next week is comparable.",
+      "outside": "At $1,000 the line still produces numbers. A wider interval cannot tell us whether the same trend continues beyond $800."
+    }
+  },
+  "regression-step-15": {
+    "views": {
+      "report": "Which range should the stock manager use?",
+      "audit": "Check the units. Then test forecasts on later weeks."
+    }
+  }
+}

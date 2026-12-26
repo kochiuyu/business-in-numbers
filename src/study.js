@@ -11,25 +11,25 @@
   }
   const check = document.querySelector('.study-panel[data-revision]');
   if (check) {
-    const nav = Array.from(document.querySelectorAll('main nav')).at(-1);
-    if (!nav) return;
-    check.id = 'revision-'+check.dataset.revision;
-    nav.before(check);
-    check.hidden = false;
-    function reveal() {
-      if (location.hash === '#'+check.id) {
-        check.open = true;
-        check.scrollIntoView();
-      }
-    }
-    window.addEventListener('hashchange',reveal);
-    if (location.hash === '#'+check.id) window.dispatchEvent(new HashChangeEvent('hashchange'));
+    // Keep the explanation below the options so a retry never shifts the
+    // next choice. With scripts off, CSS reveals the selected hint in place.
     for (const field of check.querySelectorAll('fieldset')) {
-      field.addEventListener('change', e => {
-        const correct = field.dataset.answer === e.target.value;
-        field.querySelector('[role=status]').textContent = correct ? 'Correct.' : 'Check your reasoning.';
-        field.querySelector('p').hidden = false;
-      });
+      const status = field.querySelector('[role=status]');
+      function explain() {
+        const input = field.querySelector('input:checked');
+        status.replaceChildren();
+        if (input) {
+          const note = input.closest('label').querySelector('.study-reason');
+          const text = document.createElement('p');
+          text.className = input.value === field.dataset.checkKey ? 'study-correct' : 'study-retry';
+          text.append(...note.cloneNode(true).childNodes);
+          status.append(text);
+        }
+      }
+      field.classList.add('study-live');
+      field.addEventListener('change', explain);
+      window.addEventListener('pageshow', explain);
+      explain();
     }
     return;
   }
@@ -40,12 +40,31 @@
   const input = box.querySelector('input');
   const results = box.querySelector('ul');
   const status = box.querySelector('[role=status]');
-  const normalize = s => s.toLowerCase().replace(/²/g,'2').replace(/\bp[ -]?values?\b/g,'pvalue').replace(/\b(interval|distribution|deviation|error|variable|test|mean|residual)s\b/g,'$1').replace(/[^\p{L}\d]+/gu,' ').trim();
+  // Normalize both what the learner types and what the slide actually says.
+  const normalize = text => text.toLowerCase()
+    .replace(/x̄/g,' x bar ').replace(/p̂/g,' p hat ')
+    .replace(/σ/g,' sigma ').replace(/μ/g,' mu ').replace(/α/g,' alpha ').replace(/β/g,' beta ')
+    .replace(/%/g,' percent ').replace(/\bhow (?:much data|many (?:observations|records|people)) (?:do (?:i|we) |will (?:i|we) )?need\b/g,'sample size')
+    .replace(/\b(?:v(?:s)?[.]?|versus)\s+/g,'vs ').replace(/\b(student|bayes)[’']s\b/g,'$1').replace(/\bprobabilities\b/g,'probability').replace(/\bh[₀0]/g,' null hypothesis ')
+    .replace(/\br[ -]?(?:²|\^?2|squared)/g,'r2 ')
+    .replace(/\bp[ -]?values?\b/g,'pvalue')
+    .replace(/\btype[ -](?:ii|two)\b/g,'type 2').replace(/\btype[ -](?:i|one)\b/g,'type 1')
+    .replace(/\bci\b/g,'confidence interval').replace(/\bse\b/g,'standard error')
+    .replace(/\bsd\b/g,'standard deviation').replace(/\bdf\b/g,'degrees of freedom')
+    .replace(/\b(interval|distribution|deviation|error|variable|test|mean|residual|probability|order|sample|rate|term|value|percentage|percentile|quantile|outlier|combination|permutation|event|week|proportion)s\b/g,'$1')
+    .replace(/[^\p{L}\d]+/gu,' ').trim();
   const entries = JSON.parse(document.getElementById('study-index').textContent);
+  const filler = new Set('a an the of for how what when where which do does is are to i can should calculate find use my we you explain me formula formulas equation equations example examples in with'.split(' '));
+  const keywords = text => text.split(' ').filter(t=>t && !filler.has(t));
   for (const entry of entries) {
-    entry.items = entry.items.map(([id,title,body])=>({
-      id,title,heading:normalize(title),text:normalize(title+' '+body)
-    }));
+    const starts = entry.start?.split('|') || [];
+    entry.label = starts[0];
+    entry.aliases = starts.map(s=>keywords(normalize(s)).join(' ')).filter(Boolean);
+    entry.items = entry.items.map(([id,title,body,target,topics])=>{
+      const subject = topics ? normalize(topics+' '+starts.join(' ')) : '';
+      const text = normalize(title+' '+body+' '+subject);
+      return {id,title,target,subject:new Set(subject.split(' ')),heading:normalize(title),text,words:new Set(text.split(' '))};
+    });
   }
   function search() {
     const query = normalize(input.value);
@@ -53,15 +72,33 @@
     results.hidden = true;
     status.textContent = '';
     if (!query) return;
-    const terms = query.split(' ');
+    const wantsFormula = /\b(?:formulas?|equations?)\b/.test(query);
+    const number = query.match(/\bclass 0?([1-8])\b/);
+    const clean = number ? query.replace(number[0],'').trim() : query;
+    const terms = keywords(clean);
+    const phrase = terms.join(' ');
+    if (!terms.length && !number && !wantsFormula) return;
     const matches = [];
-    for (const {n,file,part,items} of entries) {
+    for (const {n,file,part,items,label,aliases} of entries) {
+      if (number && Number(number[1]) !== n) continue;
+      const guide = file === 'equation-guide.html';
+      if (wantsFormula && !terms.length && !guide) continue;
       let best = null;
       for (const item of items) {
-        if (!terms.every(t=>t.length === 1 ? item.text.split(' ').includes(t) : item.text.includes(t))) continue;
-        const score = (!item.id ? 12 : 0)+(item.heading.includes(query)?8:0)+(item.text.includes(query)?4:0)
-          +terms.filter(t=>item.heading.includes(t)).length;
-        if (!best || score>best.score) best = {...item,score,n,file,part};
+        if (!terms.every(t=>item.words.has(t) || (t.length>2 && item.text.includes(t)))) continue;
+        // Prefer the lesson that teaches a term over another slide which
+        // mentions it. Keep explicit requests for formulas and classes direct.
+        const topic = terms.length && terms.every(t=>item.subject.has(t));
+        const firstDefinition = topic && aliases.includes(phrase);
+        const score = (guide ? (wantsFormula ? 74 : 4) : 0)
+          + (firstDefinition ? 31 : 0)
+          + (number && !terms.length && !guide ? 26 : 0)
+          + (topic ? 20 : 0)
+          + (clean && (' '+item.heading+' ').includes(' '+clean+' ') ? 10 : 0)
+          + (clean && item.text.includes(clean) ? 5 : 0)
+          + terms.filter(t=>item.words.has(t)).length
+          + 2*terms.filter(t=>item.heading.split(' ').includes(t)).length;
+        if (!best || score>best.score) best = {...item,score,n,file,part:item.target||part,title:topic && label && n ? label : item.title};
       }
       if (best) matches.push(best);
     }
@@ -80,7 +117,7 @@
         a.href = href;
         li.append(a);
       }
-      const prefix = n ? 'Class '+n+(id?'':' equations') : 'Course synthesis';
+      const prefix = n ? 'Class '+n+(file==='equation-guide.html'?' formula':'') : 'Course synthesis';
       link(prefix+' · '+title,file+'#'+part);
       if (id) {
         link('Slide →',file+'?present=1&slide='+encodeURIComponent(id));

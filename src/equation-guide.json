@@ -1,0 +1,340 @@
+[
+  {
+    "name": "Describe the records",
+    "href": "descriptive-statistics.html",
+    "items": [
+      {
+        "id": "mean",
+        "title": "Mean",
+        "step": "case-part-2",
+        "tex": [
+          "\\bar x=\\frac{\\sum_{i=1}^n x_i}{n}"
+        ],
+        "worked": "\\frac{\\$540}{12}=\\$45",
+        "meaning": "Each xᵢ is an order value. Add all n values and share the total equally.",
+        "condition": "One $200 order pulls the average up. For the middle basket in this file, use the $31 median.",
+        "terms": "average arithmetic mean x bar median typical order sum sigma"
+      },
+      {
+        "id": "sd",
+        "title": "Sample standard deviation",
+        "step": "case-part-3",
+        "tex": [
+          "s=\\sqrt{\\frac{\\sum_i(x_i-\\bar x)^2}{n-1}}"
+        ],
+        "worked": "\\sqrt{\\frac{2}{5-1}}\\approx0.71\\text{ days}",
+        "meaning": "For supplier A, five deliveries have a squared gap total of 2 days². Here we treat them as a random sample.",
+        "condition": "With at least two independent observations from the same population, divide by n−1 to estimate variance. Divide by n for the complete set.",
+        "terms": "sample sd spread variance divisor n-1 degrees of freedom"
+      },
+      {
+        "id": "correlation",
+        "title": "Sample correlation",
+        "step": "case-part-5",
+        "tex": [
+          "r=\\frac{S_{xy}}{\\sqrt{S_{xx}S_{yy}}}"
+        ],
+        "worked": "\\frac{7}{\\sqrt{10(18)}}\\approx0.52",
+        "meaning": "For each branch, center advertising and sales by subtracting their means. Sxy sums the products of paired gaps. Sxx and Syy sum their squares.",
+        "condition": "Both variables need nonzero spread. A linear association does not establish causation.",
+        "terms": "pearson correlation coefficient paired covariance advertising centered sums"
+      }
+    ]
+  },
+  {
+    "name": "Reason about events",
+    "href": "probability.html",
+    "items": [
+      {
+        "id": "union",
+        "title": "Either event",
+        "step": "prob-step-2",
+        "tex": [
+          "P(A\\cup B)=",
+          "P(A)+P(B)-P(A\\cap B)"
+        ],
+        "worked": "\\frac36+\\frac36-\\frac26=\\frac46",
+        "meaning": "On a fair die, let A mean even and B mean above three. The faces 4 and 6 qualify twice.",
+        "condition": "The union ∪ includes either event or both. Subtract their intersection ∩ once to remove the double count.",
+        "terms": "union intersection addition rule or overlap probability complement"
+      },
+      {
+        "id": "conditional",
+        "title": "Conditional probability",
+        "step": "prob-step-3",
+        "tex": [
+          "P(A\\mid B)=\\frac{P(A\\cap B)}{P(B)}"
+        ],
+        "worked": "\\frac{15}{40}=37.5\\%",
+        "meaning": "Among 40 express orders, 15 were on time. Given B means keep just the express orders, then count those also satisfying A.",
+        "condition": "The conditioning group must have positive probability. Reversing the question changes which group you start with.",
+        "terms": "probability given denominator conditional filter independent"
+      },
+      {
+        "id": "bayes",
+        "title": "Bayes update",
+        "step": "prob-step-5",
+        "tex": [
+          "P(A\\mid B)=\\frac{P(B\\mid A)P(A)}{P(B)}"
+        ],
+        "worked": "\\frac{90}{90+495}\\approx15.38\\%",
+        "meaning": "A is a real issue and B is an alert. The model expects 90 alerts on actual issues and 495 on ordinary orders.",
+        "condition": "Count all routes into the alert group. The 90% detection rate answers the reverse question.",
+        "terms": "bayes theorem posterior prior inverse probability base rate false positive alert tree"
+      }
+    ]
+  },
+  {
+    "name": "Model possible outcomes",
+    "href": "random-variables.html",
+    "items": [
+      {
+        "id": "expectation",
+        "title": "Expected value",
+        "step": "rv-step-3",
+        "tex": [
+          "E(X)=\\sum_x x\\,P(X=x)"
+        ],
+        "worked": "\\frac{0+3+8+6}{10}=1.7",
+        "meaning": "X counts orders in a slot. Weight each possible count x by its chance. Ten slots in the model proportions would contain 17 orders.",
+        "condition": "This sum is for discrete outcomes. A long-run average can be a value no single slot can take.",
+        "terms": "expected value expectation weighted average discrete random variable probability distribution pmf"
+      },
+      {
+        "id": "variance",
+        "title": "Model variance",
+        "step": "rv-variance",
+        "tex": [
+          "\\operatorname{Var}(X)=E(X^2)-[E(X)]^2"
+        ],
+        "worked": "3.70-1.7^2=0.81",
+        "meaning": "First average the squared counts using their probabilities. Subtract the square of the mean count.",
+        "condition": "The second moment E(X²) must be finite. The result here is 0.81 orders². Its square root is 0.90 order.",
+        "terms": "model variance standard deviation second moment spread"
+      },
+      {
+        "id": "binomial",
+        "title": "Binomial probability",
+        "step": "rv-step-5",
+        "tex": [
+          "P(X=k)=\\binom nk p^k(1-p)^{n-k}"
+        ],
+        "worked": "220(0.25)^3(0.75)^9\\approx0.2581",
+        "meaning": "For 12 visits with purchase chance 25%, exactly 3 buyers can occur in 220 different patterns. Each has the same chance.",
+        "condition": "Use for k successes in a fixed n independent trials with a common success probability p.",
+        "terms": "binomial distribution choose combinations count successes probability mass function"
+      }
+    ]
+  },
+  {
+    "name": "Understand sampling",
+    "href": "sampling-distributions.html",
+    "items": [
+      {
+        "id": "mean-se",
+        "title": "Mean standard error",
+        "step": "sampling-step-3",
+        "tex": [
+          "\\operatorname{SE}(\\bar X)=\\frac{\\sigma}{\\sqrt n}"
+        ],
+        "worked": "\\frac{12}{\\sqrt{25}}=2.4\\text{ minutes}",
+        "meaning": "Ticket times vary by 12 minutes in standard deviation. Averages of 25 vary by 2.4 minutes.",
+        "condition": "Assume independent observations from the same population with finite variance. If σ is unknown, estimate it with s.",
+        "terms": "standard error of the mean sem sample means sampling distribution sd se independent"
+      },
+      {
+        "id": "rate-se",
+        "title": "Proportion standard error",
+        "step": "sampling-step-7",
+        "tex": [
+          "\\operatorname{SE}(\\hat p)=\\sqrt{\\frac{p(1-p)}{n}}"
+        ],
+        "worked": "\\sqrt{\\frac{0.30(0.70)}{80}}\\approx0.0512",
+        "meaning": "The population chance p is 30%. The standard error across groups of 80 is about 5.12 percentage points.",
+        "condition": "The model assumes independent trials with a common p. When estimating this spread, we often substitute the observed rate p̂.",
+        "terms": "sample proportion rate percentage conversion standard error se p hat"
+      },
+      {
+        "id": "standard-mean",
+        "title": "Standardized mean",
+        "step": "sampling-step-6",
+        "tex": [
+          "z=\\frac{\\bar x-\\mu}{\\sigma/\\sqrt n}"
+        ],
+        "worked": "\\frac{37-40}{12/\\sqrt{36}}=-1.5",
+        "meaning": "An average of 37 minutes for 36 tickets is 1.5 standard errors below the model mean of 40.",
+        "condition": "To read a normal tail, justify normality of the average or a suitable approximation. Use the spread of averages.",
+        "terms": "standard score z score z value sampling distribution clt central limit theorem normal tail"
+      }
+    ]
+  },
+  {
+    "name": "Estimate with uncertainty",
+    "href": "estimation.html",
+    "items": [
+      {
+        "id": "known-interval",
+        "title": "Mean interval, known σ",
+        "step": "estimation-step-5",
+        "tex": [
+          "\\bar x\\pm z^\\ast\\frac{\\sigma}{\\sqrt n}"
+        ],
+        "worked": "\\$72\\pm1.96(\\$2)",
+        "meaning": "For 81 orders with known population SD $18, the 95% interval is $68.08 to $75.92. It crosses the $70 target.",
+        "condition": "For a two-sided 95% range, z* cuts off 2.5% in each tail. Check independence and a normal or approximately normal sample mean.",
+        "terms": "confidence interval mean known sigma z interval margin of error cutoffs 95% coverage"
+      },
+      {
+        "id": "mean-interval",
+        "title": "Mean interval, unknown σ",
+        "step": "estimation-step-7",
+        "tex": [
+          "\\bar x\\pm t^\\ast\\frac{s}{\\sqrt n}"
+        ],
+        "worked": "47\\pm2.13145\\left(\\frac8{\\sqrt{16}}\\right)",
+        "meaning": "For 16 repairs with a sample SD of 8 minutes, the 95% interval for the mean is about 42.74 to 51.26 minutes.",
+        "condition": "Use t* with n−1 degrees of freedom. The t interval is exact under independent normal sampling and approximate in suitable large samples.",
+        "terms": "confidence interval student t interval unknown sigma sample standard deviation df"
+      },
+      {
+        "id": "rate-interval",
+        "title": "Proportion interval, Wald form",
+        "step": "estimation-step-8",
+        "tex": [
+          "\\hat p\\pm z^\\ast\\sqrt{\\frac{\\hat p(1-\\hat p)}{n}}"
+        ],
+        "worked": "0.24\\pm1.96(0.0302)",
+        "meaning": "For 48 buyers out of 200, the approximate 95% range for the conversion rate is 18.08% to 29.92%.",
+        "condition": "Check independence, common probability and adequate counts of buyers and nonbuyers. Near 0 or 1, consider a Wilson interval.",
+        "terms": "wald confidence interval proportion rate wilson conversion normal approximation"
+      }
+    ]
+  },
+  {
+    "name": "Evaluate a claim",
+    "href": "hypothesis-testing.html",
+    "items": [
+      {
+        "id": "t-test",
+        "title": "One-mean t statistic",
+        "step": "hypothesis-student",
+        "tex": [
+          "t=\\frac{\\bar x-\\mu_0}{s/\\sqrt n}"
+        ],
+        "worked": "\\frac{52-50}{4/\\sqrt{16}}=2",
+        "meaning": "For 16 jobs, the sample SD is 4 minutes. The observed average is two estimated standard errors above the benchmark μ₀.",
+        "condition": "With independent normal observations, use t with n−1 degrees of freedom. Here the right-tail p-value is about 0.032.",
+        "terms": "one sample student t test hypothesis testing p-value significance average null hypothesis"
+      },
+      {
+        "id": "z-test",
+        "title": "Known-σ z statistic",
+        "step": "hypothesis-step-4",
+        "tex": [
+          "z=\\frac{\\bar x-\\mu_0}{\\sigma/\\sqrt n}"
+        ],
+        "worked": "\\frac{52-50}{8/\\sqrt{64}}=2",
+        "meaning": "For a separate 64 jobs with known population SD 8 minutes, the right-tail p-value is about 0.0228.",
+        "condition": "Use independent observations and a normal population or a justified approximation. The population SD must be known.",
+        "terms": "one sample mean z test hypothesis testing p-value significance level critical value known sigma"
+      },
+      {
+        "id": "rate-test",
+        "title": "One-rate z statistic",
+        "step": "hypothesis-step-6",
+        "tex": [
+          "z=\\frac{\\hat p-p_0}{\\sqrt{p_0(1-p_0)/n}}"
+        ],
+        "worked": "\\frac{0.33-0.25}{0.03062}\\approx2.61",
+        "meaning": "There were 66 buyers in 200 visits. Test the benchmark p₀ of 25% using the spread under that benchmark.",
+        "condition": "Assume independent visits with common conversion chance. Expected counts of 50 buyers and 150 others support the normal approximation.",
+        "terms": "one proportion test rate z test hypothesis testing null probability conversion"
+      }
+    ]
+  },
+  {
+    "name": "Compare groups",
+    "href": "anova.html",
+    "items": [
+      {
+        "id": "anova-split",
+        "title": "Partition of variation",
+        "step": "anova-step-3",
+        "tex": [
+          "SS_T=SS_G+SS_W"
+        ],
+        "worked": "122\\tfrac23=98\\tfrac23+24",
+        "meaning": "SS means sum of squared gaps. The total T splits into differences between group means G and variation within groups W.",
+        "condition": "Weight each group’s squared gap from the overall mean by its size. The units in the packing example are minutes squared.",
+        "terms": "anova analysis of variance sum of squares total between groups within groups decomposition"
+      },
+      {
+        "id": "anova-f",
+        "title": "One-way ANOVA F",
+        "step": "anova-step-4",
+        "tex": [
+          "F=\\frac{SS_G/(k-1)}{SS_W/(N-k)}"
+        ],
+        "worked": "\\frac{(98\\tfrac23)/2}{24/9}=18.5",
+        "meaning": "Compare variation between k processes with noise within them. Here 3 processes and N = 12 orders leave 2 and 9 degrees of freedom.",
+        "condition": "The classical test assumes independent, normally distributed errors with common variance. Rejection leaves the specific pairs to investigate.",
+        "terms": "anova analysis of variance f test f ratio mean squares omnibus test group comparison"
+      },
+      {
+        "id": "interaction",
+        "title": "Interaction between factors",
+        "step": "anova-step-12",
+        "tex": [
+          "\\Delta=g_{\\text{weekend}}-g_{\\text{weekday}}"
+        ],
+        "worked": "(\\$38-\\$26)-(\\$24-\\$20)=\\$8",
+        "meaning": "Each g is the bundle mean minus the plain mean for one day type. Compare the $12 weekend gain with the $4 weekday gain.",
+        "condition": "Use the same subtraction order for both gains. This interaction requires all four cell means. A sample gap alone does not prove an effect.",
+        "terms": "two way anova interaction difference in differences factor additive model cell means"
+      }
+    ]
+  },
+  {
+    "name": "Fit and check a line",
+    "href": "regression.html",
+    "items": [
+      {
+        "id": "line",
+        "title": "Fitted line",
+        "step": "regression-step-4",
+        "tex": [
+          "\\hat y=a+bx",
+          "b=\\frac{S_{xy}}{S_{xx}},\\quad a=\\bar y-b\\bar x"
+        ],
+        "worked": "8.82+1.93(4.5)\\approx17.5",
+        "meaning": "For $450 in ads, use x = 4.5. The fitted line gives 17.5 tens of orders, or 175 orders. The coefficients below are rounded.",
+        "condition": "Use paired observations with variation in x. Sxy sums paired centered products and Sxx sums squared x gaps. The slope b describes association.",
+        "terms": "ordinary least squares ols linear regression fitted line prediction intercept slope coefficient centered sums"
+      },
+      {
+        "id": "residual",
+        "title": "Residual",
+        "step": "regression-step-7",
+        "tex": [
+          "e_i=y_i-\\hat y_i"
+        ],
+        "worked": "160-146.07\\approx+13.93",
+        "meaning": "At $300 spend the actual total was about 14 orders above the fitted line. A positive residual means the line was too low.",
+        "condition": "Subtract in the same units for the same week. On a new week kept out of the fit, call this a forecast error.",
+        "terms": "residual actual minus fitted forecast error overestimate underpredict gap prediction"
+      },
+      {
+        "id": "r-squared",
+        "title": "Training fit",
+        "step": "regression-step-10",
+        "tex": [
+          "R^2=1-\\frac{SSE}{SST}"
+        ],
+        "worked": "1-\\frac{81/14}{162}\\approx96.43\\%",
+        "meaning": "SSE adds the squared residuals. SST adds squared gaps from the overall mean. Compare them on the eight weeks used to fit the line.",
+        "condition": "Use a least-squares line with an intercept and positive SST. Check forecast accuracy on later weeks against a baseline.",
+        "terms": "r squared r2 R² coefficient of determination training fit baseline prediction forecast accuracy"
+      }
+    ]
+  }
+]

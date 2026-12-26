@@ -21,7 +21,7 @@ function texFromPlain(line) {
   });
   tex = tex.replace(/(\$?\d[\d,.]*)\/(\d[\d,.]*)/g, (_,a,b)=>`\\frac{${a}}{${b}}`);
   tex = tex.replace(/[₀-₉ᵢⱼ]+(?:,[₀-₉ᵢⱼ]+)*/g, chunk=>`_{${[...chunk].map(c=>subscript[c]||c).join('')}}`);
-  tex = tex.replace(/[⁰-⁹⁻⁺]+/g, chunk=>`^{${[...chunk].map(c=>superscript[c]).join('')}}`);
+  tex = tex.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+/g, chunk=>`^{${[...chunk].map(c=>superscript[c]).join('')}}`);
   tex = tex.replace(/[≥≤≈≠∼∩∪×÷−±→ΣΦχμαη√·∈∞]/g,c=>symbol[c]);
   tex = tex.replace(/⅔/g,'\\frac{2}{3}').replace(/⅓/g,'\\frac{1}{3}');
   tex = tex.replace(/(?<!\\)\$/g,'\\$').replace(/%/g,'\\%');

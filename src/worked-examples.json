@@ -1,0 +1,793 @@
+[
+  {
+    "after": "c1-median-formula",
+    "id": "c1-largest-order",
+    "figure": true,
+    "title": "Which measure stays put?",
+    "context": "Compare revenue per order with the middle basket. What happens if the $200 order becomes $50?",
+    "notes": "The new largest amount still sits at the end. Ask learners which change matters to the finance team and which to a manager designing a standard basket."
+  },
+  {
+    "after": "c1-quartiles-question",
+    "id": "c1-quartile-positions",
+    "title": "Find the positions before looking up the dollar amounts",
+    "context": "Sort the 12 orders. Under the exclusive quartile rule, multiply the desired fraction by one more than the number of orders.",
+    "line": "Lower rank = 13 × 0.25 = 3.25. Upper rank = 13 × 0.75 = 9.75.",
+    "lineTex": [
+      "(12+1)\\times0.25=3.25",
+      "(12+1)\\times0.75=9.75"
+    ],
+    "points": [
+      "The lower position is a quarter of the way from order 3 to order 4. The upper one is three quarters of the way from order 9 to order 10.",
+      "These are positions in the sorted list. We still need to convert them to prices."
+    ],
+    "notes": "Here exclusive means the rank rule used by QUARTILE.EXC. Other conventions can assign different positions to the same quantiles."
+  },
+  {
+    "after": "c1-quartiles-question",
+    "id": "c1-quartile-interpolation",
+    "title": "Take the same fraction of the price gap",
+    "context": "Ranks 3 and 4 hold $24 and $25. Ranks 9 and 10 hold $38 and $42. The exclusive quartile ranks are 3.25 and 9.75.",
+    "line": "Q₁ = $24 + 0.25($1) = $24.25. Q₃ = $38 + 0.75($4) = $41.",
+    "lineTex": [
+      "Q_1=\\$24+0.25(\\$25-\\$24)",
+      "=\\$24.25",
+      "Q_3=\\$38+0.75(\\$42-\\$38)=\\$41"
+    ],
+    "points": [
+      "At the lower end, take a quarter of the $1 gap and add it to $24.",
+      "At the upper end, take three quarters of the $4 gap and add $3 to $38. This is interpolation."
+    ],
+    "notes": "The decimal fraction of a rank is a fraction of the distance between two adjacent observations. It has no dollar unit."
+  },
+  {
+    "after": "c1-late-bars",
+    "id": "c1-squared-gaps",
+    "title": "How far are deliveries from five days?",
+    "context": "A took 4, 5, 5, 5 and 6 days. B took 1, 2, 5, 8 and 9 days. Subtract the common mean of five from every time.",
+    "line": "A’s squared gaps sum to 2 days². B’s sum to 50 days².",
+    "lineTex": [
+      "A\\colon (-1)^2+0+0+0+1^2=2",
+      "B\\colon (-4)^2+(-3)^2+0+3^2+4^2",
+      "=16+9+0+9+16=50"
+    ],
+    "points": [
+      "Without squaring, the early and late gaps sum to zero for both suppliers.",
+      "Squaring keeps both sides and gives the biggest gaps more weight. Divide by the number of deliveries next."
+    ],
+    "notes": "Ask which gap in B contributes most. One day and nine days are equally far from the mean. Each contributes 16 days squared."
+  },
+  {
+    "after": "c1-skew-picture",
+    "id": "c1-order-z-scores",
+    "title": "Put every purchase on the same scale",
+    "context": "The practice shop has four $10 orders and one $30 order. Its mean is $14. The gaps are four lots of −$4 and one of +$16.",
+    "line": "Descriptive SD = $8. Standardized gaps are −0.5 and 2.",
+    "lineTex": [
+      "\\operatorname{SD}=\\sqrt{\\frac{4(-4)^2+16^2}{5}}=\\$8",
+      "\\frac{10-14}{8}=-0.5,\\qquad\\frac{30-14}{8}=2"
+    ],
+    "points": [
+      "A standardized gap counts standard deviations from the mean. Each $10 order sits half an SD below the mean.",
+      "The $30 order sits two SDs above it. These gaps have no dollar units, so we can compare shape across scales."
+    ],
+    "notes": "The sum of squares is 320. Dividing by five gives 64 dollars squared. Take the square root before dividing a dollar gap by the SD."
+  },
+  {
+    "after": "c1-branch-picture",
+    "id": "c1-paired-products",
+    "title": "Keep each branch’s two gaps together",
+    "context": "Advertising and sales in thousands of dollars form the pairs (1, 4), (2, 7), (3, 6), (4, 4) and (5, 9). Their means are 3 and 6.",
+    "line": "For branch 1, (1−3)(4−6)=4. The five products sum to 7.",
+    "lineTex": [
+      "(1-3)(4-6)=(-2)(-2)=4",
+      "4+(-1)+0+(-2)+6=7"
+    ],
+    "points": [
+      "The first branch is below both averages, so its product is positive. The second is below one and above the other, giving −1.",
+      "Pairing a branch’s advertising with another branch’s sales would change the answer."
+    ],
+    "notes": "Calculate the final branch aloud. Its gaps are two and three, so it contributes six. The squared gaps in advertising and sales sum separately to 10 and 18."
+  },
+  {
+    "after": "prob-step-7--scene",
+    "id": "prob-one-team",
+    "title": "Why do six assignments collapse to one team?",
+    "context": "Choose A, B and C for three roles. Read each string from left to right as president, secretary and treasurer. Keep the same three people throughout.",
+    "line": "ABC, ACB, BAC, BCA, CAB and CBA",
+    "points": [
+      "There are three choices for president. Then two people remain for secretary and one for treasurer.",
+      "If all we want is a team, each of those six lists represents exactly the same people. Divide the assignment count by six."
+    ],
+    "notes": "This is the meaning of three factorial. Ask learners how many orderings a team of two would have before using the general counting formula."
+  },
+  {
+    "after": "prob-step-4--scene",
+    "id": "prob-two-paths",
+    "title": "How many orders enter each branch?",
+    "context": "In the original alert model, 1% of orders have issues. Picture 10,000 orders. The two possible groups together have to account for every one.",
+    "line": "Expected issues = 100. Expected ordinary orders = 9,900.",
+    "lineTex": [
+      "10{,}000\\times 0.01=100",
+      "10{,}000-100=9{,}900"
+    ],
+    "points": [
+      "Apply the 90% catch rate only to the 100 issues. That gives 90 alerts.",
+      "Apply the 5% false-alert rate to the other 9,900. That gives 495 more alerts, so the total is 585."
+    ],
+    "notes": "Expected counts scale a model to a convenient group size. They give an easy check on the subsequent probability calculation. An observed batch need not match them exactly."
+  },
+  {
+    "after": "prob-step-5--scene",
+    "id": "prob-two-denominators",
+    "figure": true,
+    "title": "Which group does a reviewer see?",
+    "context": "The system flags 90 of 100 real issues. It also sends 495 false alerts.",
+    "notes": "The top bar starts with issues. The lower bar starts with alerts. Each bar uses its own group as 100%. Reversing a conditional probability can change the denominator dramatically."
+  },
+  {
+    "after": "prob-decision-threshold",
+    "id": "prob-review-value",
+    "title": "How much could a review save per alert?",
+    "context": "Suppose a $5 review prevents the entire $50 loss from an issue. Under our original model, 90 of 585 alerts are expected to be real issues.",
+    "line": "Expected avoided loss ≈ $7.69. Expected net saving ≈ $2.69.",
+    "lineTex": [
+      "\\frac{90}{585}\\times\\$50\\approx\\$7.69",
+      "\\$7.69-\\$5=\\$2.69"
+    ],
+    "points": [
+      "Review looks worthwhile on average under these assumptions. An individual review need not save exactly $2.69.",
+      "If review prevented only half the loss, the expected benefit would be about $3.85. That falls below the $5 cost."
+    ],
+    "notes": "Use unrounded probabilities for the calculation. This is an average monetary comparison with a common loss and no other consequences. Capacity, delay and fairness may matter separately."
+  },
+  {
+    "after": "c3-pmf-question",
+    "id": "c3-ten-slots",
+    "figure": true,
+    "title": "From slots to probabilities",
+    "context": "Ten pickup slots have 0, 1, 1, 1, 2, 2, 2, 2, 3 and 3 orders. How many have at least two?",
+    "notes": "This is one illustrative arrangement with the model proportions. Six slots contain at least two orders. Only two slots exceed two orders. A random ten-slot sample need not have these frequencies."
+  },
+  {
+    "after": "c3-mean-question",
+    "id": "c3-ten-slot-mean",
+    "title": "A whole number in each slot can give a fractional average",
+    "context": "Use ten illustrative slots with one empty slot, three single-order slots, four two-order slots and two three-order slots.",
+    "line": "Total orders = 0 + 3 + 8 + 6 = 17. Average = 1.7 orders per slot.",
+    "lineTex": [
+      "1(0)+3(1)+4(2)+2(3)=17",
+      "\\frac{17\\text{ orders}}{10\\text{ slots}}=1.7\\text{ orders per slot}"
+    ],
+    "points": [
+      "The four slots with two orders contribute eight orders, so they have more influence than a single two-order slot.",
+      "Divide each frequency by ten. The same calculation becomes a weighted average using the model probabilities."
+    ],
+    "notes": "The divisor is the number of slots. Dividing by the four possible counts would incorrectly give the counts equal weight."
+  },
+  {
+    "after": "c3-variance-question",
+    "id": "c3-weighted-gaps",
+    "title": "Give each squared gap its chance of occurring",
+    "context": "The pickup mean is 1.7 orders. For counts 0, 1, 2 and 3, the chances are 10%, 30%, 40% and 20%.",
+    "line": "For 0 orders the contribution is 0.289. Adding all four gives variance 0.81.",
+    "lineTex": [
+      "0.10(0-1.7)^2=0.289",
+      "0.30(1-1.7)^2=0.147",
+      "0.40(2-1.7)^2=0.036",
+      "0.20(3-1.7)^2=0.338"
+    ],
+    "points": [
+      "Zero is rare but far from the mean. Two is common but close to it.",
+      "Add the four contributions. Their sum is 0.81 orders². Its square root, the SD, is 0.9 order."
+    ],
+    "notes": "Follow Class 1’s squared-gap idea. The probabilities take the place of relative frequencies because we are describing a specified model."
+  },
+  {
+    "after": "c3-cov-question",
+    "id": "c3-shared-rush",
+    "title": "Both counters can face the same rush",
+    "context": "A and B equal one when busy and zero otherwise. Each is busy half the time. Let q be the chance that both are busy.",
+    "line": "The product AB equals one only when both are busy. Its mean is q.",
+    "lineTex": [
+      "E[AB]=q,\\qquad E[A]E[B]=0.25",
+      "\\operatorname{Cov}(A,B)=E[AB]-E[A]E[B]"
+    ],
+    "points": [
+      "If both are busy 45% of the time, the joint busy chance is 20 percentage points above the independent benchmark.",
+      "When the counters get busy together, the total number of busy counters varies more, even though each counter’s own rate is unchanged."
+    ],
+    "notes": "Each binary indicator has variance 0.25. With q equal to 0.45, covariance is 0.20. Add it twice when computing the variance of the total."
+  },
+  {
+    "after": "c3-discrete-question",
+    "id": "c3-build-binomial",
+    "title": "Start with one way to get three buyers",
+    "context": "Suppose 12 visitors buy independently with the same chance, 25% each. Consider the case where the first three buy and the other nine leave.",
+    "line": "That one sequence has chance (0.25)³(0.75)⁹. There are 220 ways to choose the three buyers.",
+    "lineTex": [
+      "P(\\text{one chosen sequence})",
+      "=(0.25)^3(0.75)^9",
+      "\\binom{12}{3}=\\frac{12\\times11\\times10}{3\\times2\\times1}=220"
+    ],
+    "points": [
+      "Multiply along one route through the 12 independent visits.",
+      "Class 2 counted unordered teams. Here the team is the set of three buyers. Add the probabilities of all 220 possible sets."
+    ],
+    "notes": "Each set has the same probability because purchase chances are equal and independent. With unequal probabilities this shortcut would need revision."
+  },
+  {
+    "after": "c3-poisson-formula",
+    "id": "c3-poisson-subtotal",
+    "title": "Where does the factor of five come from?",
+    "context": "The desk can handle two orders per half hour. Under a Poisson model with mean two, add the chances of zero, one and two orders.",
+    "line": "P(N ≤ 2) = e⁻²(1 + 2 + 2²/2!) = 5e⁻² ≈ 0.6767",
+    "lineTex": [
+      "P(N=0)=e^{-2}",
+      "P(N=1)=2e^{-2}",
+      "P(N=2)=\\frac{2^2}{2!}e^{-2}=2e^{-2}",
+      "P(N\\le2)=5e^{-2}\\approx0.6767"
+    ],
+    "points": [
+      "The count takes only one of these values at a time. We can add their probabilities.",
+      "Each term contains the same exponential factor. Its multipliers add to five."
+    ],
+    "notes": "For a mean count of two, the chance of no arrivals is about 0.1353. Exactly one and exactly two each have probability about 0.2707. Keep full precision until the final rounding. Their sum is the probability of staying within capacity."
+  },
+  {
+    "after": "c3-density-formula",
+    "id": "c3-density-units",
+    "title": "Does changing a clock change the probability?",
+    "context": "A wait is uniform from zero to half an hour, which is 30 minutes. Look at the chance of waiting at most 15 minutes.",
+    "line": "Half the time window has half the probability in either unit.",
+    "lineTex": [
+      "2\\text{ per hour}\\times0.25\\text{ hour}=0.50",
+      "\\frac1{30}\\text{ per min}\\times15\\text{ min}=0.50"
+    ],
+    "points": [
+      "The height changes from 2 per hour to one thirtieth per minute. Each height has a unit.",
+      "Multiplying height by width cancels the time units. Both areas are the same probability."
+    ],
+    "notes": "This example uses a uniform density, so the area is a rectangle. For curves the same area principle applies with integration."
+  },
+  {
+    "after": "c3-capacity-risk",
+    "id": "c3-one-place",
+    "title": "What if the worker could handle just one order?",
+    "context": "In the pickup model, two orders occur in 40% of slots and three orders in 20%. Both outcomes now exceed capacity one.",
+    "line": "Overload chance = 0.60. Expected number waiting = 0.80 per slot.",
+    "lineTex": [
+      "P(X>1)=0.40+0.20=0.60",
+      "E[\\max(X-1,0)]",
+      "=1(0.40)+2(0.20)=0.80"
+    ],
+    "points": [
+      "Each two-order slot leaves one order waiting. Each three-order slot leaves two.",
+      "Use the probability for how often overload occurs and the expected excess for a cost charged per waiting order."
+    ],
+    "notes": "Now return to a capacity of two. The original matching values of 0.20 had different meanings. The coincidence disappears at one."
+  },
+  {
+    "after": "c3-inference-question",
+    "id": "c3-statistic-axis",
+    "title": "One dot can represent ten slots",
+    "context": "The first ten pickup slots receive 17 orders in total. Imagine that a second set receives 14. Both sets use the same unit and time window.",
+    "line": "The averages are 1.7 and 1.4 orders per slot.",
+    "lineTex": [
+      "\\bar x_1=\\frac{17}{10}=1.7",
+      "\\bar x_2=\\frac{14}{10}=1.4"
+    ],
+    "points": [
+      "Place one dot at 1.7 for the first sample and one at 1.4 for the second. Each dot summarizes ten slots.",
+      "A number calculated from a sample is a statistic. Its distribution over repeated samples is a sampling distribution."
+    ],
+    "notes": "In Class 4 the population, sample size and selection rule stay fixed while the sample changes. Each average can be fractional even though the observations are counts. Ten is the sample size here. Two is the number of samples drawn."
+  },
+  {
+    "after": "sampling-center-predict",
+    "id": "sampling-what-is-a-dot",
+    "figure": true,
+    "title": "From one credit to an average",
+    "context": "Each draw is equally likely to give $10, $20 or $30. Compare a draw, a pair and all possible averages.",
+    "notes": "The top row is the distribution for one credit. The middle is one possible sample. The bottom counts one pair mean for each equally likely ordered sample. Five possible averages do not imply five equal chances."
+  },
+  {
+    "after": "sampling-center-calculate",
+    "id": "sampling-two-spreads",
+    "title": "Does a steadier average mean individual credits changed?",
+    "context": "A single credit is equally likely to be $10, $20 or $30. For a two-draw average to reach $30, both independent draws must be $30.",
+    "line": "A $30 credit occurs one time in three. A $30 average occurs one time in nine.",
+    "lineTex": [
+      "P(X=\\$30)=\\frac13",
+      "P(\\bar X=\\$30)=\\frac13\\times\\frac13=\\frac19"
+    ],
+    "points": [
+      "The chances of the two extremes shrink. Most averages sit closer to $20.",
+      "Both distributions still have a mean of $20. Next we measure how much the averages vary."
+    ],
+    "notes": "This is the same example as the nine-pair display. In general, independence lets the variance of an average fall with sample size. Individual outcomes keep their original spread."
+  },
+  {
+    "after": "sampling-step-3-calculate",
+    "id": "sampling-four-times",
+    "title": "Why divide by a square root?",
+    "context": "An individual ticket has SD 12 minutes, so its variance is 144 minutes². Average 25 independent tickets drawn from the same population.",
+    "line": "The variance of the total is 25 × 144. Dividing the total by 25 divides its variance by 25².",
+    "lineTex": [
+      "\\operatorname{Var}(\\text{total})=25\\times144=3{,}600",
+      "\\operatorname{Var}(\\bar X)=\\frac{3{,}600}{25^2}=5.76",
+      "\\sqrt{5.76}=2.4\\text{ minutes}"
+    ],
+    "points": [
+      "Independent values have zero covariance, so their variances add.",
+      "Class 3 showed why a scaling factor gets squared in a variance. The square root returns us to minutes."
+    ],
+    "notes": "The individual variance is 144, the variance of the twenty-five-ticket average is 5.76, and the standard error is 2.4 minutes. If observations move together, covariance terms also matter."
+  },
+  {
+    "after": "sampling-step-5-predict",
+    "id": "sampling-two-levers",
+    "title": "What changes if we collect more data?",
+    "context": "Imagine a graph with one dot for each batch average. Begin with 100 independent batches of five tickets each. Every ticket follows the same skewed model.",
+    "line": "Larger batches and more batches answer different questions.",
+    "points": [
+      "Keep five tickets per batch and collect 1,000 batches. We get more dots showing the same distribution.",
+      "Keep 100 batches and use 30 tickets per batch. We still plot 100 dots, but each is a steadier average."
+    ],
+    "notes": "Changing sample size can change spread and shape. Increasing just the number of repetitions reduces the noise in a simulation of a given sampling distribution."
+  },
+  {
+    "after": "sampling-count-event-calculate",
+    "id": "sampling-binomial-tail",
+    "title": "From a count of buyers to a normal tail",
+    "context": "There are 80 independent visitors, each with a 30% chance of purchase. For fewer than 20 purchases, use the halfway boundary of 19.5.",
+    "line": "The mean count is 24 and the SD is √16.8. The corrected normal tail is about 13.61%.",
+    "lineTex": [
+      "E[K]=80(0.30)=24",
+      "\\operatorname{SD}(K)=\\sqrt{24(0.70)}=\\sqrt{16.8}",
+      "P(K\\le19)\\approx\\Phi\\left(\\frac{19.5-24}{\\sqrt{16.8}}\\right)",
+      "\\approx0.1361"
+    ],
+    "points": [
+      "Use a count SD with a count boundary. The boundary lies about 1.10 SD below the mean.",
+      "The symbol Φ gives the area to the left under the standard normal curve."
+    ],
+    "notes": "Use the unrounded standardized value to compute the area. The exact binomial sum from zero through nineteen is about 0.13522."
+  },
+  {
+    "after": "estimation-step-5-predict",
+    "id": "estimation-why-196",
+    "title": "Where does the multiplier 1.96 come from?",
+    "context": "The budget sample has 81 independent normal orders. The known population SD is $18. The standard error of an average is $2.",
+    "line": "A central 95% leaves 2.5% below and 2.5% above. The upper cutoff has 97.5% below it.",
+    "lineTex": [
+      "(1-0.95)/2=0.025",
+      "z_{0.975}=\\Phi^{-1}(0.975)\\approx1.96",
+      "\\text{Margin}\\approx1.96\\times\\$2=\\$3.92"
+    ],
+    "points": [
+      "Read the subscript as the area to the left of the upper endpoint on the standard normal curve.",
+      "The margin is the distance from the sample mean to either end of the interval."
+    ],
+    "notes": "The normal model and known standard deviation justify the cutoff here. In a two-sided interval the other tail has equal area. Use a t cutoff for the later small normal sample with estimated spread."
+  },
+  {
+    "after": "estimation-step-6-predict",
+    "id": "estimation-hit-and-miss",
+    "figure": true,
+    "title": "Which interval catches the mean?",
+    "context": "In this normal model, we know the true mean is $50. Find the fixed mark.",
+    "notes": "The first average misses the target by $1, which is less than $4.70. The second misses by $6. The two samples were selected to illustrate a hit and a miss, not to estimate the success rate of the method."
+  },
+  {
+    "after": "estimation-step-7-calculate",
+    "id": "estimation-known-or-estimated",
+    "title": "Why can the same SE give a different margin?",
+    "context": "For 16 independent normal repair times the estimated SE is two minutes. Compare this with a hypothetical study in which the population SD was genuinely known to be eight.",
+    "line": "Known SD gives a 3.92-minute margin. Estimating the SD gives a 4.26-minute margin.",
+    "lineTex": [
+      "\\text{Known SD}\\colon\\ 1.96(2)=3.92",
+      "\\text{Sample SD}\\colon\\ 2.131\\ldots(2)\\approx4.26"
+    ],
+    "points": [
+      "Both calculations use two minutes as their scale. Only the second has to estimate that scale from the sample.",
+      "For these repairs the eight minutes came from the sample, so use the larger t margin."
+    ],
+    "notes": "The SD source decides the reference under independent normal sampling. A rule based only on sample size would miss the extra uncertainty here."
+  },
+  {
+    "after": "estimation-step-8-calculate",
+    "id": "estimation-zero-buyers",
+    "title": "Could we see zero purchases if 1% of visitors buy?",
+    "context": "Imagine 200 independent visits, each with a purchase chance of 1%. For zero purchases all 200 must leave without buying.",
+    "line": "Chance of zero purchases = 0.99²⁰⁰ ≈ 13.4%.",
+    "lineTex": [
+      "P(K=0)=(1-0.01)^{200}",
+      "=0.99^{200}\\approx0.134"
+    ],
+    "points": [
+      "Even with a positive purchase chance, a sample of this size can be empty of buyers.",
+      "A zero-width interval would exclude every positive value. Check how the Wilson method handles that boundary."
+    ],
+    "notes": "This calculation revisits Class 3. A sample with no conversions gives evidence about the purchase chance but cannot prove it is zero."
+  },
+  {
+    "after": "estimation-step-9-calculate",
+    "id": "estimation-rounding",
+    "title": "Check the two neighboring whole numbers",
+    "context": "The new order study needs a 95% margin of at most $3. The planning SD is $18. Compare 138 usable observations with 139.",
+    "line": "With 138 the margin is about $3.003. With 139 the margin is about $2.992.",
+    "lineTex": [
+      "\\frac{z_{0.975}(18)}{\\sqrt{138}}\\approx\\$3.003",
+      "\\frac{z_{0.975}(18)}{\\sqrt{139}}\\approx\\$2.992"
+    ],
+    "points": [
+      "Rounding the dollar margin to cents too early makes 138 look sufficient.",
+      "Use the unrounded result to decide. Round up the sample size, because the $3 limit is a maximum."
+    ],
+    "notes": "The desired margin is a design target under an assumed SD and sampling model. The final study might give a different precision if that SD was only a planning value."
+  },
+  {
+    "after": "hypothesis-step-1-predict",
+    "id": "hypothesis-assume-and-compare",
+    "title": "How can a sample challenge a claim?",
+    "context": "A manager is worried that average dispatch time exceeds 24 hours. Imagine a sample average above 24. Even a process meeting the target can have a slow sample.",
+    "line": "Suppose the process is just meeting the target. How often would we see a result this high or higher?",
+    "points": [
+      "Use a model of ordinary sample variation to find out how surprising the observed result would be.",
+      "If such a result would be rare, investigate the claim and check the model. First decide what counts as rare."
+    ],
+    "notes": "The boundary of 24 hours gives the largest upper-tail probability under the usual location model for a null mean at most 24. No data are available here. The question sets up the later minute-scale example."
+  },
+  {
+    "after": "hypothesis-step-2-work",
+    "id": "hypothesis-two-realities",
+    "figure": true,
+    "title": "Two ways to get it wrong",
+    "context": "A manager flags a rise above 50 minutes. Read across one possible reality at a time.",
+    "notes": "The first row holds the benchmark fixed. The second holds a specific higher mean fixed. Type I and Type II probabilities have different denominators, so adding them is meaningless. Changing the alternative changes the second row."
+  },
+  {
+    "after": "hypothesis-statistic-work",
+    "id": "hypothesis-power-calculation",
+    "title": "Where did the 361 missed delays come from?",
+    "context": "We flag a sample average above about 51.645 minutes. With 64 independent normal job times and known SD eight, the SE of the average is one minute.",
+    "line": "When the true mean is 52, the cutoff falls about 0.355 SE below it. The chance of a miss is about 36.1%.",
+    "lineTex": [
+      "\\frac{51.645-52}{1}=-0.355",
+      "P(\\bar X<51.645\\mid\\mu=52)",
+      "\\approx\\Phi(-0.355)\\approx0.361"
+    ],
+    "points": [
+      "A miss is a sample that falls short of the cutoff even though the true mean rose.",
+      "Of every 1,000 such studies, expect about 361 misses and 639 detections. That makes power about 63.9%."
+    ],
+    "notes": "This is a probability under a particular alternative. We use the same rejection cutoff throughout. Compare with the five percent right-tail area when the mean is actually 50."
+  },
+  {
+    "after": "hypothesis-step-3-work",
+    "id": "hypothesis-p-versus-alpha",
+    "title": "Three percentages answer three different questions",
+    "context": "A one-sided test was planned for an increase above 50 minutes. We observed a mean of 52 for 64 independent normal jobs with known SD eight.",
+    "line": "Which number can we compare with the 5% false-alarm limit?",
+    "points": [
+      "5% is the decision rule’s false-alarm allowance at the benchmark, chosen before collection.",
+      "About 2.28% is the p-value for this sample. It falls below 5%, so reject the null under the stated model.",
+      "About 63.9% is the chance of detecting a true rise to 52 if we repeat this design."
+    ],
+    "notes": "Every probability has a condition. Power assumes a specified rise. The p-value assumes the null boundary. Neither is a probability that the null is true."
+  },
+  {
+    "after": "hypothesis-step-5-work",
+    "id": "hypothesis-match-tails",
+    "title": "Compare like with like when the tail changes",
+    "context": "With 16 independent normal jobs, mean 52 and sample SD four, the t score for 50 is two. Suppose the direction was chosen before the data.",
+    "line": "One-sided lower bound ≈ 50.25 minutes. Two-sided lower endpoint ≈ 49.87 minutes.",
+    "lineTex": [
+      "\\text{One side}\\colon\\ 52-1.753(1)\\approx50.25",
+      "\\text{Two sides}\\colon\\ 52-2.131(1)\\approx49.87"
+    ],
+    "points": [
+      "At 5% for a rise, all the error allowance is in one tail. The lower bound clears 50, matching a p-value of about 0.032.",
+      "For any change, the 5% is split. The two-sided interval includes 50, matching a p-value of about 0.064."
+    ],
+    "notes": "Both calculations use fifteen degrees of freedom and an estimated SE of one. For the right-sided hypothesis, invert the test to obtain a lower confidence bound. Never pick the tail after seeing the data."
+  },
+  {
+    "after": "hypothesis-step-8-work",
+    "id": "hypothesis-welch-interval",
+    "title": "Could the observed three-minute advantage reverse?",
+    "context": "Team A averages 28 minutes, team B 31. For independent samples of 24 and 30 with SDs six and nine, Welch’s estimated SE is about 2.049 minutes.",
+    "line": "The 95% interval for A minus B is about [−7.12, 1.12] minutes.",
+    "lineTex": [
+      "\\bar x_A-\\bar x_B=28-31=-3",
+      "-3\\pm t_{0.975,\\,50.51}\\sqrt{4.2}",
+      "\\approx[-7.12,1.12]\\text{ min}"
+    ],
+    "points": [
+      "Welch allows the groups to have different variances. Its approximate 50.51 degrees of freedom give a multiplier near 2.008.",
+      "The interval crosses zero. A could average about seven minutes faster or even about a minute slower."
+    ],
+    "notes": "The Welch degrees of freedom come from the two variance contributions, 1.5 and 2.7. A negative time difference favors A. A two-sided test would give p about 0.149."
+  },
+  {
+    "after": "hypothesis-step-9-work",
+    "id": "hypothesis-paired-variation",
+    "title": "Estimate variation among the eight reductions",
+    "context": "The reductions are 3, 4, 0, 5, 4, 1, 3 and 4 minutes. Their mean is 3. Two gaps are zero. Square and add the other six.",
+    "line": "The squared gaps add to 20. The standard error of the average reduction is about 0.598 minute.",
+    "lineTex": [
+      "1+9+4+1+4+1=20",
+      "s_D^2=\\frac{20}{8-1}",
+      "\\widehat{\\operatorname{SE}}(\\bar D)=\\sqrt{\\frac{20}{7\\times8}}\\approx0.598"
+    ],
+    "points": [
+      "We have eight independent people. Each supplies just one difference, so we have seven degrees of freedom.",
+      "The differences are the observations for this test. That keeps a person’s before and after times together."
+    ],
+    "notes": "Calculate the variance of the eight differences first. Divide that variance by eight and take a square root. Averaging the separate before and after standard deviations would lose the pairing."
+  },
+  {
+    "after": "hypothesis-step-9-work",
+    "id": "hypothesis-paired-result",
+    "title": "Do these data support a change in mean time?",
+    "context": "Suppose the eight reductions are independent and normally distributed. Test a mean reduction of zero against any change. The sample mean is three minutes.",
+    "line": "The paired t score is about 5.02. The two-sided p-value is about 0.00153.",
+    "lineTex": [
+      "t=\\frac{3-0}{\\sqrt{20/(7\\times8)}}\\approx5.02",
+      "P(|T_7|\\ge5.02)\\approx0.00153"
+    ],
+    "points": [
+      "The 95% interval for the mean saving is about 1.59 to 4.41 minutes. Compare that range with the cost of training.",
+      "The reduction could also reflect practice or a quieter week. A before-and-after comparison alone cannot separate those effects."
+    ],
+    "notes": "A nonzero mean change is supported under the model. The design does not isolate the cause. Examine the differences for outliers before relying on a small-sample t reference."
+  },
+  {
+    "after": "hypothesis-step-10-work",
+    "id": "hypothesis-pooled-rate",
+    "title": "Why does the test combine the checkout counts?",
+    "context": "Checkout A converts 84 of 400 visitors and B converts 60 of 400. Under the null both share a common conversion chance, estimated as 144 out of 800.",
+    "line": "The pooled SE is about 0.0272. The 0.06 gap is about 2.21 such units.",
+    "lineTex": [
+      "\\widehat{\\operatorname{SE}}_0=\\sqrt{0.18(0.82)\\left(\\frac1{400}+\\frac1{400}\\right)}",
+      "\\approx0.02717",
+      "z=\\frac{0.21-0.15}{\\widehat{\\operatorname{SE}}_0}\\approx2.21"
+    ],
+    "points": [
+      "A six-percentage-point gap gives a two-sided p-value of about 0.0272 under the equality model.",
+      "For an interval estimating how far apart the rates might be, allow them to differ. The equality assumption belongs to this test."
+    ],
+    "notes": "The two SE contributions add in variance because the visitor groups are independent. Here the p-value and SE happen to have similar digits. Their meanings and units differ."
+  },
+  {
+    "after": "anova-step-3-predict",
+    "id": "anova-spread-picture",
+    "figure": true,
+    "title": "Which processes look different?",
+    "context": "Each process has four orders. Compare the top and bottom dots within each process.",
+    "notes": "Compare the two rows for each process. The lower rows overlap more. The group means have not moved, so the same differences now face more background variation."
+  },
+  {
+    "after": "anova-step-3--scene",
+    "id": "anova-one-order",
+    "title": "Split one order’s gap into two parts",
+    "context": "Process A averages 20 minutes. The whole sample averages 23⅔ minutes. Start at the order’s 18 minutes and compare with each reference.",
+    "line": "18 − 23⅔ = (18 − 20) + (20 − 23⅔) = −2 − 3⅔ minutes.",
+    "lineTex": [
+      "18-23\\tfrac23=-5\\tfrac23",
+      "(18-20)+(20-23\\tfrac23)",
+      "=-2-3\\tfrac23=-5\\tfrac23"
+    ],
+    "points": [
+      "The order is two minutes faster than A’s average. A averages three and two thirds minutes less than the overall mean.",
+      "Add the two negative gaps. Together they give the order’s total gap from the overall mean."
+    ],
+    "notes": "Start with signed times. Squaring the two parts and adding them for just this one order would leave out a cross-product. The following slide explains why the sums still split correctly."
+  },
+  {
+    "after": "anova-step-3--scene",
+    "id": "anova-cross-term",
+    "title": "Why does the split work after squaring and adding?",
+    "context": "Write each total gap as w plus b. The within-process gap w changes from order to order. The group gap b is the same for every order in that process.",
+    "line": "(w+b)² = w² + 2bw + b². For process A, the four w values sum to zero.",
+    "lineTex": [
+      "(w+b)^2=w^2+2bw+b^2",
+      "\\sum_A 2bw=2b\\sum_A w",
+      "=2b(-2+0+2+0)=0"
+    ],
+    "points": [
+      "The extra middle term matters for a single order. Across a whole group, the positive and negative terms cancel.",
+      "The same cancellation happens in every group. What remains is the sum of squared within gaps plus the sum of squared group gaps."
+    ],
+    "notes": "The sum of deviations from a group’s own mean is zero. That cancellation is an algebraic identity. Distributional assumptions enter later for the F reference."
+  },
+  {
+    "after": "anova-between-ss",
+    "id": "anova-between-numbers",
+    "title": "Check all three contributions in minutes squared",
+    "context": "Each group contains four orders. The means 20, 24 and 27 are respectively −11/3, 1/3 and 10/3 minutes from the grand mean of 23⅔.",
+    "line": "Between-group sum of squares = 4(121 + 1 + 100)/9 = 98⅔ minutes².",
+    "lineTex": [
+      "4\\left[\\left(-\\frac{11}3\\right)^2+\\left(\\frac13\\right)^2+\\left(\\frac{10}3\\right)^2\\right]",
+      "=4\\left(\\frac{121+1+100}{9}\\right)=98\\tfrac23"
+    ],
+    "points": [
+      "Group B contributes little because its mean is close to the grand mean.",
+      "The factor four belongs to all three terms here. With unequal counts, weight each squared gap by that group’s own count."
+    ],
+    "notes": "Keep the exact grand mean until the end. Rounding 23 and two thirds too early changes the group gaps and can interfere with a check of the decomposition."
+  },
+  {
+    "after": "anova-pair-uncertainty",
+    "id": "anova-pair-margin",
+    "title": "Where does the adjusted 3.387-minute margin come from?",
+    "context": "The family contains three two-sided comparisons, with total error allowance 5%. The SE of B minus A is about 1.155 minutes with nine error degrees of freedom.",
+    "line": "Use the upper t quantile with 0.05/6 in its tail. The adjusted margin is about 3.387 minutes.",
+    "lineTex": [
+      "t_{1-0.05/6,\\,9}\\approx2.9333",
+      "2.9333\\ldots\\sqrt{4/3}\\approx3.387\\text{ min}"
+    ],
+    "points": [
+      "Share the error allowance among three pairs, then divide each share between two tails.",
+      "The interval for the four-minute gap runs from about 0.613 to 7.387 minutes. It still includes savings below one minute."
+    ],
+    "notes": "This is a Bonferroni simultaneous confidence interval. It is wider than a single unadjusted interval. Statistical separation from zero alone cannot decide whether an operational target is met."
+  },
+  {
+    "after": "anova-step-12--core",
+    "id": "anova-cell-versus-contrast",
+    "title": "How can a $2 adjustment become an $8 interaction?",
+    "context": "For balanced data, compare each cell mean with its additive prediction. The four adjustments are +$2 and −$2 on weekdays, then −$2 and +$2 on weekends, in Plain, Bundle order.",
+    "line": "Bundle minus Plain shifts by −$4 on weekdays and +$4 on weekends. The difference of those shifts is $8.",
+    "lineTex": [
+      "\\text{Weekday}\\colon -\\$2-(+\\$2)=-\\$4",
+      "\\text{Weekend}\\colon +\\$2-(-\\$2)=+\\$4",
+      "\\$4-(-\\$4)=\\$8"
+    ],
+    "points": [
+      "A single cell’s adjustment tells us how far it lies from its additive prediction.",
+      "The change in the Bundle advantage uses all four cells. In this balanced example it is four times the weekend Bundle adjustment."
+    ],
+    "notes": "The four additive predictions are $18, $26, $28 and $36 for weekday Plain, weekday Bundle, weekend Plain and weekend Bundle. The observed means are $20, $24, $26 and $38."
+  },
+  {
+    "after": "regression-step-3-predict",
+    "id": "regression-signed-misses",
+    "figure": true,
+    "title": "When did the line predict too few orders?",
+    "context": "Each dot is a week’s actual demand. The vertical axis counts orders.",
+    "notes": "Keep spend fixed horizontally. At $300, demand exceeded the fitted value, so the residual is positive. At $400 the line overpredicted, giving a negative residual. The original model uses tens of orders."
+  },
+  {
+    "after": "regression-step-3-work",
+    "id": "regression-example-residual",
+    "title": "Follow one residual from the model back to orders",
+    "context": "Week three spent $300 and recorded 160 orders. Enter x as 3 hundreds of dollars and y as 16 tens of orders. Keep full precision in the fitted value.",
+    "line": "The fitted value is about 14.607 tens. The residual is about 1.393 tens, or 13.93 orders.",
+    "lineTex": [
+      "\\hat y_3=\\frac{247}{28}+\\frac{27}{14}(3)\\approx14.607",
+      "e_3=16-\\hat y_3\\approx1.393",
+      "10e_3\\approx13.93\\text{ orders}"
+    ],
+    "points": [
+      "The positive sign means the line predicted too few orders. This week needed roughly 14 more than the fitted amount.",
+      "Square the residual in tens to match the units of the model’s total squared error."
+    ],
+    "notes": "The exact fitted value is 409/28 and the exact residual is 39/28. The contribution to SSE is about 1.9401 in squared tens of orders. The units matter when interpreting the cost."
+  },
+  {
+    "after": "regression-centered-sums-scene",
+    "id": "regression-first-row",
+    "title": "Calculate one row of the centered sums",
+    "context": "For week one, spend is $100 and sales are 110 orders. Use x = 1 and y = 11. The sample averages are 4.5 hundreds of dollars and 17.5 tens of orders.",
+    "line": "The gaps are −3.5 and −6.5. They contribute 12.25 to Sxx and 22.75 to Sxy.",
+    "lineTex": [
+      "1-4.5=-3.5",
+      "11-17.5=-6.5",
+      "(-3.5)^2=12.25",
+      "(-3.5)(-6.5)=22.75"
+    ],
+    "points": [
+      "The squared spend gap measures how far this week lies from average advertising.",
+      "Both gaps are negative, so their product is positive. As in Class 1, repeat with each pair still together."
+    ],
+    "notes": "Calculate another pair, x = 2 and y = 12, to get 6.25 and 13.75. Adding over all eight weeks yields 42 and 81."
+  },
+  {
+    "after": "regression-step-10-work",
+    "id": "regression-freeze-forecast",
+    "title": "Make two forecasts before seeing week nine",
+    "context": "A hypothetical ninth week will spend $600. Use only the previous eight market-weeks. Freeze both the fitted line and the old mean of 175 orders.",
+    "line": "At x = 6 the line forecasts about 203.93 orders. The mean-only rule forecasts 175.",
+    "lineTex": [
+      "\\hat y(6)=\\frac{247}{28}+\\frac{27}{14}(6)",
+      "\\approx20.393\\text{ tens}",
+      "10\\hat y(6)\\approx203.93\\text{ orders}"
+    ],
+    "points": [
+      "The line uses the planned advertising. The baseline uses the same 175 orders at every spend.",
+      "Decide now to compare absolute errors, so a miss of ten counts the same in either direction."
+    ],
+    "notes": "Do not refit either rule using the new week. Eight training weeks remain eight. Compare errors in individual orders, retaining the fractional forecast until the end."
+  },
+  {
+    "after": "regression-step-10-work",
+    "id": "regression-score-forecast",
+    "title": "The new week records 180 orders. Which forecast was closer?",
+    "context": "This is the hypothetical $600 week. The frozen line forecast about 203.93 orders. The frozen mean forecast 175. Use actual minus forecast for the signed error.",
+    "line": "The line overshoots by about 23.93 orders. The old mean falls short by five.",
+    "lineTex": [
+      "\\text{Line}\\colon 180-203.93\\approx-23.93",
+      "\\text{Mean}\\colon 180-175=+5"
+    ],
+    "points": [
+      "Take the size of each miss. Five is smaller than 23.93, so the mean-only rule wins this week.",
+      "The line explained 96.43% of past variation. That percentage describes fit to the eight training weeks."
+    ],
+    "notes": "This is a forecast error on a held-out outcome. A residual uses an observation that helped fit the line. The old average wins the absolute-error comparison for this one new week."
+  },
+  {
+    "after": "regression-step-10-work",
+    "id": "regression-check-more-weeks",
+    "title": "Is one week enough to choose a forecasting rule?",
+    "context": "The mean-only forecast missed by five orders in one hypothetical week. The fitted line missed by about 24. Either rule can have a lucky week.",
+    "line": "Keep both rules under review across many comparable future weeks.",
+    "points": [
+      "Record each forecast before seeing orders. Compare average absolute errors on the same weeks and inspect unusually large misses.",
+      "If shortages cost more than excess stock, agree on those costs first. Score each rule by the losses the business would face."
+    ],
+    "notes": "Plan how forecasts will be updated without using future outcomes. A method cannot be selected on the evaluation weeks and then described as independently confirmed by those very same weeks."
+  },
+  {
+    "after": "regression-step-12-predict",
+    "id": "regression-mean-margin",
+    "title": "Work out uncertainty at the center of the spend data",
+    "context": "At $450 of ads, x equals its mean of 4.5. The line fits 17.5 tens of orders. Eight weeks leave six error degrees of freedom. Residual variance is 27/28.",
+    "line": "At the center, SE of the fitted mean ≈ 0.347 tens of orders. The 95% margin is about 8.50 orders.",
+    "lineTex": [
+      "\\operatorname{SE}(\\hat y)=\\sqrt{\\frac{27}{28}\\cdot\\frac18}\\approx0.347",
+      "t_{0.975,6}\\times\\operatorname{SE}(\\hat y)\\approx0.8495",
+      "0.8495\\times10\\approx8.50\\text{ orders}"
+    ],
+    "points": [
+      "At the average spend, the extra uncertainty from moving along the slope is zero.",
+      "This margin concerns average demand at $450 under the linear model. A single new week can vary more."
+    ],
+    "notes": "The extra variance term is the squared distance from average x divided by Sxx, which vanishes at the center. Use independent normal errors of common variance and an appropriate linear mean for this exact interval."
+  },
+  {
+    "after": "regression-step-13-predict",
+    "id": "regression-new-week-margin",
+    "title": "Why is one week harder to predict?",
+    "context": "At $450 in ads the line predicts 175 orders. Here the fitted mean has one eighth of the residual variance.",
+    "line": "The prediction SE is about 1.042 tens of orders. The 95% margin is about 25.49 orders.",
+    "lineTex": [
+      "\\operatorname{SE}_{\\text{pred}}=\\sqrt{\\frac{27}{28}\\left(1+\\frac18\\right)}",
+      "\\approx1.042\\text{ tens}",
+      "10\\,t_{0.975,6}\\operatorname{SE}_{\\text{pred}}\\approx25.49\\text{ orders}"
+    ],
+    "points": [
+      "The extra 1 adds the variance of one new week’s error, independent of our fit under the model.",
+      "Nine times the variance means three times the standard error and three times the margin."
+    ],
+    "notes": "This factor of three is specific to this eight-week example at the average spend. It is not a universal rule. Use unrounded values to get the interval endpoints."
+  },
+  {
+    "after": "regression-step-15-work",
+    "id": "regression-causal-check",
+    "title": "Would an extra $100 pay for itself?",
+    "context": "The line associates an extra $100 with about 19.29 additional fitted orders. Suppose the contribution after variable costs is $6 per extra order.",
+    "line": "Breaking even takes at least 17 additional orders caused by the advertising.",
+    "lineTex": [
+      "\\$100/\\$6\\approx16.67",
+      "16\\times\\$6=\\$96",
+      "17\\times\\$6=\\$102"
+    ],
+    "points": [
+      "Busy weeks may lead the retailer to advertise more. The observed association cannot establish how many orders an ad actually caused.",
+      "Test the extra spend on comparable markets assigned at random, check for spillovers and compare incremental contribution with cost."
+    ],
+    "notes": "This is a separate hypothetical margin. The 17-order requirement is a break-even calculation for whole orders with no other cost changes. The fitted slope does not tell us whether that requirement is met."
+  }
+]

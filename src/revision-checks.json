@@ -1,0 +1,474 @@
+[
+  [
+    {
+      "part": "case-median",
+      "prompt": "Orders cost $10, $11, $12, $13 and $154. Which value describes the middle order?",
+      "answer": 1,
+      "options": [
+        [
+          "$40",
+          "Dividing the $200 total by five gives the mean. To find the middle order, cross off one value from each end of the sorted list."
+        ],
+        [
+          "$12",
+          "The third of five orders is in the middle. The $154 order pulls the mean up to $40 but stays at one end of the list."
+        ],
+        [
+          "$13",
+          "That leaves three values below the one you picked and one above. Look for two on each side."
+        ]
+      ]
+    },
+    {
+      "part": "case-tables",
+      "prompt": "Of 80 online orders, 12 were late. There were 200 orders in all. What share of online orders was late?",
+      "answer": 0,
+      "options": [
+        [
+          "15%",
+          "The words “of online orders” set the group. Twelve out of 80 is 15%, so 15 in every 100 online orders were late at this rate."
+        ],
+        [
+          "6%",
+          "That is the share of all 200 orders that were both online and late. Which orders belong in the denominator of this question?"
+        ],
+        [
+          "40%",
+          "Eighty out of 200 tells you how common online orders were. Start with those 80 and count the late ones."
+        ]
+      ]
+    },
+    {
+      "part": "case-part-3",
+      "prompt": "A supplier promises delivery within six days. Five deliveries took 2, 5, 6, 7 and 10 days. Which number directly answers how often the supplier missed the promise?",
+      "answer": 2,
+      "options": [
+        [
+          "The average of 6 days",
+          "An average of six can hide both early and late deliveries. Mark each day that is strictly above six."
+        ],
+        [
+          "Three out of five",
+          "Day six still meets a promise of “within six days”. Check which deliveries crossed that boundary."
+        ],
+        [
+          "Two out of five",
+          "Only the 7-day and 10-day deliveries missed the promise. That is 40% of these five deliveries. You need more evidence to predict the next batch."
+        ]
+      ]
+    }
+  ],
+  [
+    {
+      "part": "prob-step-3",
+      "prompt": "A filter flagged 30 of 100 invoices. Six flagged invoices were wrong. Given a flag, what is the chance of an error in these records?",
+      "answer": 2,
+      "options": [
+        [
+          "6%",
+          "You counted flagged errors among all 100 invoices. Once you know an invoice was flagged, which invoices are still possible?"
+        ],
+        [
+          "30%",
+          "This tells you how often the filter raises a flag. Now look inside the flagged group for errors."
+        ],
+        [
+          "20%",
+          "Among 30 flags, 6 are errors. That is one in five flagged invoices. A random draw from all 100 invoices would answer a different question."
+        ]
+      ]
+    },
+    {
+      "part": "prob-step-2",
+      "prompt": "Two independent deliveries each have a 90% chance of arriving on time. What is the chance at least one is late?",
+      "answer": 0,
+      "options": [
+        [
+          "19%",
+          "The only way to avoid a late delivery is for both to be on time. Multiplying 90% by 90% gives 81%. The remaining 19% includes one or two late arrivals."
+        ],
+        [
+          "20%",
+          "Adding the two 10% chances counts the case where both are late twice. Find the chance of that overlap under independence."
+        ],
+        [
+          "1%",
+          "This is the chance both are late. “At least one” also includes each way that exactly one is late."
+        ]
+      ]
+    },
+    {
+      "part": "prob-step-6",
+      "prompt": "The same fraud alert appears twice because the system copied it to a second screen. Given the first alert, what should the copy do to your risk estimate?",
+      "answer": 1,
+      "options": [
+        [
+          "Increase it again",
+          "Two messages can carry one piece of evidence. Could the second screen have shown anything else after the first alert?"
+        ],
+        [
+          "Leave it unchanged",
+          "The copy is certain after the first alert for both fraudulent and legitimate orders. It adds no information to distinguish them."
+        ],
+        [
+          "Undo the first update",
+          "The first alert is still genuine information. Only the duplicate is redundant."
+        ]
+      ]
+    }
+  ],
+  [
+    {
+      "part": "rv-step-3",
+      "prompt": "A warranty pays $100 with probability 0.08 and $0 otherwise. What is the expected payout per warranty?",
+      "answer": 1,
+      "options": [
+        [
+          "$0",
+          "Zero is the most likely payout. Think about a large group of warranties. Some claims will still cost $100."
+        ],
+        [
+          "$8",
+          "For every 100 warranties, expect about eight payouts of $100, or $800 in total. Spread that budget over 100 warranties to get $8 each."
+        ],
+        [
+          "$92",
+          "The 92% chance belongs to paying nothing. Pair the $100 payout with the probability of a claim."
+        ]
+      ]
+    },
+    {
+      "part": "rv-cdf",
+      "prompt": "The chance of at most two calls is 70%. What is the chance of three or more?",
+      "answer": 0,
+      "options": [
+        [
+          "30%",
+          "At most two covers 0, 1 and 2 calls. Every remaining possibility is a whole count of at least three."
+        ],
+        [
+          "70%",
+          "That percentage covers the lower counts. Picture all possible call counts on a line and look at what is left after two."
+        ],
+        [
+          "Cannot tell",
+          "You would need more information to find exactly three calls. For three or more, check if there is any whole count between two and three."
+        ]
+      ]
+    },
+    {
+      "part": "rv-step-6",
+      "prompt": "A waiting time is uniform from 2 to 8 minutes and is measured without rounding. What is the chance of waiting exactly 5 minutes?",
+      "answer": 2,
+      "options": [
+        [
+          "One sixth",
+          "One sixth is the probability for an interval one minute wide, such as 5 to 6. How wide is a single point?"
+        ],
+        [
+          "One half",
+          "Half the area lies below five minutes. The question asks for the area at five alone."
+        ],
+        [
+          "Zero",
+          "A point has zero width under a continuous density. The interval from 4.5 to 5.5 has positive width, so a rounded display of “5 minutes” could have positive probability."
+        ]
+      ]
+    }
+  ],
+  [
+    {
+      "part": "sampling-step-3",
+      "prompt": "Independent orders have the same spread as before. If the sample grows from 25 to 100, what happens to the standard error of the mean?",
+      "answer": 2,
+      "options": [
+        [
+          "It falls to a quarter",
+          "The variance of the mean falls to a quarter. To get the standard error, take the square root of that change."
+        ],
+        [
+          "It stays the same",
+          "Individual orders keep the same spread. Imagine averaging many orders together. How much should those averages move around?"
+        ],
+        [
+          "It halves",
+          "The square root of the sample size grows from 5 to 10. Dividing the same population standard deviation by twice as much halves the standard error."
+        ]
+      ]
+    },
+    {
+      "part": "sampling-step-1",
+      "prompt": "A shop randomly samples only loyalty members to estimate spending by all customers. What can a larger independent sample of members reduce?",
+      "answer": 1,
+      "options": [
+        [
+          "The exclusion of nonmembers",
+          "Even a census of every member would leave nonmembers out. Who has a chance of appearing in the sample?"
+        ],
+        [
+          "Random error in the member average",
+          "A larger sample pins down the member average more precisely. Nonmembers are still missing, so the result can remain biased for the whole shop."
+        ],
+        [
+          "Both problems",
+          "A bigger sample changes how precisely you describe members. It leaves the list of eligible customers unchanged."
+        ]
+      ]
+    },
+    {
+      "part": "sampling-step-2",
+      "prompt": "A simulation takes 500 samples of 20 orders each. It plots one dot for the mean of each sample. What does a dot at $48 mean?",
+      "answer": 0,
+      "options": [
+        [
+          "One sample of 20 averaged $48",
+          "Each sample contributes one average. There are 500 averages on the plot, even though the simulation generated 10,000 individual orders."
+        ],
+        [
+          "One order cost $48",
+          "No individual order needs to equal the average. Check what the simulation records after it draws 20 orders."
+        ],
+        [
+          "All customers average $48",
+          "The population mean is a single target. A dot moves when a different sample is drawn."
+        ]
+      ]
+    }
+  ],
+  [
+    {
+      "part": "estimation-step-6",
+      "prompt": "What does 95% confidence describe when the method’s conditions hold?",
+      "answer": 0,
+      "options": [
+        [
+          "Long-run coverage of intervals",
+          "If we repeatedly sample and rebuild the interval, about 95% of the intervals will contain the fixed population target."
+        ],
+        [
+          "The share of purchases inside this interval",
+          "A confidence interval for a mean concerns one population average. Individual purchases can be far away even when the mean is estimated precisely."
+        ],
+        [
+          "The chance the next purchase falls inside",
+          "A new purchase also varies around the population mean. Think about which value the confidence interval was designed to cover."
+        ]
+      ]
+    },
+    {
+      "part": "estimation-step-5",
+      "prompt": "A 95% confidence interval for mean spend runs from $68 to $76. Does the entire interval support a mean above $70?",
+      "answer": 2,
+      "options": [
+        [
+          "Yes, its midpoint is $72",
+          "The estimate clears $70. To judge the entire interval, look at its least favourable end."
+        ],
+        [
+          "Yes, its upper end is $76",
+          "The upper end is an optimistic value. Check whether a smaller value in the same interval could fall below the target."
+        ],
+        [
+          "No, it includes values below $70",
+          "Values such as $68 and $69 are still in the interval. A decision that depends on clearing $70 should acknowledge this risk."
+        ]
+      ]
+    },
+    {
+      "part": "estimation-step-9",
+      "prompt": "A team plans a mean estimate with known population spread. It wants half the margin of error at the same confidence level. How should it change the number of independent observations?",
+      "answer": 1,
+      "options": [
+        [
+          "Double it",
+          "The margin shrinks with the square root of the sample size. Doubling the sample leaves roughly 71% of the original margin."
+        ],
+        [
+          "Use four times as many",
+          "To halve the margin, double the square root in the denominator. A sample of 100 would need to grow to 400 under the same design."
+        ],
+        [
+          "Use half as many",
+          "Fewer observations give a noisier mean. With confidence and population spread fixed, which direction would narrow the interval?"
+        ]
+      ]
+    }
+  ],
+  [
+    {
+      "part": "hypothesis-step-3",
+      "prompt": "A right-tailed test gives a p-value of 0.03. What has probability 3% under the specified null model?",
+      "answer": 1,
+      "options": [
+        [
+          "The null hypothesis being true",
+          "The calculation starts by assuming the null model. What could vary if we collected another sample under that model?"
+        ],
+        [
+          "A test statistic at least as large as the observed one",
+          "The right tail includes results as high as the one observed and higher. It is a probability about possible data under the null model."
+        ],
+        [
+          "The next order being late",
+          "A single order is a different outcome. Here the calculation concerns the statistic from a full sample."
+        ]
+      ]
+    },
+    {
+      "part": "hypothesis-step-9",
+      "prompt": "The same 24 staff complete a task before and after training. What should a paired test analyse?",
+      "answer": 0,
+      "options": [
+        [
+          "24 within-person differences",
+          "Each person supplies one change. Comparing each staff member with their own earlier time keeps the pairing intact."
+        ],
+        [
+          "48 independent times",
+          "There are 48 readings, but two times for the same person can be related. How many separate people contributed data?"
+        ],
+        [
+          "Two unrelated teams",
+          "Both sets of times came from the same people. Preserve which entry belongs to whom before comparing the times."
+        ]
+      ]
+    },
+    {
+      "part": "hypothesis-step-2",
+      "prompt": "You test whether average waits exceed 10 minutes. In a simulation the true mean is 12 minutes, but the test fails to reject the null of at most 10. What happened?",
+      "answer": 2,
+      "options": [
+        [
+          "A Type I error, or false alarm",
+          "A false alarm would flag a breach when the true mean meets the target. Here the true wait already exceeds ten minutes."
+        ],
+        [
+          "Proof that the target is met",
+          "A sample can miss a real breach. Failing to reject the null leaves uncertainty about the actual mean."
+        ],
+        [
+          "A Type II error, or missed breach",
+          "The null is false in this simulation and the test missed the rise. In a real study the true mean is usually unknown, so a nonsignificant result alone cannot identify an error."
+        ]
+      ]
+    }
+  ],
+  [
+    {
+      "part": "anova-step-6",
+      "prompt": "A valid one-way ANOVA rejects equal means for three stores. Which statement does the overall test support?",
+      "answer": 2,
+      "options": [
+        [
+          "All pairs differ",
+          "Imagine two stores with equal means and one different store. The claim that all three means are equal would still fail."
+        ],
+        [
+          "The largest store is best",
+          "The test compares group means. It gives no ranking of stores or evidence that a gap justifies a business change."
+        ],
+        [
+          "At least one mean differs",
+          "The test gives evidence against a common mean. To identify specific differences, use suitable follow-up comparisons."
+        ]
+      ]
+    },
+    {
+      "part": "anova-step-12",
+      "prompt": "The estimated sales gain from a layout is 8 on weekends and 2 on weekdays. How much larger is the estimated gain on weekends?",
+      "answer": 1,
+      "options": [
+        [
+          "10 sales",
+          "Adding the two gains gives a total. Look for the gap between the two gains instead."
+        ],
+        [
+          "6 sales",
+          "Subtract the weekday gain of 2 from the weekend gain of 8. The 6-sale difference in gains estimates the interaction."
+        ],
+        [
+          "4 sales",
+          "Dividing eight by two gives a ratio of four. The question asks for a difference expressed in sales."
+        ]
+      ]
+    },
+    {
+      "part": "anova-step-4",
+      "prompt": "Keep the different group means and group sizes fixed. If the within-group mean square doubles, what happens to the one-way ANOVA F statistic?",
+      "answer": 0,
+      "options": [
+        [
+          "It halves",
+          "The between-group mean square stays fixed. Twice the noise in the denominator halves F, so the same gaps between group means look less unusual."
+        ],
+        [
+          "It stays the same",
+          "The gaps between means stay the same. The reference for judging those gaps has changed. Which mean square sits below the fraction bar?"
+        ],
+        [
+          "It doubles",
+          "The within-group mean square measures noise. A larger amount of noise makes the same gaps harder to distinguish."
+        ]
+      ]
+    }
+  ],
+  [
+    {
+      "part": "regression-step-3",
+      "prompt": "For a week with 180 orders, the fitted value is 204. What is the residual?",
+      "answer": 0,
+      "options": [
+        [
+          "−24 orders",
+          "The residual is observed minus fitted. Demand fell 24 orders below the line, so the residual is negative."
+        ],
+        [
+          "24 orders",
+          "That is the size of the miss. A signed residual also tells you whether the observed point lies above or below the line."
+        ],
+        [
+          "180 orders",
+          "That is the observed total. A residual is the signed gap from the fitted value for the same week."
+        ]
+      ]
+    },
+    {
+      "part": "regression-step-13",
+      "prompt": "A model uses daily data. You need a range for next Monday’s individual sales at a given ad spend. Which interval fits?",
+      "answer": 2,
+      "options": [
+        [
+          "Confidence interval for mean sales",
+          "Averages over many comparable days vary less than one day. A single new day can depart from its expected value."
+        ],
+        [
+          "Confidence interval for the slope",
+          "The slope measures how fitted sales change as spending changes. Here the spend is fixed and you need a range for sales."
+        ],
+        [
+          "Prediction interval for one day",
+          "Assuming the model applies to Monday, the interval accounts for uncertainty in the fitted mean and the extra variation of one new day."
+        ]
+      ]
+    },
+    {
+      "part": "regression-step-10",
+      "prompt": "A line fits past sales closely. In one new week a simple average misses by 5 orders and the line misses by 24. What should the team do before adopting a forecasting rule?",
+      "answer": 1,
+      "options": [
+        [
+          "Choose the line because it fits the past",
+          "Fitting can reward patterns specific to the training weeks. How did the line perform on the week it had never seen?"
+        ],
+        [
+          "Compare both on more unseen weeks",
+          "The average won this week. Compare the same error measure on several later weeks, making each forecast before seeing its outcome."
+        ],
+        [
+          "Choose the average permanently",
+          "A single new week can favour one method by chance. Check whether that smaller error persists in other comparable weeks."
+        ]
+      ]
+    }
+  ]
+]
