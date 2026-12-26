@@ -10,7 +10,7 @@ const firstReading = require('../src/first-reading.json');
 // Verbal questions and common abbreviations should land on the same reading
 // step. Keep them on the first teaching slide, away from the bookends.
 const termsByPart = {
-  'case-part-1':'start begin first class descriptive statistics observations rows missing missingness duplicates',
+  'case-part-1':'start begin first class descriptive statistics observations rows missing missingness duplicates data cleaning',
   'case-tables':'contingency table frequency percentage relative frequency',
   'case-part-2':'arithmetic mean average x bar',
   'case-median':'mean vs median outlier middle typical skewed prices',
@@ -24,7 +24,7 @@ const termsByPart = {
   'prob-step-6':'conditional independence duplicate evidence',
   'rv-step-1':'random variable outcome support',
   'rv-step-2':'probability mass function distribution pmf',
-  'rv-cdf':'cumulative distribution function cdf at most',
+  'rv-cdf':'cumulative distribution function cdf at most percentile rank',
   'rv-step-3':'expected value mean expectation weighted average',
   'rv-step-5':'binomial hypergeometric distribution without replacement',
   'rv-arrivals':'poisson distribution arrivals count',
@@ -32,10 +32,11 @@ const termsByPart = {
   'rv-waits':'exponential distribution waiting time',
   'rv-step-7':'normal distribution bell curve z score',
   'rv-quantiles':'normal quantile percentile inverse cutoff',
-  'sampling-step-2':'population sample sampling distribution of the mean',
-  'sampling-step-3':'standard deviation vs standard error of the mean sem',
+  'sampling-step-2':'population sample sampling distribution of the mean x bar mu',
+  'sampling-step-3':'standard deviation vs standard error of the mean sem variance of sample mean',
   'sampling-step-4':'law of large numbers lln',
   'sampling-step-5':'central limit theorem clt',
+  'sampling-step-7':'sample proportion p hat proportion count buyers',
   'sampling-count-event':'continuity correction normal approximation binomial',
   'sampling-student':'student t distribution t table degrees of freedom',
   'sampling-step-9':'independence cluster selection bias sampling design',
@@ -52,6 +53,7 @@ const termsByPart = {
   'hypothesis-step-3':'p-value meaning probability significance null hypothesis testing',
   'hypothesis-step-5':'one sided two sided test confidence interval significance',
   'hypothesis-student':'one sample t test student t test',
+  'hypothesis-pooled':'pooled variance equal variances shared standard deviation',
   'hypothesis-step-8':'welch t test two sample independent groups unequal variance',
   'hypothesis-step-9':'paired sample t test matched pairs before after',
   'hypothesis-step-10':'two proportions test conversion rate ab test',
@@ -72,15 +74,15 @@ const termsByPart = {
 // lesson also has the word in its title. The first phrase doubles as a clear
 // link label. The other phrases identify equivalent requests.
 const startHere = {
-  'case-part-1': 'Reading a data set|descriptive statistics|data|missing data',
-  'case-tables': 'Frequency and percentage tables|frequency|percentage|frequency table',
+  'case-part-1': 'Reading a data set|descriptive statistics|data|missing data|data type|types of data|cleaning data|data cleaning|categorical data|numerical data|type of variable',
+  'case-tables': 'Frequency and percentage tables|frequency|percentage|frequency table|percent|percentages',
   'case-charts': 'Choosing a graph|charts|histogram|bar chart',
   'case-part-2': 'Arithmetic mean|mean|average|x bar',
-  'case-median': 'Median and the effect of outliers|median|mean vs median|outlier',
+  'case-median': 'Median and the effect of outliers|median|mean vs median|median vs mean|median or mean|mean or median|outlier',
   'case-mode': 'Mode|most common',
-  'case-part-4': 'Quartiles and boxplots|quartile|quartiles|iqr|interquartile range|box plot',
-  'case-part-3': 'Variance|sample variance|spread',
-  'case-sd-cv': 'Standard deviation|sigma|sample standard deviation|coefficient of variation|cv',
+  'case-part-4': 'Quartiles and boxplots|quartile|quartiles|iqr|interquartile range|box plot|box and whisker plot|boxplot|Q1|Q3',
+  'case-part-3': 'Variance|sample variance|population variance|spread',
+  'case-sd-cv': 'Standard deviation|sigma|sample standard deviation|coefficient of variation|cv|standard deviation vs variance|variance vs standard deviation|variance and standard deviation',
   'case-covariance':'Covariance',
   'case-part-5': 'Correlation|correlation coefficient|pearson correlation',
   'prob-step-1': 'Probability, events and outcomes|probability|event|sample space',
@@ -96,32 +98,53 @@ const startHere = {
   'rv-step-5': 'Binomial and hypergeometric models|binomial|binomial distribution|hypergeometric',
   'rv-step-7': 'Normal distribution|normal|normal curve|z score|standard normal',
   'rv-quantiles': 'Percentiles and cutoffs|percentile|quantile|normal quantile',
-  'sampling-step-1':'Population and sample|population|sample|sample vs population|population vs sample',
-  'sampling-step-2':'Sampling distribution|sample mean|sampling distribution of the mean',
+  'sampling-step-1':'Population and sample|population|sample|sample vs population|population vs sample|sample or population|population or sample',
+  'sampling-step-2':'Sampling distribution|sample mean|sampling distribution of the mean|x bar vs mu|x bar and mu',
   'sampling-step-3':'Standard error|standard error of the mean|standard error vs standard deviation|standard deviation vs standard error',
   'sampling-step-5':'Central limit theorem|clt',
+  'sampling-step-7':'Sample proportions|sample proportion|p hat',
+  'sampling-step-9':'Sampling design|nonresponse bias|non response bias|selection bias|cluster sampling',
   'sampling-student':'Student’s t distribution|t distribution|degrees of freedom',
   'estimation-step-1':'Estimation|parameter|estimator|estimate',
+  'estimation-step-3':'Why sample variance uses n − 1|why n-1|why divide by n-1|n minus one',
   'estimation-step-5':'Building a confidence interval|margin of error|confidence level',
   'estimation-step-6':'What a confidence interval means|confidence interval|95 percent confidence interval|coverage',
   'estimation-step-8':'Confidence interval for a proportion|proportion confidence interval|rate interval',
   'estimation-step-9':'Choosing a sample size|sample size',
   'hypothesis-step-1':'Hypothesis testing|hypothesis|hypothesis test|null hypothesis|alternative hypothesis|test hypothesis',
-  'hypothesis-step-2':'Type I and Type II errors|type 1 error|type 2 error|alpha|beta',
-  'hypothesis-step-3':'Interpreting a p-value|p-value|significance|statistical significance',
-  'hypothesis-student':'One-sample t test|t test',
+  'hypothesis-step-2':'Type I and Type II errors|type 1 error|type 2 error|alpha|beta|significance level|false negative|false positive vs false negative|false negative vs false positive',
+  'hypothesis-step-3':'Interpreting a p-value|p-value|significance|statistical significance|reject null hypothesis|p vs alpha|p value vs alpha|p value vs significance level|significance level vs p value|alpha vs p value|one sided p value|two sided p value',
+  'hypothesis-student':'One-sample t test|t test|z vs t|t vs z|t or z|z or t|z test vs t test|t test vs z test',
+  'hypothesis-power':'Power and sample size|statistical power|power of a test|power|test power|power calculation',
+  'hypothesis-statistic':'Critical values and cutoffs|critical value|critical region|rejection region|test statistic',
+  'hypothesis-pooled':'Equal variances and pooling|equal variance|pooled variance|pooled t test',
+  'hypothesis-step-4':'One-sample z test|z test|test of a mean with known standard deviation',
+  'hypothesis-step-6':'Testing one proportion|test for a proportion|one proportion z test|one sample proportion test',
+  'hypothesis-step-8':'Welch’s two-sample t test|Welch t test|independent samples t test|two sample t test',
+  'hypothesis-step-10':'Comparing two proportions|ab test|two proportion z test|two sample proportion test|ab testing',
   'hypothesis-step-7':'Paired or independent samples|paired vs independent',
   'hypothesis-step-9':'Paired t test|paired test|matched pairs',
   'anova-step-1':'Comparing means with ANOVA|anova|one way anova|analysis of variance',
   'anova-step-4':'The F statistic|f statistic|f test',
   'anova-step-12':'Two-way ANOVA and interaction|interaction|two way anova',
-  'regression-step-1':'Regression and scatterplots|regression|scatterplot|scatter plot',
+  'anova-step-13':'Checking ANOVA assumptions|anova assumptions|randomization|independent replications',
+  'regression-step-1':'Regression and scatterplots|regression|scatterplot|scatter plot|scatter diagram|scattergraph|linear trend',
   'regression-step-2':'Slope and intercept|slope|intercept',
-  'regression-step-4':'Fitting a regression line|linear regression|regression line|least squares',
+  'regression-step-4':'Fitting a regression line|linear regression|regression line|simple linear regression|least squares|regression coefficient',
+  'regression-step-6':'Regression assumptions|linear regression assumptions|normality of regression errors|normality',
   'regression-step-7':'Residuals|residual|residual plot',
-  'regression-step-10':'R² and checking a forecast|r2|forecast|regression forecast|forecast error',
-  'regression-step-13':'Prediction interval|prediction|one new week',
+  'regression-step-10':'R² and checking a forecast|r2|regression forecast',
+  'regression-step-13':'Prediction interval|prediction|one new week|prediction vs confidence interval|confidence vs prediction interval|confidence interval vs prediction interval|prediction interval vs confidence interval|ci vs pi|pi vs ci',
   'regression-step-14':'Causation and extrapolation|extrapolation|causation|correlation vs causation'
+};
+
+// For a worked example inside a longer step, send the secondary slide
+// link to the calculation itself. The main link keeps the full explanation.
+const examplesById = {
+  'c1-largest-order':'How outliers affect the mean|mean affected by outliers|outlier effect on mean',
+  'c3-normal-table':'Reading a normal table|standard normal table|normal table|z table|read normal table|read z table',
+  'hypothesis-relative-change':'Percentage points and relative change|percentage point|percent vs percentage point|percentage vs percentage point|percentage point vs percent|percent change vs percentage point|relative lift|relative change|relative increase|absolute vs relative change',
+  'regression-score-forecast':'Checking a forecast|forecast|forecast error|prediction error|out of sample forecast|check forecast|validate forecast|forecast baseline'
 };
 
 const escape = value => value.replace(/[&<>"']/g, c =>
@@ -182,7 +205,9 @@ function build(dist, src) {
     for (const s of slides) {
       const id = s.id || s.part+'--'+s.kind;
       if (!topics.has(s.part)) topics.set(s.part,[]);
-      topics.get(s.part).push([id,s.title,[s.context,s.line,...(s.points || [])].join(' ')]);
+      const row = [id,s.title,[s.context,s.line,...(s.points || [])].join(' ')];
+      if (examplesById[id]) row.push('','',examplesById[id]);
+      topics.get(s.part).push(row);
     }
     for (const {id:part,short} of maps[file].steps) {
       const items = topics.get(part);
@@ -210,8 +235,11 @@ function build(dist, src) {
     save(file,html.slice(0,pos)+panel+html.slice(pos),'<script src="study.js"></script>');
   }
   index.push({n:6,file:'equation-guide.html',part:'test-direction',items:[['','Choose the test direction','left right two sided tail hypothesis testing']]});
+  index.push({n:0,file:'index.html',part:'study-loop',start:'How to study|help|study tips|study routine|what comes first|where to start|how to learn|learn',items:[['','How to study','guidance for beginners','','study']]});
+  index.push({n:0,file:'index.html',part:'readiness',start:'Four warm-ups|warm up|warmup|fractions|readiness',items:[['','Four warm-ups','practice before class','','warm up']]});
   index.push({n:0,file:'course-review.html',part:'route',items:[['','Follow the eight classes','full course summary overview map route synthesis revision review']]});
-  index.push({n:0,file:'course-review.html',part:'choose',start:'Choosing a method|choose test|which test|choose method|test selection',items:[['','Choose a method','course synthesis method guide which test choose comparison','', 'choose test method']]});
+  index.push({n:0,file:'course-review.html',part:'choose',start:'Choosing a method|choose test|which test|choose method|test selection|choose statistical test|statistical test|pick a method|select test',items:[['','Choose a method','course synthesis method guide which test choose comparison','', 'choose test method']]});
+  index.push({n:0,file:'course-review.html',part:'inference',start:'From a sample to a claim|inference|statistical inference',items:[['','Statistical inference','inference estimation test results sample evidence','','inference']]});
   index.push({n:0,file:'course-review.html',part:'worked',items:[['','What share arrives late?','course synthesis confidence interval rate worked example delivery decision']]});
   index.push({n:0,file:'course-review.html',part:'threshold',items:[['','How unusual is 25% if the rate is 20%?','course synthesis test late rate above 20% one-sided hypothesis p-value benchmark worked example']]});
   index.push({n:0,file:'course-review.html',part:'brief',items:[['','Write the decision brief','course synthesis summary conclusion business recommendation']]});

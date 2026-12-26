@@ -1,6 +1,6 @@
 'use strict';
 
-// One small, static comparison per class. Use the very same figure in the
+// Use the same static diagrams and tables in the
 // reading path, the presentation and the printed handout. No chart needs JS.
 function table(columns, rows) {
   const heads = columns.map(s => '<th scope="col">' + s + '</th>').join('');
@@ -204,6 +204,15 @@ const figures = {
       ['0','1','10%','0'],['1','3','30%','3'],['2','4','40%','8'],['3','2','20%','6']
     ]),
     read:'Four slots with two orders contribute eight orders. These slots illustrate the model. A real batch of ten can differ.'
+  },
+  'rv-step-7': {
+    title:'Standard normal table · area to the left',
+    body:table(['Score','+0.00','+0.03','+0.06'],[
+      ['1.0','0.8413','0.8485','0.8554'],
+      ['1.2','0.8849','0.8907','0.8962'],
+      ['1.9','0.9713','0.9732','0.9750']
+    ]),
+    read:'Add the row and column to get the score. For 1.00, row 1.0 and column +0.00 give 0.8413. That leaves 0.1587 above 1.00 and, by symmetry, the same share below −1.00.'
   },
   'sampling-center': {
     first:true, title:'What does a single dot stand for?',

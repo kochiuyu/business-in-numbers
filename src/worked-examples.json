@@ -268,6 +268,14 @@
     "notes": "Now return to a capacity of two. The original matching values of 0.20 had different meanings. The coincidence disappears at one."
   },
   {
+    "after": "c3-normal-z",
+    "id": "c3-normal-table",
+    "figure": true,
+    "title": "Where does 0.1587 come from?",
+    "context": "A 496 mL fill is one standard deviation below the 500 mL mean. Use the matching point above the mean in this table excerpt.",
+    "notes": "Confirm that the entries are left-tail areas. Point to row 1.0 and column +0.00. Subtract 0.8413 from one and use symmetry. For practice, ask for the area to the left of 1.23. Row 1.2 and column +0.03 give 0.8907. Save 1.96 and its area 0.9750 for the next step."
+  },
+  {
     "after": "c3-inference-question",
     "id": "c3-statistic-axis",
     "title": "One dot can represent ten slots",
@@ -542,6 +550,22 @@
       "The reduction could also reflect practice or a quieter week. A before-and-after comparison alone cannot separate those effects."
     ],
     "notes": "A nonzero mean change is supported under the model. The design does not isolate the cause. Examine the differences for outliers before relying on a small-sample t reference."
+  },
+  {
+    "after": "hypothesis-step-10-scene",
+    "id": "hypothesis-relative-change",
+    "title": "How can a six-point gain also be a 40% increase?",
+    "context": "Checkout A converted 84 of 400 visits (21%). B converted 60 of 400 (15%). Compare A with B, using B as the starting point.",
+    "line": "21% minus 15% is six percentage points. Relative to B, the increase is 40%.",
+    "lineTex": [
+      "0.21-0.15=0.06",
+      "\\frac{0.06}{0.15}=0.40=40\\%"
+    ],
+    "points": [
+      "Per 100 visits, A recorded six more purchases than B. The rate rose by six percentage points.",
+      "For a relative change, divide those six by B’s 15 purchases per 100 visits. Name the baseline when you report 40%."
+    ],
+    "notes": "Ask which calculation a manager needs to plan for another 100 visitors. The observed gap is six purchases per 100. A 40% relative increase uses B’s rate as its denominator. The next slide asks whether sampling variation could explain the gap."
   },
   {
     "after": "hypothesis-step-10-work",

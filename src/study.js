@@ -42,6 +42,8 @@
   const status = box.querySelector('[role=status]');
   // Normalize both what the learner types and what the slide actually says.
   const normalize = text => text.toLowerCase()
+    .replace(/\ba\s*\/\s*b\b/g,'ab')
+    .replace(/\b(one|two|left|right)[ -]tail(?:ed)?\b/g,'$1 sided')
     .replace(/x̄/g,' x bar ').replace(/p̂/g,' p hat ')
     .replace(/σ/g,' sigma ').replace(/μ/g,' mu ').replace(/α/g,' alpha ').replace(/β/g,' beta ')
     .replace(/%/g,' percent ').replace(/\bhow (?:much data|many (?:observations|records|people)) (?:do (?:i|we) |will (?:i|we) )?need\b/g,'sample size')
@@ -51,23 +53,32 @@
     .replace(/\btype[ -](?:ii|two)\b/g,'type 2').replace(/\btype[ -](?:i|one)\b/g,'type 1')
     .replace(/\bci\b/g,'confidence interval').replace(/\bse\b/g,'standard error')
     .replace(/\bsd\b/g,'standard deviation').replace(/\bdf\b/g,'degrees of freedom')
-    .replace(/\b(interval|distribution|deviation|error|variable|test|mean|residual|probability|order|sample|rate|term|value|percentage|percentile|quantile|outlier|combination|permutation|event|week|proportion)s\b/g,'$1')
+    .replace(/\b(interval|distribution|deviation|variance|coefficient|point|statistic|assumption|error|variable|test|mean|residual|probability|order|sample|rate|term|value|percentage|percentile|quantile|outlier|combination|permutation|event|week|proportion)s\b/g,'$1')
     .replace(/[^\p{L}\d]+/gu,' ').trim();
   const entries = JSON.parse(document.getElementById('study-index').textContent);
-  const filler = new Set('a an the of for how what when where which do does is are to i can should calculate find use my we you explain me formula formulas equation equations example examples in with'.split(' '));
+  const filler = new Set('a an the of for how what when where which do does is are to i can should calculate find use my we you explain me know tell if have formula formulas equation equations example examples in with'.split(' '));
   const keywords = text => text.split(' ').filter(t=>t && !filler.has(t));
   for (const entry of entries) {
-    const starts = entry.start?.split('|') || [];
-    entry.label = starts[0];
-    entry.aliases = starts.map(s=>keywords(normalize(s)).join(' ')).filter(Boolean);
-    entry.items = entry.items.map(([id,title,body,target,topics])=>{
-      const subject = topics ? normalize(topics+' '+starts.join(' ')) : '';
+    entry.items = entry.items.map(([id,title,body,target,topics,specific])=>{
+      const starts = (specific || (topics && entry.start) || '').split('|');
+      const aliases = starts.map(s=>keywords(normalize(s)).join(' ')).filter(Boolean);
+      const subject = normalize((topics||'')+' '+starts.join(' '));
       const text = normalize(title+' '+body+' '+subject);
-      return {id,title,target,subject:new Set(subject.split(' ')),heading:normalize(title),text,words:new Set(text.split(' '))};
+      return {id,title,target,aliases,label:starts[0],subject:new Set(subject.split(' ')),heading:normalize(title),text,words:new Set(text.split(' '))};
     });
   }
   function search() {
-    const query = normalize(input.value);
+    // Keep the comparison sign until we know whether "p" names a test result.
+    // A typed cutoff should lead to interpreting a p-value, not a coincidental
+    // example using 5% as an input probability.
+    const query = normalize(input.value
+      .replace(/\bp(?:[ -]?value)?\s*(?:[<>]=?|[=≤≥])\s*(?:alpha\b|α|(?:\d+(?:\.\d+)?|\.\d+)\s*%?)/gi,' p-value ')
+      .replace(/\b\d{1,3}(?:st|nd|rd|th)\s+(?=percentile\b)/gi,'')
+      .replace(/\bdifferences? between (.+?) and (.+)/i,'$1 vs $2')
+      .replace(/\binstead of\b/gi,'vs')
+      .replace(/^\s*(?:can you )?help (?:me |us )?(?=\w)/i,'')
+      .replace(/\b([12])[ -](?:sided|tail(?:ed)?)\b/gi,(_,count)=>count==='1'?'one sided':'two sided')
+      .replace(/\b(class 0?[1-8]) (?:introduction|overview)\b/i,'$1'));
     results.replaceChildren();
     results.hidden = true;
     status.textContent = '';
@@ -78,18 +89,22 @@
     const terms = keywords(clean);
     const phrase = terms.join(' ');
     if (!terms.length && !number && !wantsFormula) return;
-    const matches = [];
-    for (const {n,file,part,items,label,aliases} of entries) {
+    const full = [], partial = [];
+    for (const {n,file,part,items} of entries) {
       if (number && Number(number[1]) !== n) continue;
       const guide = file === 'equation-guide.html';
       if (wantsFormula && !terms.length && !guide) continue;
       let best = null;
       for (const item of items) {
-        if (!terms.every(t=>item.words.has(t) || (t.length>2 && item.text.includes(t)))) continue;
+        // Support typing part of a word while keeping complete terms precise.
+        // “Mode” should never fill the list with unrelated probability models.
+        const whole = terms.every(t=>item.words.has(t));
+        if (!whole && !terms.every(t=>item.words.has(t) ||
+          (t.length>2 && (item.text.startsWith(t) || item.text.includes(' '+t))))) continue;
         // Prefer the lesson that teaches a term over another slide which
         // mentions it. Keep explicit requests for formulas and classes direct.
         const topic = terms.length && terms.every(t=>item.subject.has(t));
-        const firstDefinition = topic && aliases.includes(phrase);
+        const firstDefinition = topic && item.aliases.includes(phrase);
         const score = (guide ? (wantsFormula ? 74 : 4) : 0)
           + (firstDefinition ? 31 : 0)
           + (number && !terms.length && !guide ? 26 : 0)
@@ -98,10 +113,12 @@
           + (clean && item.text.includes(clean) ? 5 : 0)
           + terms.filter(t=>item.words.has(t)).length
           + 2*terms.filter(t=>item.heading.split(' ').includes(t)).length;
-        if (!best || score>best.score) best = {...item,score,n,file,part:item.target||part,title:topic && label && n ? label : item.title};
+        if (!best || (whole && !best.whole) || (whole===best.whole && score>best.score))
+          best = {whole,score,n,file,id:item.id,part:item.target||part,title:topic && item.label ? item.label : item.title};
       }
-      if (best) matches.push(best);
+      if (best) (best.whole ? full : partial).push(best);
     }
+    const matches = full.length ? full : partial;
     matches.sort((a,b)=>b.score-a.score);
     if (!matches.length) {
       status.textContent = 'No match. Try a shorter term, such as “mean”.';
@@ -117,7 +134,8 @@
         a.href = href;
         li.append(a);
       }
-      const prefix = n ? 'Class '+n+(file==='equation-guide.html'?' formula':'') : 'Course synthesis';
+      const prefix = n ? 'Class '+n+(file==='equation-guide.html'?' formula':'')
+        : file==='index.html' ? 'Start here' : 'Course synthesis';
       link(prefix+' · '+title,file+'#'+part);
       if (id) {
         link('Slide →',file+'?present=1&slide='+encodeURIComponent(id));

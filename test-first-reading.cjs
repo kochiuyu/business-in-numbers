@@ -27,12 +27,22 @@ assert.equal(questions.length,8);
 
 for (const [page,{steps,classNumber:n}] of Object.entries(classes)) {
   const html = read(page);
+  if (n>1) {
+    assert.match(html, /<a href="#lessons">Learn<\/a>/);
+    assert.match(html,new RegExp('<section (?=[^>]*id="lessons")[^>]*class="block c'+n+'-lessons"[^>]*>'));
+    assert.equal((html.match(/\bid="lessons"/g)||[]).length,1,page+' has a single reading path');
+    if (html.includes('>Explore</a>')) assert(html.indexOf('>Learn</a>')<html.indexOf('>Explore</a>'));
+  }
   const {slides} = JSON.parse(html.split('data-presentation-config>')[1].split('</script>')[0]);
   const result = index.filter(row=>row.file===page);
   const order = slides.map(idOf);
   const lesson = new Set(steps.map(s=>s.id));
-  assert.equal(slides.filter(s=>s.kind==='illustration').length,1,'Shared illustration in '+page);
-  assert.equal(html.match(/<figure class="learning-figure"/g)?.length,1,'One comparison in reading mode');
+  const comparisons = n===3 ? 2 : 1;
+  const shown = slides.filter(s=>s.kind==='illustration').map(s=>s.part);
+  const written = [...html.matchAll(/<figure class="learning-figure" data-learning-figure="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(new Set(written).size,comparisons,'Shared figures in '+page);
+  assert.equal(written.length,comparisons,'No duplicate figures in '+page);
+  assert.deepEqual(shown,written,'Same figures and order in both views');
   for (const [i,{id}] of steps.entries()) {
     assert(!parts.has(id),id);
     parts.add(id);
@@ -190,13 +200,43 @@ const requests = {
   'regression forecast':'regression-step-10','R²':'regression-step-10',
   'r-squared':'regression-step-10','prediction interval':'regression-step-13',
   'formula for the mean':'eq-mean','regression equation':'eq-line',
-  'how do I choose a test?':'choose', 'flight':'flight-case'
+  'how do I choose a test?':'choose', 'flight':'flight-case',
+  'data type':'case-part-1', 'box and whisker plot':'case-part-4',
+  'what is the difference between mean and median':'case-median', 'sample or population':'sampling-step-1',
+  '90th percentile':'rv-quantiles', 'x̄ and μ':'sampling-step-2',
+  'why divide by n−1?':'estimation-step-3', 'difference between standard deviation and standard error':'sampling-step-3',
+  'statistical power':'hypothesis-power', 'significance level':'hypothesis-step-2',
+  'p < .05':'hypothesis-step-3', 'p=0.03':'hypothesis-step-3',
+  'p ≤ α':'hypothesis-step-3', 't vs z':'hypothesis-student',
+  'when do I use z instead of t?':'hypothesis-student', 'critical region':'hypothesis-statistic',
+  'test for a proportion':'hypothesis-step-6', 'A/B test':'hypothesis-step-10',
+  'scatter diagram':'regression-step-1', 'linear regression assumptions':'regression-step-6',
+  'prediction vs confidence interval':'regression-step-13', 'how do I choose a statistical test?':'choose',
+  'how to study':'study-loop', 'help':'study-loop',
+  'warm up':'readiness', 'class 2 introduction':'prob-step-1',
+  'mode':'case-mode', 'population variance':'case-part-3',
+  'variance vs SD':'case-sd-cv', 'P(A|B)':'prob-step-3',
+  'standard normal table':'rv-step-7', 'p̂':'sampling-step-7',
+  'nonresponse bias':'sampling-step-9',
+  'equal variances':'hypothesis-pooled', 'A/B testing':'hypothesis-step-10',
+  'two-tailed p value':'hypothesis-step-3', 'p value vs significance level':'hypothesis-step-3',
+  'false positive vs false negative':'hypothesis-step-2', 'ANOVA assumptions':'anova-step-13',
+  'CI vs PI':'regression-step-13', 'simple linear regression':'regression-step-4',
+  'z score formula':'eq-standard-mean', 'R2 vs correlation':'eq-r-squared',
+  'help me choose a test':'choose', 'statistical inference':'inference'
 };
 for (const [request,part] of Object.entries(requests)) {
   const first=search(request)[0];
   assert.equal(first?.[0].split('#')[1],part,request);
   if (parts.has(part)) assert.equal(allSlides.get(first[1].split('&slide=')[1])?.part,part,request);
 }
+assert.deepEqual(search('mode').map(row=>row[0]),['descriptive-statistics.html#case-mode'],'Exclude matches for model');
+assert(search('confid').length>0,'Allow a partial word with no exact matches');
+for (const [term,slide] of Object.entries({
+  'how do outliers affect the mean':'c1-largest-order','z-table':'c3-normal-table',
+  'percentage points':'hypothesis-relative-change','relative change':'hypothesis-relative-change',
+  'forecast error':'regression-score-forecast','out of sample forecast':'regression-score-forecast'
+})) assert(search(term)[0][1].endsWith('&slide='+slide),term);
 for (const [page,{classNumber:n}] of Object.entries(classes)) {
   assert.equal(search('class 0'+n+' practice')[0]?.[0],page+'#revision-'+n);
 }

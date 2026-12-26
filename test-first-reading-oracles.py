@@ -146,6 +146,11 @@ check('c3-exp-wait', (stats.expon.sf(10,scale=10),4))
 fills = stats.norm(loc=500,scale=4)
 middle = fills.cdf(504)-fills.cdf(496)
 check('c3-normal-z', (fills.cdf(496),4))
+# Check every table entry in reading order, including the column offsets.
+area_cells = [f'{stats.norm.cdf(z+offset):.4f}' for z in (1,1.2,1.9) for offset in (0,.03,.06)]
+assert re.findall(r'0\.\d{4}',sources['chart/rv-step-7'])[:9] == area_cells
+check('chart/rv-step-7', *area_cells, (stats.norm.sf(1),4))
+check('c3-normal-interval', (round(stats.norm.cdf(1),4)-round(stats.norm.cdf(-1),4),4))
 check('c3-normal-picture', (100*middle,2))
 check('c3-normal-interval', (middle,4))
 check('c3-quantile-formula', (fills.ppf(.95),2))
@@ -161,7 +166,7 @@ check('sampling-two-spreads', rf'\frac{averages.count(30)}{len(averages)}')
 check('sampling-four-times', (12**2/25,2), (12/sqrt(25),1))
 check('eq-mean-se', (12/sqrt(25),1))
 check('eq-rate-se', (sqrt(.3*.7/80),4))
-check('eq-standard-mean', ((37-40)/(12/sqrt(36)),1))
+check('eq-standard-mean', (abs(37-40)/12,2), ((37-40)/(12/sqrt(36)),1))
 check('sampling-step-6-calculate', (stats.norm.cdf(37,loc=40,scale=12/6),4))
 check('sampling-step-10-calculate', *[(12/sqrt(n),1) for n in [25,100]])
 check('sampling-binomial-tail', (stats.norm.cdf(19.5,loc=24,scale=sqrt(80*.3*.7)),4))
@@ -212,6 +217,9 @@ check('hypothesis-paired-variation', (stats.sem(changes),3))
 check('hypothesis-paired-result', (paired.statistic,2), (paired.pvalue,5))
 pooled = (84+60)/800
 se = sqrt(pooled*(1-pooled)*2/400)
+a_rate, b_rate = 84/400, 60/400
+check('hypothesis-relative-change', (a_rate,2), (b_rate,2), (a_rate-b_rate,2),
+      ((a_rate-b_rate)/b_rate,2), (100*(a_rate-b_rate)/b_rate,0))
 check('hypothesis-pooled-rate', (se,5), ((84/400-60/400)/se,2))
 
 check('hypothesis-step-11-work', ((6/4)**2,2), (2*stats.f.sf((6/4)**2,20,24),4))
@@ -264,7 +272,7 @@ check('eq-residual',(10*predict(3),2),(10*errors[2],2))
 check('chart/regression-step-3',(10*errors[2],2),(10*errors[3],2))
 check('regression-step-8-work',*[(fit.slope+d*critical*fit.stderr,4) for d in (-1,1)])
 check('regression-step-11-work',(fit.pvalue,8))
-check('eq-r-squared',(100*fit.rvalue**2,2))
+check('eq-r-squared',(fit.rvalue,3),(100*fit.rvalue**2,2))
 forecast = predict(6)*10
 check('regression-freeze-forecast',(forecast,2))
 check('regression-score-forecast',(180-forecast,2),int(180-10*y.mean()))

@@ -145,7 +145,10 @@
 @media (max-width: 600px) {
   #lesson-presentation #hypothesis-step-11[data-presentation-kind="scene"] .c6-rule-card { display: none !important; }
   /* These charts already put their selected result above the controls. */
-  #lesson-presentation [data-chart-cue] :is(.c2-figure figcaption,.c4-figure figcaption,.c5-figure figcaption,.c4-caption,.c5-caption),
+  #lesson-presentation [data-chart-cue] :is(.c2-figure figcaption,.c4-figure figcaption,.c5-figure figcaption,.c4-caption,.c5-caption) { display: none !important; }
+}
+/* Keep the selected result and the graph together on narrow tablets. */
+@media (max-width: 719px) {
   #lesson-presentation #sampling-student[data-presentation-kind="scene"] .c4-result > :is(.c4-calculation,.c4-small),
   #lesson-presentation #sampling-count-event[data-presentation-kind="scene"] .c4-result > :is(.c4-visit-flow,.c4-small),
   #lesson-presentation #sampling-step-2[data-presentation-kind="scene"] .c4-pair-key,
@@ -196,7 +199,7 @@
 :is(.presentation-stage,.presentation-print-visual) .c4-core-scroll { margin: 0; }
 :is(.presentation-stage,.presentation-print-visual) .c5-order-cards > div { gap: 5px; padding: 10px 4px; }
 :is(.presentation-stage,.presentation-print-visual) .c5-target-card { gap: 3px; padding: 8px 12px; margin: 10px 0; }
-@container teaching-space (min-width: 570px) {
+@container teaching-space (min-width: 550px) {
   :is(.c4-result,.c5-result):has(:is(.c4-figure,.c5-figure,.c4-pairs,.c5-plan-brief,.c5-conversion-grid)) {
     display: grid; align-items: center; align-content: center;
     grid-template-columns: minmax(0,1fr) minmax(0,1.08fr); gap: 10px 22px;
@@ -463,6 +466,12 @@ body .c4-core-scroll :is(th,td) { white-space: normal; font-size: 14px; line-hei
   .c6-result .c6-sealed { padding: 12px; line-height: 1.42; margin-top: 10px; }
   .c6-result .c6-decision li,.c8-result .c8-brief li { font-size: 16px; }
 }
+@media screen and (min-width: 601px) and (max-width: 740px) {
+  #lesson-presentation #regression-step-13 .c8-visual-controls { display: grid; grid-template-columns: 1fr 1fr; }
+  #lesson-presentation #regression-step-13 .c8-visual-controls button { padding-inline: 4px; }
+}
+/* When browser controls take part of the projector height, use the spare
+   width and tighten gaps before reducing any text. */
 @media screen and (min-width: 730px) and (max-height: 700px) {
   #lesson-presentation :is(.presentation-toolbar,.presentation-controls) { padding-block: 5px; }
   #lesson-presentation .presentation-layout { padding-block: 8px; }
@@ -474,6 +483,20 @@ body .c4-core-scroll :is(th,td) { white-space: normal; font-size: 14px; line-hei
   #lesson-presentation .c4-days span { line-height: 1; }
   #lesson-presentation .c4-pair { padding-block: 6px; }
   #lesson-presentation .c4-pair.selected { padding-block: 5px; }
+  #lesson-presentation .presentation-graphic { margin: 8px auto; }
+  #lesson-presentation .presentation-graphic .learning-figure svg { max-height: 46vh; }
+  #lesson-presentation .presentation-line { margin-bottom: 14px; }
+  #lesson-presentation .presentation-points { gap: 10px; }
+  #lesson-presentation .presentation-points li { max-width: 62ch; }
+  #lesson-presentation .presentation-stage :is(.c6-brief,.c7-brief) { margin-bottom: 0; padding-block: 10px; }
+  #lesson-presentation .presentation-stage :is(.c6-rate-lanes,.c6-ruler-labels) { margin-top: 6px; }
+  #lesson-presentation .c6-brief h4 { margin-block: 5px; }
+  #lesson-presentation .presentation-stage .c8-unit-path > div { padding-block: 6px; gap: 3px; }
+  #lesson-presentation .c7-additive-stack { gap: 7px; }
+  #lesson-presentation .presentation-stage .c2-person { width: 30px; height: 30px; }
+  #lesson-presentation .presentation-stage .c2-one-team { padding: 6px; gap: 4px; }
+  #lesson-presentation .c5-result .c5-conversion-grid { gap: 5px 10px; }
+  #lesson-presentation .presentation-stage .c5-visit-flow > div { padding-block: 8px; }
 }
 
 #printed-slides { display: none; }

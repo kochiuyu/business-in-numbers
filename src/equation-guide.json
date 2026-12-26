@@ -156,15 +156,16 @@
       },
       {
         "id": "standard-mean",
-        "title": "Standardized mean",
+        "title": "Z scores for a ticket and a mean",
         "step": "sampling-step-6",
         "tex": [
-          "z=\\frac{\\bar x-\\mu}{\\sigma/\\sqrt n}"
+          "z_{\\text{one}}=\\frac{x-\\mu}{\\sigma}",
+          "z_{\\text{mean}}=\\frac{\\bar x-\\mu}{\\sigma/\\sqrt n}"
         ],
         "worked": "\\frac{37-40}{12/\\sqrt{36}}=-1.5",
-        "meaning": "An average of 37 minutes for 36 tickets is 1.5 standard errors below the model mean of 40.",
-        "condition": "To read a normal tail, justify normality of the average or a suitable approximation. Use the spread of averages.",
-        "terms": "standard score z score z value sampling distribution clt central limit theorem normal tail"
+        "meaning": "With mean 40 minutes and SD 12 minutes, one 37-minute ticket is 0.25 SD below the mean. An average of 37 for 36 independent tickets is 1.5 standard errors below it.",
+        "condition": "Match the denominator to the quantity. Read a normal tail only if that quantity is normal or approximately normal.",
+        "terms": "standard score z score z value sampling distribution clt central limit theorem normal tail one observation standardized mean individual"
       }
     ]
   },
@@ -325,15 +326,16 @@
       },
       {
         "id": "r-squared",
-        "title": "Training fit",
+        "title": "Training fit and correlation",
         "step": "regression-step-10",
         "tex": [
-          "R^2=1-\\frac{SSE}{SST}"
+          "R^2=1-\\frac{SSE}{SST}",
+          "R^2=r^2"
         ],
         "worked": "1-\\frac{81/14}{162}\\approx96.43\\%",
-        "meaning": "SSE adds the squared residuals. SST adds squared gaps from the overall mean. Compare them on the eight weeks used to fit the line.",
-        "condition": "Use a least-squares line with an intercept and positive SST. Check forecast accuracy on later weeks against a baseline.",
-        "terms": "r squared r2 R² coefficient of determination training fit baseline prediction forecast accuracy"
+        "meaning": "SSE adds squared residuals. SST adds squared gaps from the mean. Here the correlation r is about 0.982. Squaring it loses its sign.",
+        "condition": "The second equality applies to a least-squares line with one predictor, an intercept and variation in both variables. Check forecasts on new weeks.",
+        "terms": "r squared r2 R² coefficient of determination training fit baseline prediction forecast accuracy r2 vs correlation correlation vs r2 r vs r2"
       }
     ]
   }
