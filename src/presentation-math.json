@@ -1,5 +1,5 @@
 {
-  "c1-mean-formula": "\\text{Mean}=\\frac{\\sum \\text{order value}}{n}=\\frac{\\$540}{12}=\\$45",
+  "c1-mean-formula": ["\\text{Mean}=\\frac{\\sum \\text{order value}}{n}","=\\frac{\\$540}{12}=\\$45"],
   "c1-median-formula": "\\text{Median}=\\frac{\\$30+\\$32}{2}=\\$31",
   "c1-quartiles-values": ["\\operatorname{IQR}=Q_3-Q_1", "=\\$41-\\$24.25=\\$16.75"],
   "c1-quartiles-fence": ["\\text{Upper fence}=\\$41+1.5(\\$16.75)", "=\\$66.125"],
@@ -93,7 +93,7 @@
   "anova-two-way-df": ["\\operatorname{df}_{\\text{offer}}=\\operatorname{df}_{\\text{day}}=\\operatorname{df}_{\\text{interaction}}=1", "\\operatorname{df}_{\\text{error}}=8,\\quad\\operatorname{df}_{\\text{total}}=11"],
   "anova-two-way-ms": ["\\operatorname{MS}_{\\text{error}}=\\frac{32}{8}=4", "\\operatorname{MS}_{\\text{offer}}=192,\\quad\\operatorname{MS}_{\\text{day}}=300", "\\operatorname{MS}_{\\text{interaction}}=48"],
   "anova-interaction-test": ["t=\\frac{8}{\\sqrt{16/3}}\\approx3.46", "F_{\\text{interaction}}=t^2=\\frac{64}{16/3}=12"],
-  "anova-step-11--core": ["F_{\\text{offer}}=\\frac{192}{4}=48,\\quad F_{\\text{day}}=\\frac{300}{4}=75", "F_{\\text{interaction}}=\\frac{48}{4}=12"],
+  "anova-step-11--core": ["F_{\\text{offer}}=\\frac{192}{4}=48", "F_{\\text{day}}=\\frac{300}{4}=75", "F_{\\text{interaction}}=\\frac{48}{4}=12"],
   "anova-step-13--core": "\\operatorname{df}_{\\text{error}}=12-4=8",
   "anova-step-13-apply": "\\operatorname{df}_{\\text{error}}=4-4=0",
   "anova-weighted-policy": ["0.75(\\$4)+0.25(\\$12)", "=\\$3+\\$3=\\$6"],

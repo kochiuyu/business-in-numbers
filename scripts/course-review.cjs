@@ -88,14 +88,17 @@ function synthesis() {
 }
 // The printed reference and course search share one set of topics and links.
 const groups=require('../src/equation-guide.json');
+// These equations occupy their own rows. Keep both halves of a fraction
+// at reading size, while inline symbols elsewhere in the guide stay compact.
+const equationRow = tex => math('\\displaystyle ' + tex);
 function equationCard(item,href) {
   const {id,title,step,tex,worked,meaning,condition}=item;
   const lesson=`${href}#${step}`;
   return `<article class="equation-card" id="eq-${id}">
     <h3><a href="${lesson}" aria-label="${esc(title)} · open the worked lesson">${esc(title)}</a></h3>
-    <div class="equation-formula">${tex.map(math).join('')}</div>
+    <div class="equation-formula">${tex.map(equationRow).join('')}</div>
     <p>${esc(meaning)}</p>
-    <div class="equation-example"><span class="sr-only">Example</span>${math(worked)}</div>
+    <div class="equation-example"><span class="sr-only">Example</span>${equationRow(worked)}</div>
     <p class="equation-condition">${esc(condition)}</p>
   </article>`;
 }

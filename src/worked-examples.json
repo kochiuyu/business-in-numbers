@@ -571,18 +571,18 @@
     "after": "hypothesis-step-10-work",
     "id": "hypothesis-pooled-rate",
     "title": "Why does the test combine the checkout counts?",
-    "context": "Checkout A converts 84 of 400 visitors and B converts 60 of 400. Under the null both share a common conversion chance, estimated as 144 out of 800.",
+    "context": "A had 84 buyers out of 400 (21%) and B had 60 out of 400 (15%). If rates are equal, use all 144 buyers out of 800 to estimate one rate of 18%.",
     "line": "The pooled SE is about 0.0272. The 0.06 gap is about 2.21 such units.",
     "lineTex": [
-      "\\widehat{\\operatorname{SE}}_0=\\sqrt{0.18(0.82)\\left(\\frac1{400}+\\frac1{400}\\right)}",
+      "\\widehat{\\operatorname{SE}}_0=\\sqrt{2\\cdot\\frac{0.18(0.82)}{400}}",
       "\\approx0.02717",
       "z=\\frac{0.21-0.15}{\\widehat{\\operatorname{SE}}_0}\\approx2.21"
     ],
     "points": [
-      "A six-percentage-point gap gives a two-sided p-value of about 0.0272 under the equality model.",
-      "For an interval estimating how far apart the rates might be, allow them to differ. The equality assumption belongs to this test."
+      "Equal group sizes and the same assumed rate give equal variances. Add both, then take the square root.",
+      "The two-sided p-value is about 0.0272. At 5%, we reject equal rates."
     ],
-    "notes": "The two SE contributions add in variance because the visitor groups are independent. Here the p-value and SE happen to have similar digits. Their meanings and units differ."
+    "notes": "The two groups are independent, so the variances add. Here the p-value and the SE have similar digits but different meanings. For a confidence interval, estimate each rate separately."
   },
   {
     "after": "anova-step-3-predict",

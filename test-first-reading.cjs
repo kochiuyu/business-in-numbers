@@ -108,7 +108,12 @@ for (const [page,{steps,classNumber:n}] of Object.entries(classes)) {
       else assert.match(shared,/<table>.*scope="col".*scope="row".*<\/table>/s);
       assert(!/\sid="/.test(shared),'No duplicate IDs on shared figure '+id);
     }
-    if (s.lineHtml) assert(!/NaN|undefined|katex-error|Infinity/.test(s.lineHtml),id);
+    if (s.lineHtml) {
+      assert(!/NaN|undefined|katex-error|Infinity/.test(s.lineHtml),id);
+      for (const [,tex] of s.lineHtml.matchAll(/<annotation encoding="application\/x-tex">([^<]+)<\/annotation>/g)) {
+        if (tex.includes('\\frac')) assert.match(tex,/^\\displaystyle /,id+' readable fractions');
+      }
+    }
   }
   for (const item of examples.filter(e=>order.includes(e.id))) {
     const original = order.indexOf(item.after);
@@ -140,6 +145,7 @@ for (const [page,{steps,classNumber:n}] of Object.entries(classes)) {
     const card = equations.split('class="equation-card" id="'+target+'">')[1]?.split('</article>')[0];
     assert(card?.includes('href="'+page+'#'+step+'"'),id);
     assert.equal((card.match(/<math\b/g)||[]).length,tex.length+1,id+' formula and example');
+    assert.equal((card.match(/<annotation encoding="application\/x-tex">\\displaystyle /g)||[]).length,tex.length+1,id+' uses full-sized fractions');
     assert(card.includes('class="equation-condition"'),id);
     assert(index.some(row=>row.file==='equation-guide.html' && row.items.some(t=>t[3]===target)),target);
   }
