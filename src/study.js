@@ -53,7 +53,7 @@
     .replace(/\btype[ -](?:ii|two)\b/g,'type 2').replace(/\btype[ -](?:i|one)\b/g,'type 1')
     .replace(/\bci\b/g,'confidence interval').replace(/\bse\b/g,'standard error')
     .replace(/\bsd\b/g,'standard deviation').replace(/\bdf\b/g,'degrees of freedom')
-    .replace(/\b(interval|distribution|deviation|variance|coefficient|point|statistic|assumption|error|variable|test|mean|residual|probability|order|sample|rate|term|value|percentage|percentile|quantile|outlier|combination|permutation|event|week|proportion)s\b/g,'$1')
+    .replace(/\b(interval|distribution|deviation|variance|coefficient|point|statistic|assumption|error|variable|test|mean|residual|probability|order|sample|rate|term|value|percentage|percentile|quantile|outlier|combination|permutation|event|week|proportion|positive|negative|margin|alert|issue|table|histogram|chart|plot|level|average|group|gap|difference)s\b/g,'$1')
     .replace(/[^\p{L}\d]+/gu,' ').trim();
   const entries = JSON.parse(document.getElementById('study-index').textContent);
   const filler = new Set('a an the of for how what when where which do does is are to i can should calculate find use my we you explain me know tell if have formula formulas equation equations example examples in with'.split(' '));
@@ -72,6 +72,11 @@
     // A typed cutoff should lead to interpreting a p-value, not a coincidental
     // example using 5% as an input probability.
     const query = normalize(input.value
+      // In “what does p < .05 mean?”, mean is a verb. Keep it in
+      // “sample mean” or “what is the mean?” where it names the topic.
+      .replace(/^\s*what\s+(?:does|do)\s+(.+?)\s+mean\s*[?!.]*\s*$/i,'$1')
+      .replace(/\bdoesn['’]t\b/gi,'does not')
+      .replace(/\b([23])\s+(?=(?:means|averages|groups|proportions)\b)/gi,(_,count)=>count==='2'?'two ':'three ')
       .replace(/\bp(?:[ -]?value)?\s*(?:[<>]=?|[=≤≥])\s*(?:alpha\b|α|(?:\d+(?:\.\d+)?|\.\d+)\s*%?)/gi,' p-value ')
       .replace(/\b\d{1,3}(?:st|nd|rd|th)\s+(?=percentile\b)/gi,'')
       .replace(/\bdifferences? between (.+?) and (.+)/i,'$1 vs $2')
